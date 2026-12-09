@@ -1,8 +1,8 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "23fdc948bfc6646423ec3bfe009a3219239b5068",
-  "sourceDirty": true,
+  "sourceRevision": "63bce8f4d7e8c525037bf19f7246cac0a476edcc",
+  "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "sha256": "sha256:caa95cac1364019bf702a86bc06939094f196f1caae6760fee7c4f25d480783e",
-      "bytes": 14998
+      "sha256": "sha256:96785e275241e1b03afc99f06dc47e2fa4d1a7c5f62b70552c6734c7e3fea772",
+      "bytes": 15547
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -112,8 +112,8 @@
     },
     {
       "path": "bootstrap/assets.json",
-      "bytes": 237891,
-      "sha256": "sha256:db3513e4573efc61ccfc59330ece4f7dd0a5fc1cdabf8dc70383df6725323097"
+      "sha256": "sha256:db3513e4573efc61ccfc59330ece4f7dd0a5fc1cdabf8dc70383df6725323097",
+      "bytes": 237891
     },
     {
       "path": "bootstrap/linux-arm64/READY",
@@ -3767,8 +3767,8 @@
     },
     {
       "path": "bootstrap/seeds.json",
-      "bytes": 3308,
-      "sha256": "sha256:aba36ce9241874dacb1f5158f49c92ac0a03422cb5478e23a17044e348ae4fa5"
+      "sha256": "sha256:aba36ce9241874dacb1f5158f49c92ac0a03422cb5478e23a17044e348ae4fa5",
+      "bytes": 3308
     },
     {
       "path": "bootstrap/sources/dependencies/cargo/adler2-2.0.1.crate",
@@ -4617,8 +4617,8 @@
     },
     {
       "path": "bootstrap/sources/windows-x86_64.tar.gz",
-      "bytes": 3202310,
-      "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c"
+      "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c",
+      "bytes": 3202310
     },
     {
       "path": "bootstrap/windows-arm64/READY",
@@ -5137,8 +5137,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/bin/kelft.exe",
-      "bytes": 7243264,
-      "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f"
+      "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
+      "bytes": 7243264
     },
     {
       "path": "bootstrap/windows-x86_64/notices/cargo/adler2-2.0.1/LICENSE-0BSD",
@@ -5542,8 +5542,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/provenance/refresh.json",
-      "bytes": 41442,
-      "sha256": "sha256:3ca50c317ca0712a64fbb2d9116f091424a9129a630452cb97bce0f9d0884041"
+      "sha256": "sha256:3ca50c317ca0712a64fbb2d9116f091424a9129a630452cb97bce0f9d0884041",
+      "bytes": 41442
     },
     {
       "path": "bootstrap/windows-x86_64/provenance/seed.json",
@@ -5552,8 +5552,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/release.json",
-      "bytes": 123,
-      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
+      "bytes": 123
     },
     {
       "path": "bootstrap/windows-x86_64/rootfs/compiler.exe",
@@ -5622,8 +5622,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/seed.json",
-      "bytes": 22721,
-      "sha256": "sha256:bdd5a605ce1a551a897357cc81b893c230400514985e8ddad1acd770c30a4047"
+      "sha256": "sha256:bdd5a605ce1a551a897357cc81b893c230400514985e8ddad1acd770c30a4047",
+      "bytes": 22721
     },
     {
       "path": "docs/architecture.md",
@@ -6176,6 +6176,21 @@
       "bytes": 1314
     },
     {
+      "path": "host/native/linux-static-glibc/glibc_2.39-0ubuntu8.13.debian.tar.xz",
+      "sha256": "sha256:55f770650ed35a69b68cb8cf4d3bbc7e6e14d98855c6ff25540a37682c334be8",
+      "bytes": 518964
+    },
+    {
+      "path": "host/native/linux-static-glibc/glibc_2.39-0ubuntu8.13.dsc",
+      "sha256": "sha256:94247f84ef4e06270320dfffbc608d7fefa5f3afa5426a1699e87ca9aedbe28b",
+      "bytes": 9391
+    },
+    {
+      "path": "host/native/linux-static-glibc/packages.json",
+      "sha256": "sha256:34a1923b78ab81d3a81469cad31296237ee4f73f88607d2261d0c75dc2c6f265",
+      "bytes": 515
+    },
+    {
       "path": "host/native/resource-contracts.json",
       "sha256": "sha256:e4517b96673630967b27bd98e07faacdecc90b27861fedee8abebd94d977cebf",
       "bytes": 1328
@@ -6291,9 +6306,19 @@
       "bytes": 2526
     },
     {
+      "path": "maintenance/seed-policy-linux-x86_64",
+      "sha256": "sha256:5c0b218cdb3abb53bb2bf7158f0598f698ba13c83b8e206ded515169a5e6624a",
+      "bytes": 315424
+    },
+    {
+      "path": "maintenance/seed-policy.json",
+      "sha256": "sha256:3ca568ff294e8a50e38650f885552d0bdffeaefa14ff72c266d7fdd691cd9f66",
+      "bytes": 1205
+    },
+    {
       "path": "publication.json",
-      "bytes": 273051,
-      "sha256": "sha256:8e109244af1ba28cfe6ba7cee7ce07276d73d441c7a4d63598a35cbb61dc1449"
+      "sha256": "sha256:eac4a9bc3fb63c385d7e820b4e1a9b3d17deab2d065fee6cdd35a6934dd7ca41",
+      "bytes": 274692
     },
     {
       "path": "release-evidence/linux-arm64-relink.json",
@@ -6317,13 +6342,13 @@
     },
     {
       "path": "release-inputs.json",
-      "sha256": "sha256:69ac53fe3948b504c92f0771a1bcc5d5f1cb8013518845d1c05edca19433f01e",
+      "sha256": "sha256:02bd61d8db49e40bba4d5ec18905e1f4816991bf261f2823ba027dd8faa849b5",
       "bytes": 543
     },
     {
       "path": "release-review.json",
-      "bytes": 298862,
-      "sha256": "sha256:6b67634437e7ceaf643900866a0798d11c887413b78eab3864776bebbc308d4f"
+      "sha256": "sha256:cd3538cb704a067ac7a475e15a6a2e449fa887a7fd9a73dcc25e2637181b4331",
+      "bytes": 300497
     },
     {
       "path": "release.json",
@@ -6334,6 +6359,11 @@
       "path": "scripts/archive.mjs",
       "sha256": "sha256:4cdad4d1c5d1c07a6e067aefd4f8299b880233c6965dc0617252358a2ed48e87",
       "bytes": 8350
+    },
+    {
+      "path": "scripts/build-ubuntu-boundary.py",
+      "sha256": "sha256:c35af751c2a3f69823d403f98da343a23b12ad153c109ae28d3947471a48716a",
+      "bytes": 2966
     },
     {
       "path": "scripts/build.mjs",
@@ -6377,8 +6407,8 @@
     },
     {
       "path": "scripts/release-baseline.mjs",
-      "sha256": "sha256:dea70b3ea5ee1254ddd5ab41f571d2f958ee5420fec8563e01e60d267337bff4",
-      "bytes": 6689
+      "sha256": "sha256:cdf5b419f32902894cd0b2741a633cf25fe80da97cff38ab4d4403e10c8a8e2c",
+      "bytes": 7908
     },
     {
       "path": "scripts/release-checks.mjs",
@@ -6387,8 +6417,8 @@
     },
     {
       "path": "scripts/release-contracts.mjs",
-      "sha256": "sha256:6d6faa806a7e4f88cf8507b0ded828a348d19809927a09a0e64aac7f9281329d",
-      "bytes": 16005
+      "sha256": "sha256:b03a093e1f263224e69001715c06ddf336ec4b19fe4da44a8b103a1c09218b2d",
+      "bytes": 16647
     },
     {
       "path": "scripts/release-generation.mjs",
@@ -6407,8 +6437,8 @@
     },
     {
       "path": "scripts/release-identities.mjs",
-      "sha256": "sha256:9db723ffd1b463021d7eb9b3ac11d699dc368d1bb0bc455f9f9e542e09bb3296",
-      "bytes": 5604
+      "sha256": "sha256:7af32dba4f410a543d5dda1e2b241a620930320cb048682c5748dbbbf76bc488",
+      "bytes": 5852
     },
     {
       "path": "scripts/release-kits.mjs",
@@ -6442,8 +6472,8 @@
     },
     {
       "path": "scripts/release-review.mjs",
-      "sha256": "sha256:d761a8c6205fefac845f87b781ee43dc382320fa7235d17048fb2a0df8379486",
-      "bytes": 9067
+      "sha256": "sha256:5a4066f4b7c09fdbdfd1367f799573dc149dc9fbe2952cc7009128e608f855f0",
+      "bytes": 9388
     },
     {
       "path": "scripts/release-source.mjs",
@@ -6456,9 +6486,19 @@
       "bytes": 10380
     },
     {
+      "path": "scripts/reproduce-seed-policy.sh",
+      "sha256": "sha256:0652d54947ad7185529adc3b4c005b0a2a2fe5f88828c8347a92eae6db8207af",
+      "bytes": 1588
+    },
+    {
       "path": "scripts/seed-host.mjs",
       "sha256": "sha256:4e2184fa10d44e339bfd0f24b7e5511deaade8c7eb14148317437df2916d1c55",
       "bytes": 5482
+    },
+    {
+      "path": "scripts/seed-linux.mjs",
+      "sha256": "sha256:cb8dfb1a12d99dd0817adc0db43e88dbefa92c1b1d32bfd0d22202517f48136b",
+      "bytes": 4435
     },
     {
       "path": "scripts/seed-payload.mjs",
@@ -6466,19 +6506,29 @@
       "bytes": 4562
     },
     {
+      "path": "scripts/seed-policy.mjs",
+      "sha256": "sha256:ca31e74175c9d97ce9168c036249f0d295e5d3b45a30ef660c3f146424b555c3",
+      "bytes": 4617
+    },
+    {
       "path": "scripts/seed-pull-request.mjs",
-      "sha256": "sha256:7aaefbceea3867d815fae14ee632e5a7638df732b389481b21492ad63eed8880",
-      "bytes": 12039
+      "sha256": "sha256:7c1338003dad8754362cb67e9a1ce4543e79aa9c54a72523ca8a1ac90d8cba93",
+      "bytes": 14356
     },
     {
       "path": "scripts/seed-refresh.mjs",
-      "sha256": "sha256:0b1d549c10675dcc5dda8d941a9b9b6cacb2b4e1b416bb29bb1c8ad8a3b5b04a",
-      "bytes": 15154
+      "sha256": "sha256:3c7c999a9f0ccf6c81d6ba629f3104c9251711d745afa03a879090d263b878b0",
+      "bytes": 16880
+    },
+    {
+      "path": "scripts/seed-ubuntu.mjs",
+      "sha256": "sha256:4d14c16b59ff26b43f113d67a0312be89bc47c434aef1340f9efdeec91a25fd8",
+      "bytes": 3008
     },
     {
       "path": "scripts/seed-update.mjs",
-      "sha256": "sha256:80b4194fc26da812f49efdb2334a2a918cf817987d3f8b08c5ecc794929c8325",
-      "bytes": 14222
+      "sha256": "sha256:29007ad99c4665db701ada383f1b44a3d8e4c32294ebb9e0f6cc34d2add1cf84",
+      "bytes": 16064
     },
     {
       "path": "scripts/seed.mjs",
@@ -7156,6 +7206,11 @@
       "bytes": 2144
     },
     {
+      "path": "selfhost/toolchain/seed-refresh-policy.kelft",
+      "sha256": "sha256:6c6bc64247aca5c3586bdc4b882d2f7ba14f5db0f6821138e21c60d9540d83ab",
+      "bytes": 3206
+    },
+    {
       "path": "selfhost/toolchain/targets.kelft",
       "sha256": "sha256:ad3abc89dc316396b759ecc5b9b932d03dbcc7dab47acb0249d72230b0c1166e",
       "bytes": 13818
@@ -7736,9 +7791,14 @@
       "bytes": 5367
     },
     {
+      "path": "tests/seed-policy-cases.json",
+      "sha256": "sha256:0706abc5ef99aa6d4302ceeb5cdb1652a778643eb6b579c297c10a44c955539b",
+      "bytes": 10854
+    },
+    {
       "path": "tests/seed-refresh.test.mjs",
-      "sha256": "sha256:fae41a8fda579f663a365e2b4facd15261951fb72475c3aeca793aac27e55777",
-      "bytes": 32065
+      "sha256": "sha256:22246a2c5103cdaf513c2ec2614ad23a37bb2c3e02e0488c3ff1e8e5f32d68f1",
+      "bytes": 35861
     },
     {
       "path": "tests/source-archive.test.mjs",

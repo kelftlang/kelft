@@ -1,7 +1,9 @@
+import {runSeedRequest} from '../scripts/seed-policy.mjs';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import zlib from 'node:zlib';import {createHash} from 'node:crypto';
-import {staticRuntimeInputs} from '../scripts/seed-host.mjs';
-import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
+import {ubuntuBoundary,reviewedBoundaryChange,probeBoundary} from '../scripts/seed-ubuntu.mjs';
+import {staticRuntimeInputs} from '../scripts/seed-linux.mjs';
+import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {verifyDeltaEvidence,createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
 const oid=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),h=sha256('fixture'),candidate='a'.repeat(40),target='linux-x86_64';
 test('refresh admits only the reviewed trademark transition',()=>{
  const mark={path:'TRADEMARKS.md',bytes:3,sha256:sha256('old')},license={path:'LICENSE',bytes:4,sha256:sha256('same')};
@@ -53,7 +55,7 @@ function readJSONFixture(root,name){return JSON.parse(fs.readFileSync(path.join(
 test('native static runtime review is carried only for identical actual archives',t=>{const directory=scratch(t),rows=['libc.a','libgcc.a','libgcc_eh.a'].map(name=>({path:'/sdk/'+name,role:'static native runtime',sha256:sha256(name)}));put(directory,'bootstrap/sources/dependencies/'+target+'/index.json',{files:rows});const inspect=file=>({bytes:1,sha256:sha256(path.posix.basename(file))});assert.equal(staticRuntimeInputs(directory,target,inspect).length,3);assert.equal(staticRuntimeInputs(directory,target,inspect,file=>'/selected/'+path.posix.basename(file))[0].selectedPath,'/selected/libc.a');assert.throws(()=>staticRuntimeInputs(directory,target,inspect,()=>'/selected/different-libc.a'),/explicit dependency\/source review/);assert.throws(()=>staticRuntimeInputs(directory,target,()=>({bytes:1,sha256:h})),/explicit dependency\/source review/);});
 
 function historical(f){
- const files=readJSONFixture(f.directory,'.publication.json').files,compiler={bytes:8,sha256:sha256('compiler')},artifact={bytes:7,sha256:sha256('testing')},hosts={coordinator:h,boundary:h},policies={rebuild:artifact,testing:artifact},snapshot={id:BASELINE.snapshot,publicCommit:BASELINE.commit,version:'0.1.0-alpha.1',sourceInventorySHA256:sha256(JSON.stringify(files)),compilerSourcesSHA256:h,seeds:{[target]:{manifestSHA256:h,compilerSHA256:compiler.sha256,hosts}}},report={schema:'kelft.release-qualification/1',target,status:'passed',snapshot,seedManifestSHA256:h,generations:[{name:'S1',compiler,hosts},...['S2','S3'].map(name=>({name,compiler,object:artifact,policies,hosts,sourceInventorySHA256:h,producerCompilerSHA256:compiler.sha256,independentSourceCopy:name==='S3'}))],coverage:{tests:{failed:0,passed:38,cases:Array.from({length:38},(_,i)=>'test-'+i)},corpus:{failed:0,passed:53,cases:Array.from({length:53},(_,i)=>'case-'+i)}},emptyRuntimePATH:true,reproduciblePackage:true,extracted:{status:'passed',checks:['cli','hello','diagnostics','unicode-paths','source-edit','tampered-runtime','confinement','resource-limit','descendant-cleanup'].map(name=>({name,status:'passed'}))},artifact:{file:'old.tar.gz',...artifact}};
+ const files=readJSONFixture(f.directory,'.publication.json').files,compiler={bytes:8,sha256:sha256('compiler')},artifact={bytes:7,sha256:sha256('testing')},hosts={coordinator:h,boundary:f.seed.producer.boundarySHA256},policies={rebuild:artifact,testing:artifact},snapshot={id:BASELINE.snapshot,publicCommit:BASELINE.commit,version:'0.1.0-alpha.1',sourceInventorySHA256:sha256(JSON.stringify(files)),compilerSourcesSHA256:h,seeds:{[target]:{manifestSHA256:h,compilerSHA256:compiler.sha256,hosts}}},report={schema:'kelft.release-qualification/1',target,status:'passed',snapshot,seedManifestSHA256:h,generations:[{name:'S1',compiler,hosts},...['S2','S3'].map(name=>({name,compiler,object:artifact,policies,hosts,sourceInventorySHA256:h,producerCompilerSHA256:compiler.sha256,independentSourceCopy:name==='S3'}))],coverage:{tests:{failed:0,passed:38,cases:Array.from({length:38},(_,i)=>'test-'+i)},corpus:{failed:0,passed:53,cases:Array.from({length:53},(_,i)=>'case-'+i)}},emptyRuntimePATH:true,reproduciblePackage:true,extracted:{status:'passed',checks:['cli','hello','diagnostics','unicode-paths','source-edit','tampered-runtime','confinement','resource-limit','descendant-cleanup'].map(name=>({name,status:'passed'}))},artifact:{file:'old.tar.gz',...artifact}};
  return {report,files,release:readJSONFixture(f.directory,'release.json'),transport:{repository:BASELINE.repository,workflow:BASELINE.workflow,branch:BASELINE.branch,run:BASELINE.runID,commit:BASELINE.commit}};
 }
 test('historical compiler adoption retains raw reports and rejects changed compiler or testing inputs',t=>{
@@ -117,4 +119,58 @@ test('refresh artifacts require exact manual public producers and ZIP identities
 });
 test('workflow permissions, native cost limits and main rules match the operator policy',()=>{
  const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),release=fs.readFileSync(path.join(root,'.github/workflows/release.yml'),'utf8'),verify=fs.readFileSync(path.join(root,'.github/workflows/verify.yml'),'utf8'),rules=readJSONFixture(root,'.github/main.ruleset.json');assert.match(release,/options: \[verify, refresh-seeds, prepare, resume-draft, publish\]/);const native=release.split('\n  refresh-seeds:')[1].split('\n  seed-pr:')[0];assert.match(native,/max-parallel: 2/);assert.match(native,/contents: read/);assert.doesNotMatch(native,/contents: write|pull-requests: write/);const pr=release.split('\n  seed-pr:')[1].split('\n  draft:')[0];assert.match(pr,/contents: write/);assert.match(pr,/pull-requests: write/);assert.match(verify,/needs.source.outputs.seed_only != 'true'/);assert.deepEqual(rules.bypass_actors,[]);assert.equal(rules.enforcement,'active');assert.equal(rules.rules.find(row=>row.type==='pull_request').parameters.required_approving_review_count,0);assert.equal(rules.rules.find(row=>row.type==='required_status_checks').parameters.strict_required_status_checks_policy,true);
+});
+
+test('Ubuntu seed migration requires each exact reviewed artifact on the matching architecture',()=>{
+ const [binary,descriptor]=Object.values(ubuntuBoundary.files);
+ const request=[target,binary.before,binary.after,descriptor.before,descriptor.after];
+ assert.equal(reviewedBoundaryChange(...request),true);
+ for(let i=0;i<request.length;i++){
+  const wrong=[...request];wrong[i]=i===0?'linux-arm64':h;
+  assert.equal(reviewedBoundaryChange(...wrong),false);
+ }
+ assert.equal(reviewedBoundaryChange(...request.slice(0,4)),false);
+});
+test('Ubuntu seed smoke evidence requires a granted read and a capability denial',t=>{
+ for(const denied of ['error[KRT_CAPABILITY]','missing file']){
+  const dir=scratch(t),calls=[];
+  const run=(cli,args,name,exit)=>{calls.push([name,exit]);return {stdout:name==='granted-read'?'granted-sentinel':'',stderr:denied};};
+  if(denied==='missing file')assert.throws(()=>probeBoundary(dir,dir,run),/Withheld file denial/);
+  else assert.equal(probeBoundary(dir,dir,run).withheldRead,'KRT_CAPABILITY');
+  assert.deepEqual(calls,[['doctor-ubuntu',undefined],['granted-read',undefined],['withheld-read',1]]);
+ }
+});
+test('static libc update admits only the archive reviewed for this architecture',t=>{
+ const dir=scratch(t),names=['libc.a','libgcc.a','libgcc_eh.a'];
+ put(dir,'bootstrap/sources/dependencies/'+target+'/index.json',{files:names.map(name=>({path:'/sdk/'+name,role:'static runtime',sha256:sha256(name)}))});
+ put(dir,'host/native/linux-static-glibc/packages.json',{amd64:{deb:'x64.deb',debSHA256:h,archiveSHA256:sha256('reviewed')}});
+ const inspect=file=>({bytes:1,sha256:path.basename(file)==='libc.a'?sha256('reviewed'):sha256(path.basename(file))});
+ assert.equal(staticRuntimeInputs(dir,target,inspect)[0].package,'x64.deb');
+ assert.throws(()=>staticRuntimeInputs(dir,target,()=>({bytes:1,sha256:sha256('reviewed')})),/explicit dependency/);
+});
+
+test('independent PR review rejects a forged evidence reuse claim before writing seed files',t=>{
+ const f=fixture(t),baseline=historical(f),adoption=adoptCompiler({directory:f.directory,target,...baseline});
+ const seedPath='bootstrap/'+target+'/seed.json',prior=fs.readFileSync(path.join(f.directory,seedPath));
+ const record='bootstrap/'+target+'/provenance/refresh.json',delta=new Map([[record,{data:json({adoption})}]]);
+ verifyDeltaEvidence(f.directory,target,delta,baseline);
+ delta.get(record).data=json({adoption:{...adoption,languageReusable:!adoption.languageReusable}});
+ assert.throws(()=>verifyDeltaEvidence(f.directory,target,delta,baseline),/independent review/);
+ assert.deepEqual(fs.readFileSync(path.join(f.directory,seedPath)),prior);
+});
+
+test('native seed policy contract cases',()=>{
+ const cases=JSON.parse(fs.readFileSync(new URL('./seed-policy-cases.json',import.meta.url)));
+ for(const {name,request,expected} of cases)assert.equal(runSeedRequest(request),expected,name);
+});
+
+test('received report claiming success for a protected write is rejected before reading its payload',t=>{
+ const f=fixture(t),report=makeUpdate({...f,target,updates:delta(f),...f.context});
+ const name='bootstrap/'+target+'/rootfs/compiler',original=fs.readFileSync(path.join(f.directory,name));
+ report.files.unshift({path:name,before:sha256(original),after:h,bytes:7,mode:0o755});
+ const {id,...body}=report;report.id=hash(body);
+ let reads=0;
+ assert.throws(()=>validateUpdate(report,()=>{reads++;return Buffer.alloc(7);},f.directory,f.identity),/Unexpected or duplicate seed update/);
+ assert.equal(reads,0);
+ assert.deepEqual(fs.readFileSync(path.join(f.directory,name)),original);
 });

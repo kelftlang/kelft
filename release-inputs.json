@@ -12,6 +12,6 @@
     "windows-x86_64": "windows-2025",
     "windows-arm64": "windows-11-vs2026-arm",
     "macos-x86_64": "macos-15-intel",
-    "macos-arm64": "macos-14"
+    "macos-arm64": "macos-15"
   }
 }

@@ -4925,6 +4925,18 @@
       "path": "host/native/direct-targets.json"
     },
     {
+      "source": "native/linux-static-glibc/glibc_2.39-0ubuntu8.13.debian.tar.xz",
+      "path": "host/native/linux-static-glibc/glibc_2.39-0ubuntu8.13.debian.tar.xz"
+    },
+    {
+      "source": "native/linux-static-glibc/glibc_2.39-0ubuntu8.13.dsc",
+      "path": "host/native/linux-static-glibc/glibc_2.39-0ubuntu8.13.dsc"
+    },
+    {
+      "source": "native/linux-static-glibc/packages.json",
+      "path": "host/native/linux-static-glibc/packages.json"
+    },
+    {
       "source": "native/resource-contracts.json",
       "path": "host/native/resource-contracts.json"
     },
@@ -5013,6 +5025,14 @@
       "path": "licensing.json"
     },
     {
+      "source": "tools/compiler-release/maintenance/seed-policy-linux-x86_64",
+      "path": "maintenance/seed-policy-linux-x86_64"
+    },
+    {
+      "source": "tools/compiler-release/maintenance/seed-policy.json",
+      "path": "maintenance/seed-policy.json"
+    },
+    {
       "source": "tools/compiler-release/release-evidence/linux-arm64-relink.json",
       "path": "release-evidence/linux-arm64-relink.json"
     },
@@ -5043,6 +5063,10 @@
     {
       "source": "tools/compiler-release/scripts/archive.mjs",
       "path": "scripts/archive.mjs"
+    },
+    {
+      "source": "tools/compiler-release/scripts/build-ubuntu-boundary.py",
+      "path": "scripts/build-ubuntu-boundary.py"
     },
     {
       "source": "tools/compiler-release/scripts/build.mjs",
@@ -5141,12 +5165,24 @@
       "path": "scripts/release.mjs"
     },
     {
+      "source": "tools/compiler-release/scripts/reproduce-seed-policy.sh",
+      "path": "scripts/reproduce-seed-policy.sh"
+    },
+    {
       "source": "tools/compiler-release/scripts/seed-host.mjs",
       "path": "scripts/seed-host.mjs"
     },
     {
+      "path": "scripts/seed-linux.mjs",
+      "source": "tools/compiler-release/scripts/seed-linux.mjs"
+    },
+    {
       "source": "tools/compiler-release/scripts/seed-payload.mjs",
       "path": "scripts/seed-payload.mjs"
+    },
+    {
+      "source": "tools/compiler-release/scripts/seed-policy.mjs",
+      "path": "scripts/seed-policy.mjs"
     },
     {
       "source": "tools/compiler-release/scripts/seed-pull-request.mjs",
@@ -5155,6 +5191,10 @@
     {
       "source": "tools/compiler-release/scripts/seed-refresh.mjs",
       "path": "scripts/seed-refresh.mjs"
+    },
+    {
+      "source": "tools/compiler-release/scripts/seed-ubuntu.mjs",
+      "path": "scripts/seed-ubuntu.mjs"
     },
     {
       "source": "tools/compiler-release/scripts/seed-update.mjs",
@@ -5701,6 +5741,10 @@
       "path": "selfhost/toolchain/release-version.kelft"
     },
     {
+      "source": "selfhost/toolchain/seed-refresh-policy.kelft",
+      "path": "selfhost/toolchain/seed-refresh-policy.kelft"
+    },
+    {
       "source": "selfhost/toolchain/targets.kelft",
       "path": "selfhost/toolchain/targets.kelft"
     },
@@ -6051,6 +6095,10 @@
     {
       "source": "tools/compiler-release/tests/release.test.mjs",
       "path": "tests/release.test.mjs"
+    },
+    {
+      "source": "tools/compiler-release/tests/seed-policy-cases.json",
+      "path": "tests/seed-policy-cases.json"
     },
     {
       "source": "tools/compiler-release/tests/seed-refresh.test.mjs",

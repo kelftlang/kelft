@@ -1,4 +1,6 @@
+import {seedDecision} from './seed-policy.mjs';
 // Retained compiler evidence keeps its original producers and source snapshot.
+import {reviewedBoundaryChange} from './seed-ubuntu.mjs';
 import fs from 'node:fs';import path from 'node:path';
 import {readJSON,json,sha256,requireThat,safeFile,newDirectory} from './common.mjs';
 import {fileIdentity,validateQualification,TARGETS} from './release-contracts.mjs';
@@ -22,17 +24,25 @@ export async function loadBaseline({directory,target,out,token,fetcher=fetch}){
  for(const generation of report.generations.slice(1)){const suffix=target.startsWith('windows')?'.exe':'';for(const [name,identity]of [['rootfs/compiler'+suffix,generation.compiler],['compiler'+(suffix?'.obj':'.o'),generation.object],...Object.entries(generation.policies).map(([name,row])=>['rootfs/policies/'+name+suffix,row])])same(fileIdentity(safeFile(input,generation.name+'/'+name)),identity,'Retained output differs: '+name);}
  return {report,files:metadata.files,release:metadata.release,transport,input};
 }
-export function adoptCompiler({directory,target,report,files,release}){
+export function adoptCompiler({directory,target,report,files,release,coverageBoundary}){
  requireThat(TARGETS.includes(target)&&report.target===target&&report.snapshot.id===BASELINE.snapshot&&report.snapshot.publicCommit===BASELINE.commit,'Unexpected retained compiler evidence');validateQualification(report,report.snapshot);
  requireThat(sha256(JSON.stringify(files))===report.snapshot.sourceInventorySHA256,'Retained input inventory differs');
  const currentFiles=readJSON(path.join(directory,'.publication.json')).files,currentRelease=readJSON(path.join(directory,'release.json')),old=new Map(files.map(row=>[row.path,row]));
  same(release.targets[target],currentRelease.targets[target],'Compiler target contract changed');for(const key of ['coreVersion','intentVersion'])same(release[key],currentRelease[key],'Compiler language contract changed');
  const closure=inputClosure(directory,currentRelease.targets[target].entry,currentFiles);for(const row of closure){const prior=old.get(row.path);requireThat(prior?.sha256===row.sha256&&prior.bytes===row.bytes,'Compiler source changed: '+row.path);}
  for(const row of inputClosure(directory,'selfhost/toolchain/testing.kelft',currentFiles)){const prior=old.get(row.path);requireThat(prior?.sha256===row.sha256&&prior.bytes===row.bytes,'Testing policy source changed; targeted policy qualification required: '+row.path);}
- for(const row of executionInputs(currentFiles,target)){const prior=old.get(row.path);requireThat(prior?.sha256===row.sha256&&prior.bytes===row.bytes,'Compiler execution input changed: '+row.path);}
+ const member=(rows,name)=>rows.find(row=>row.path==='bootstrap/'+target+'/'+name)?.sha256??'';
+ const oldBoundary=member(files,'bin/kelft-boundary'),newBoundary=member(currentFiles,'bin/kelft-boundary');
+ const oldDescriptor=member(files,'supervisor.json'),newDescriptor=member(currentFiles,'supervisor.json');
+ const migrated=oldBoundary!==newBoundary||oldDescriptor!==newDescriptor;
+ if(migrated)requireThat(reviewedBoundaryChange(target,oldBoundary,newBoundary,oldDescriptor,newDescriptor),'Unreviewed supervisor transition');
+ for(const row of executionInputs(currentFiles,target)){const prior=old.get(row.path);requireThat(prior?.sha256===row.sha256&&prior.bytes===row.bytes||migrated&&row.path==='bootstrap/'+target+'/bin/kelft-boundary','Compiler execution input changed: '+row.path);}
  const suffix=target.startsWith('windows')?'.exe':'',seed=readJSON(path.join(directory,'bootstrap',target,'seed.json')),compiler=seed.files.find(row=>row.path==='rootfs/compiler'+suffix),testing=seed.files.find(row=>row.path==='rootfs/policies/testing'+suffix);
- requireThat(compiler?.sha256===report.generations[2].compiler.sha256&&compiler.sha256===seed.producer.compilerSHA256,'Retained compiler image changed');requireThat(testing?.sha256===report.generations[2].policies.testing.sha256,'Testing policy image changed');
+ requireThat(seedDecision('retain',compiler?.sha256,report.generations[2].compiler.sha256)==='allow'&&compiler.sha256===seed.producer.compilerSHA256,'Retained compiler image changed');requireThat(seedDecision('retain',testing?.sha256,report.generations[2].policies.testing.sha256)==='allow','Testing policy image changed');
+ if(migrated)requireThat(seed.producer.boundarySHA256===newBoundary&&seed.files.find(row=>row.path==='supervisor.json')?.sha256===newDescriptor,'Ubuntu supervisor metadata differs');
  const languageRows=rows=>rows.filter(row=>/^tests\/(?:kelft\/|fixtures\/|conformance\.json$|native-conformance\.json$)/.test(row.path));
- const languageReusable=JSON.stringify(languageRows(files))===JSON.stringify(languageRows(currentFiles));
+ const languageDecision=seedDecision('language',coverageBoundary??seed.producer.boundarySHA256,report.generations[2].hosts.boundary,sha256(json(languageRows(files))),sha256(json(languageRows(currentFiles))));
+ requireThat(['reuse','recheck'].includes(languageDecision),'Invalid language evidence identities');
+ const languageReusable=languageDecision==='reuse';
  return {schema:'kelft.compiler-adoption/1',target,compiler:report.generations[2].compiler,object:report.generations[2].object,coreSources:closure,executionInputs:executionInputs(currentFiles,target),languageReusable,originalSnapshotID:report.snapshot.id,originalReportSHA256:sha256(json(report)),producerCommit:BASELINE.commit,compilerGenerationsRebuilt:false};
 }

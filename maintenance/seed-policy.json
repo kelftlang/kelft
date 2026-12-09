@@ -1,0 +1,17 @@
+{
+  "schema": "kelft.seed-policy-bootstrap/1",
+  "entry": "selfhost/toolchain/seed-refresh-policy.kelft",
+  "sourceSHA256": "sha256:6c6bc64247aca5c3586bdc4b882d2f7ba14f5db0f6821138e21c60d9540d83ab",
+  "linuxArchiveSHA256": "sha256:1fc5982ccbbeaa14708bfe7093719115f895e734a92b7d0febb5431a81f4b259",
+  "linuxCompilerSHA256": "sha256:d2e3767252d3820acc593a6477d4784d5f56cc7155c1132bfc7b8571d6dfd2a3",
+  "linuxExecutableSHA256": "sha256:5c0b218cdb3abb53bb2bf7158f0598f698ba13c83b8e206ded515169a5e6624a",
+  "retainedCompilers": {
+    "linux-x86_64": "sha256:d2e3767252d3820acc593a6477d4784d5f56cc7155c1132bfc7b8571d6dfd2a3",
+    "linux-arm64": "sha256:7d470de17e961286d51be6affc34b8f7b8700b4f10868b12489da4841293e712",
+    "windows-x86_64": "sha256:756320eda46b0adb947e9f8053c6f9527d05c201013d147c81db5f2e1a30354d",
+    "windows-arm64": "sha256:d1efb818c32864ad3f99780e3df09f1ddae9f904280a211fae6178b792ed6f4d",
+    "macos-x86_64": "sha256:213dc4136f608660476b4dde31c094d2c6f2271251f308049ccfce105d16099d",
+    "macos-arm64": "sha256:bee54f1159def076cdc9d0f358b0c6425ad5a3effd74f0f7da3ada86e5d07500"
+  },
+  "windowsExecutableSHA256": "sha256:b3b8aa3828f11f1014d3b16ae241ed1b1dbcfbb23bf13441c3c072b5e2c95ff0"
+}

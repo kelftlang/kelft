@@ -4336,6 +4336,24 @@
       "decision": "satisfied",
       "basis": "Initial binary trust is disclosed. The exact reviewed host, compiler and permitted platform inputs have inventories and corresponding source archives; preparation evidence does not imply release certification.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
       "carriedForwardFrom": "sha256:5b0bb6cbcad0a84bd5dd2499e6771af0b4a817df20b6cb97df97842908287098"
+    },
+    {
+      "path": "host/native/linux-static-glibc/glibc_2.39-0ubuntu8.13.debian.tar.xz",
+      "sha256": "sha256:55f770650ed35a69b68cb8cf4d3bbc7e6e14d98855c6ff25540a37682c334be8",
+      "decision": "satisfied",
+      "basis": "Verified against Ubuntu noble-security signed package and source indexes for glibc 2.39-0ubuntu8.13. The seed corresponding sources carry this descriptor and packaging patch alongside the retained upstream source and notices. Publication requires modified-runtime relink evidence matching the selected static archives."
+    },
+    {
+      "path": "host/native/linux-static-glibc/glibc_2.39-0ubuntu8.13.dsc",
+      "sha256": "sha256:94247f84ef4e06270320dfffbc608d7fefa5f3afa5426a1699e87ca9aedbe28b",
+      "decision": "satisfied",
+      "basis": "Verified against Ubuntu noble-security signed package and source indexes for glibc 2.39-0ubuntu8.13. The seed corresponding sources carry this descriptor and packaging patch alongside the retained upstream source and notices. Publication requires modified-runtime relink evidence matching the selected static archives."
+    },
+    {
+      "path": "host/native/linux-static-glibc/packages.json",
+      "sha256": "sha256:34a1923b78ab81d3a81469cad31296237ee4f73f88607d2261d0c75dc2c6f265",
+      "decision": "satisfied",
+      "basis": "Verified against Ubuntu noble-security signed package and source indexes for glibc 2.39-0ubuntu8.13. The seed corresponding sources carry this descriptor and packaging patch alongside the retained upstream source and notices. Publication requires modified-runtime relink evidence matching the selected static archives."
     }
   ],
   "relink": [
