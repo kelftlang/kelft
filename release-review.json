@@ -396,10 +396,10 @@
     },
     {
       "path": "bootstrap/assets.json",
-      "sha256": "sha256:cd0e67d96190b4fc9f0699e56a8c83d1e8ad3aaf8dcf4ce00d2f28b1d99b3ce5",
+      "sha256": "sha256:db3513e4573efc61ccfc59330ece4f7dd0a5fc1cdabf8dc70383df6725323097",
       "decision": "satisfied",
-      "basis": "Reviewed native-only allowlist binds executable bytes, notices, corresponding sources, split payloads and recorded modes.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
-      "carriedForwardFrom": "sha256:8cc8d401e30667e9b99dac25ecd2dc72c5757afe9cae81ae0e6ca29f4d32eee9"
+      "basis": "Reviewed native-only allowlist binds executable bytes, notices, corresponding sources, split payloads and recorded modes.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
+      "carriedForwardFrom": "sha256:5b0bb6cbcad0a84bd5dd2499e6771af0b4a817df20b6cb97df97842908287098"
     },
     {
       "path": "bootstrap/linux-arm64/notices/cargo/adler2-2.0.1/LICENSE-0BSD",
@@ -3406,10 +3406,10 @@
     },
     {
       "path": "bootstrap/sources/windows-x86_64.tar.gz",
-      "sha256": "sha256:8dc9b49bdf680d4419341d81cde02cb2cbf9f31f9e282cdd8344201a7b6087c2",
+      "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c",
       "decision": "satisfied",
-      "basis": "Offer the authenticated corresponding first-party, locked Cargo and GNU source inputs with the same access as binary assets; preserve original descriptors, patches, license files and modification/relink instructions.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
-      "carriedForwardFrom": "sha256:8cc8d401e30667e9b99dac25ecd2dc72c5757afe9cae81ae0e6ca29f4d32eee9"
+      "basis": "Offer the authenticated corresponding first-party, locked Cargo and GNU source inputs with the same access as binary assets; preserve original descriptors, patches, license files and modification/relink instructions.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
+      "carriedForwardFrom": "sha256:5b0bb6cbcad0a84bd5dd2499e6771af0b4a817df20b6cb97df97842908287098"
     },
     {
       "path": "bootstrap/windows-arm64/notices/cargo/adler2-2.0.1/LICENSE-0BSD",
@@ -4332,10 +4332,10 @@
     },
     {
       "path": "bootstrap/windows-x86_64/seed.json",
-      "sha256": "sha256:7fd9dbbb93aa4f3b0be17007d52d79df09ae8b1f17b96c5b0d34f5cd7f415e2d",
+      "sha256": "sha256:bdd5a605ce1a551a897357cc81b893c230400514985e8ddad1acd770c30a4047",
       "decision": "satisfied",
-      "basis": "Initial binary trust is disclosed. The exact reviewed host, compiler and permitted platform inputs have inventories and corresponding source archives; preparation evidence does not imply release certification.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
-      "carriedForwardFrom": "sha256:8cc8d401e30667e9b99dac25ecd2dc72c5757afe9cae81ae0e6ca29f4d32eee9"
+      "basis": "Initial binary trust is disclosed. The exact reviewed host, compiler and permitted platform inputs have inventories and corresponding source archives; preparation evidence does not imply release certification.; unchanged dependency/license/notice inputs authenticated by seed-refresh delta; unchanged dependency/license/notice inputs authenticated by seed-refresh delta",
+      "carriedForwardFrom": "sha256:5b0bb6cbcad0a84bd5dd2499e6771af0b4a817df20b6cb97df97842908287098"
     }
   ],
   "relink": [
@@ -4358,38 +4358,13 @@
   ],
   "seedRefresh": {
     "schema": "kelft.seed-review-carry-forward/1",
-    "priorReviewSHA256": "sha256:8cc8d401e30667e9b99dac25ecd2dc72c5757afe9cae81ae0e6ca29f4d32eee9",
-    "obligationsSHA256": "sha256:c2b001589ec0e1eafe0296c3b15f6e7788c7f3b536d8e23cf945d788ad1cf2ba",
+    "priorReviewSHA256": "sha256:5b0bb6cbcad0a84bd5dd2499e6771af0b4a817df20b6cb97df97842908287098",
+    "obligationsSHA256": "sha256:3a756c7e8c1536fcc1d65109fede5358dc2758518ade6ddb765f4d869a93d4ca",
     "reports": [
       {
-        "target": "linux-x86_64",
-        "id": "sha256:bc9f7f3c2a13996d8a46b3abd82e69558adf7013b4a5950b87178f1c001ed841",
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
-      },
-      {
-        "target": "linux-arm64",
-        "id": "sha256:c9c857c1a9726a9f667d4b3efa99fdafd84cf9e23252419a8ad4186fddd309c2",
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
-      },
-      {
         "target": "windows-x86_64",
-        "id": "sha256:cd4b8ffa5dd3018b87318eede5c46a67278ca0cbe1df7601c60a07c1dacd8f00",
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
-      },
-      {
-        "target": "windows-arm64",
-        "id": "sha256:4348df5758ebebc5c03d538231184597c0a7d76128df28a68a20e24695c0c99c",
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
-      },
-      {
-        "target": "macos-x86_64",
-        "id": "sha256:d00b0efae6adf07deb4b3168c82fb8b6f85e7032995bce97309f86988050deda",
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
-      },
-      {
-        "target": "macos-arm64",
-        "id": "sha256:a68dd26ac6f20fff4b83ae735766c5fbf7427209664f5ae425037d0694a67126",
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+        "id": "sha256:8e2b417369724427cfb7c7b8b370ad6c1333253100e12e53fbd24421ee8d271a",
+        "sourceCommit": "2aeb1d18a598b2cece4701b61df8acab9d35728e"
       }
     ]
   },

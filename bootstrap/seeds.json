@@ -1,6 +1,6 @@
 {
   "schema": "kelft.native-seeds/1",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "hosts": [
     {
       "target": "linux-x86_64",
@@ -43,8 +43,8 @@
       ],
       "releaseEligible": false,
       "componentRefresh": {
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-        "reportSHA256": "sha256:ce0d5a9c31dcaa5534d715c10cca612a0bfc83c3cac2093584569fbc691abe17"
+        "sourceCommit": "2aeb1d18a598b2cece4701b61df8acab9d35728e",
+        "reportSHA256": "sha256:237e2dfe3beb21eab925938ae8160ea591f64ed6e59966e6e40148aa55d24c60"
       }
     },
     {
