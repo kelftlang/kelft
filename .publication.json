@@ -2,7 +2,7 @@
   "schema": "kelft.public-export/1",
   "kind": "compiler",
   "sourceRevision": "23fdc948bfc6646423ec3bfe009a3219239b5068",
-  "sourceDirty": false,
+  "sourceDirty": true,
   "publication": "prepared-not-published",
   "files": [
     {
@@ -112,8 +112,8 @@
     },
     {
       "path": "bootstrap/assets.json",
-      "sha256": "sha256:cd0e67d96190b4fc9f0699e56a8c83d1e8ad3aaf8dcf4ce00d2f28b1d99b3ce5",
-      "bytes": 237891
+      "bytes": 237891,
+      "sha256": "sha256:db3513e4573efc61ccfc59330ece4f7dd0a5fc1cdabf8dc70383df6725323097"
     },
     {
       "path": "bootstrap/linux-arm64/READY",
@@ -3767,8 +3767,8 @@
     },
     {
       "path": "bootstrap/seeds.json",
-      "sha256": "sha256:a1e22c967329db09f594c73580c5ed7f17e63534db1468faf001e17a7a85c803",
-      "bytes": 3308
+      "bytes": 3308,
+      "sha256": "sha256:aba36ce9241874dacb1f5158f49c92ac0a03422cb5478e23a17044e348ae4fa5"
     },
     {
       "path": "bootstrap/sources/dependencies/cargo/adler2-2.0.1.crate",
@@ -4617,8 +4617,8 @@
     },
     {
       "path": "bootstrap/sources/windows-x86_64.tar.gz",
-      "sha256": "sha256:8dc9b49bdf680d4419341d81cde02cb2cbf9f31f9e282cdd8344201a7b6087c2",
-      "bytes": 1583427
+      "bytes": 3202310,
+      "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c"
     },
     {
       "path": "bootstrap/windows-arm64/READY",
@@ -5137,8 +5137,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/bin/kelft.exe",
-      "sha256": "sha256:1378f307876b99c21139399fe35b5b549676a35dcbdf3217112fa186e5fd64d4",
-      "bytes": 4846592
+      "bytes": 7243264,
+      "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f"
     },
     {
       "path": "bootstrap/windows-x86_64/notices/cargo/adler2-2.0.1/LICENSE-0BSD",
@@ -5542,8 +5542,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/provenance/refresh.json",
-      "sha256": "sha256:f93dba07f81a50655b074eb93bb78b87eb6bab553c23c9524ce3a39a50b18823",
-      "bytes": 41340
+      "bytes": 41442,
+      "sha256": "sha256:3ca50c317ca0712a64fbb2d9116f091424a9129a630452cb97bce0f9d0884041"
     },
     {
       "path": "bootstrap/windows-x86_64/provenance/seed.json",
@@ -5552,8 +5552,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/release.json",
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
-      "bytes": 123
+      "bytes": 123,
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
     },
     {
       "path": "bootstrap/windows-x86_64/rootfs/compiler.exe",
@@ -5622,8 +5622,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/seed.json",
-      "sha256": "sha256:7fd9dbbb93aa4f3b0be17007d52d79df09ae8b1f17b96c5b0d34f5cd7f415e2d",
-      "bytes": 22721
+      "bytes": 22721,
+      "sha256": "sha256:bdd5a605ce1a551a897357cc81b893c230400514985e8ddad1acd770c30a4047"
     },
     {
       "path": "docs/architecture.md",
@@ -6292,8 +6292,8 @@
     },
     {
       "path": "publication.json",
-      "sha256": "sha256:8e109244af1ba28cfe6ba7cee7ce07276d73d441c7a4d63598a35cbb61dc1449",
-      "bytes": 273051
+      "bytes": 273051,
+      "sha256": "sha256:8e109244af1ba28cfe6ba7cee7ce07276d73d441c7a4d63598a35cbb61dc1449"
     },
     {
       "path": "release-evidence/linux-arm64-relink.json",
@@ -6322,8 +6322,8 @@
     },
     {
       "path": "release-review.json",
-      "sha256": "sha256:5b0bb6cbcad0a84bd5dd2499e6771af0b4a817df20b6cb97df97842908287098",
-      "bytes": 299656
+      "bytes": 298862,
+      "sha256": "sha256:6b67634437e7ceaf643900866a0798d11c887413b78eab3864776bebbc308d4f"
     },
     {
       "path": "release.json",
@@ -7744,6 +7744,13 @@
       "path": "tests/source-archive.test.mjs",
       "sha256": "sha256:d0675804074d85bf6d766fffeecdfb76da9c6a3cbe8f80816d316f4a1f0944ed",
       "bytes": 2450
+    }
+  ],
+  "generatedSeeds": [
+    {
+      "target": "windows-x86_64",
+      "sourceCommit": "2aeb1d18a598b2cece4701b61df8acab9d35728e",
+      "reportSHA256": "sha256:237e2dfe3beb21eab925938ae8160ea591f64ed6e59966e6e40148aa55d24c60"
     }
   ]
 }
