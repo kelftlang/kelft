@@ -21,7 +21,17 @@ export async function packageBuild(buildDirectory, output, notices, directory = 
   const noticeRows = inventory(notices); requireThat(noticeRows.length > 0, 'Empty dependency notices');
   for (const row of noticeRows) rows.push({path: 'licenses/dependencies/' + row.path, file: safeFile(notices, row.path), mode: 0o644});
   rows.push({path: 'release.json', data: json(release), mode: 0o644});
+  if (build.target === 'linux-x86_64' && fs.existsSync(path.join(directory,'scripts/prepare-ubuntu-boundary.py'))) {
+    requireThat(readJSON(path.join(packageRoot,'supervisor.json')).hostBoundary?.systemReceipt === 'ubuntu-boundary-v1', 'Refresh the Linux x86-64 boundary before packaging Ubuntu preparation');
+    rows.push({path:'tools/prepare-ubuntu-boundary.py',file:safeFile(directory,'scripts/prepare-ubuntu-boundary.py'),mode:0o644});
+  }
   rows.push({path: 'README.md', file: safeFile(directory,'INSTALL.md'), mode: 0o644});
+  if (build.authoringPolicySHA256) {
+    const example = 'examples/requirement-reviewer';
+    for (const row of inventory(safeFile(directory, example))) {
+      rows.push({path: example + '/' + row.path, file: safeFile(directory, example + '/' + row.path), mode: 0o644});
+    }
+  }
   rows.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   requireThat(new Set(rows.map(r => r.path.toLowerCase())).size === rows.length, 'Package path collision');
   output = newDirectory(output);

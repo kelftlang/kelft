@@ -3,7 +3,7 @@ import {treeHash} from './build-inputs.mjs';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 import {repo,hash,writeJson} from './ai/common.mjs';
 import {inventorySDK,nativeFileHash} from './direct-toolchain.mjs';
-export function buildWindowsInstalledHost({directory,packageRoot,compiler,configuration,run,targetCatalog=null,componentPolicy=null,workspacePolicy=null,testingPolicy=null,rebuildPolicy=null,hostSystemInputs=false,retainedBoundary=null}){
+export function buildWindowsInstalledHost({directory,packageRoot,compiler,configuration,run,targetCatalog=null,componentPolicy=null,workspacePolicy=null,authoringPolicy=null,testingPolicy=null,rebuildPolicy=null,hostSystemInputs=false,retainedBoundary=null}){
  assert.equal(process.platform,'win32');assert.ok(['x64','arm64'].includes(process.arch));fs.mkdirSync(directory,{recursive:true});
  const workspacePolicySHA256=workspacePolicy?hash(fs.readFileSync(workspacePolicy)):null;
  const hostInputs=['driver/Cargo.toml','driver/Cargo.lock','driver/build.rs','driver/release.json'],sourceHash=treeHash(repo,['driver/src'],hostInputs),rebuildPolicySHA256=rebuildPolicy?hash(fs.readFileSync(rebuildPolicy)):null;
@@ -16,6 +16,7 @@ export function buildWindowsInstalledHost({directory,packageRoot,compiler,config
  const flags=['-C','target-feature=+crt-static','-C','link-arg=/Brepro','-C','link-arg=/DEBUG:NONE','-C','link-arg=/PDB:NONE','--remap-path-prefix='+repo+'=/source'];
  const env={...process.env,LINK:'',_LINK_:'',CARGO_NET_OFFLINE:'true',CARGO_TARGET_DIR:path.join(directory,'target'),KELFT_NATIVE_PINS:pins,SOURCE_DATE_EPOCH:'0',CARGO_ENCODED_RUSTFLAGS:flags.join('\u001f')};delete env.RUSTFLAGS;delete env.KELFT_OPTIONAL_ENGINE_PROFILES_SHA256;
  delete env.KELFT_TARGET_CATALOG;delete env.KELFT_COMPONENT_POLICY;
+ delete env.KELFT_AUTHORING_POLICY;if(authoringPolicy)env.KELFT_AUTHORING_POLICY=path.resolve(authoringPolicy);
  delete env.KELFT_WORKSPACE_POLICY;if(workspacePolicy)env.KELFT_WORKSPACE_POLICY=path.resolve(workspacePolicy);
  delete env.KELFT_REBUILD_POLICY;if(rebuildPolicy)env.KELFT_REBUILD_POLICY=path.resolve(rebuildPolicy);
  delete env.KELFT_TESTING_POLICY;if(testingPolicy)env.KELFT_TESTING_POLICY=path.resolve(testingPolicy);
@@ -40,5 +41,5 @@ export function buildWindowsInstalledHost({directory,packageRoot,compiler,config
  assert.equal(nativeFileHash(rustc),rustcSHA256);assert.equal(nativeFileHash(cargoPath),cargoSHA256);assert.deepEqual(inventorySDK(path.join(sysroot,'lib')),rustLibraries);assert.equal(nativeFileHash(path.join(repo,'driver/Cargo.lock')),lockSHA256);
  assert.equal(treeHash(repo,['driver/src'],hostInputs),sourceHash,'native host sources changed');if(rebuildPolicy)assert.equal(hash(fs.readFileSync(rebuildPolicy)),rebuildPolicySHA256);
  assert.equal(hash(fs.readFileSync(path.join(bin,'kelft-boundary.exe'))),boundaryHash,'retained boundary changed');
- const record={sourceHash,rebuildPolicySHA256,boundaryReused:retainedBoundary!==null,schema:'kelft-windows-installed-host-build/1',triple,version,cargo:{path:cargoPath,sha256:cargoSHA256},rustLibraries,lockSHA256,rustc:{path:rustc,sha256:hash(fs.readFileSync(rustc))},compilerHash,configurationHash,boundaryHash,coordinatorHash:hash(fs.readFileSync(coordinator)),workspacePolicySHA256,engineProfilesHash,crossProfileHash,systemInputBinding:hostSystemInputs?'development-host-system32/1':'package-sha256/1',wasmEngineLinked:false,dependencyTree:tree};writeJson(path.join(directory,'report.json'),record);return record;
+ const record={sourceHash,authoringPolicySHA256:authoringPolicy?nativeFileHash(authoringPolicy):null,rebuildPolicySHA256,boundaryReused:retainedBoundary!==null,schema:'kelft-windows-installed-host-build/1',triple,version,cargo:{path:cargoPath,sha256:cargoSHA256},rustLibraries,lockSHA256,rustc:{path:rustc,sha256:hash(fs.readFileSync(rustc))},compilerHash,configurationHash,boundaryHash,coordinatorHash:hash(fs.readFileSync(coordinator)),workspacePolicySHA256,engineProfilesHash,crossProfileHash,systemInputBinding:JSON.parse(fs.readFileSync(configuration)).systemInputBinding??(hostSystemInputs?'development-host-system32/1':'package-sha256/1'),wasmEngineLinked:false,dependencyTree:tree};writeJson(path.join(directory,'report.json'),record);return record;
 }

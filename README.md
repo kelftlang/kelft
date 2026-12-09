@@ -2,14 +2,31 @@
 
 **[Download the alpha — v0.1.0-alpha.2](https://github.com/kelftlang/kelft/releases/tag/v0.1.0-alpha.2)**
 
+**Build with AI. Stay in control.**
+
+Kelft is an AI-native, intent-first programming language designed to keep people
+in control of AI-generated software. People define requirements and authority;
+AI can propose implementations; trusted checks and explicit review control what
+gets accepted. Compilation of accepted source requires no AI.
+
 Kelft compiles typed programs to native code. Its self-hosted compiler is written
 in Kelft and includes source checking, deterministic object emission, and
 capability-controlled execution. Core describes executable programs; Intent
 describes outcomes, constraints, and verification contracts.
 
-The compiler version is **0.1.0-alpha.2**, an experimental alpha. Compiler, Core,
+The candidate compiler version is **0.1.0-alpha.3**, an experimental alpha. Compiler, Core,
 Intent, and specification versions identify separate contracts. See the
 [changelog](CHANGELOG.md) and [release information](RELEASES.md).
+
+The broader development workflow combines supported executable contracts,
+protected permissions, reviewed proposals and recorded acceptance evidence.
+These authoring workflows and optional targets are distinct from the commands
+and components included in this native alpha. Start with this package's native
+checking, building and running instructions below; consult the
+[Intent development contract](spec/intent-v0.2.md) for the broader model.
+Checking declarations does not establish that all requirements hold, and
+reproducible builds do not guarantee correctness or security. The broader safety
+benefits of this approach remain a research question.
 
 ## Install
 

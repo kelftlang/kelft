@@ -1,4 +1,5 @@
 //! Informational commands do not initialize project authority or launch workers.
+pub const AUTHORING_HELP: &str = "Usage: kelft synth INTENT --config CONFIG\nStage a single-file Core proposal using codex, claude-code, grok-build, openai-responses or claude-api.\n";
 use crate::native_target::Target;
 use std::{fs,io::Read,path::Path};
 
@@ -36,6 +37,8 @@ Commands:\n\
   metadata|tree|lock [--manifest-path kelft.toml] [--locked] [--offline] [--json]\n\
   native-build SOURCE --project-root ROOT -o EXECUTABLE\n\
   run SOURCE --project-root ROOT [--capabilities POLICY] [-- ARGS...]\n\
+  synth INTENT --config CONFIG  (authoring-capable packages)\n\
+  review DIR | accept DIR --hash HASH | recover DIR --hash HASH\n\
   intent verify INTENT SOURCE POLICY FIXTURES --project-root ROOT [--json]\n\
   intent accept INTENT SOURCE POLICY FIXTURES LEDGER --project-root ROOT [--json]\n\
   engine-run javascript|wasm MODULE --project-root ROOT [--policy POLICY] [-- ARGS...]\n\
@@ -83,6 +86,10 @@ pub fn information(args: &[String]) -> Result<Option<String>, &'static str> {
             }
             let topic = args.get(1).map(String::as_str);
             let text = match topic {
+                Some("review") => "Usage: kelft review DIR\nShow changes, registered fixture outcomes and the proposal review hash.\n",
+                Some("accept") => "Usage: kelft accept DIR --hash HASH\nRecheck and apply the reviewed source proposal.\n",
+                Some("recover") => "Usage: kelft recover DIR --hash HASH\nRecover interrupted source proposal acceptance.\n",
+                Some("synth") => AUTHORING_HELP,
                 Some("rebuild") => "Usage: kelft rebuild [--source DIRECTORY] [--out DIRECTORY] [--json]\nRebuild the Kelft compiler offline with this installation's native host and linker.\nDefaults to the current source directory and build/local below that source.\n",
                 Some("test") => "Usage: kelft test [PATH] [--corpus] [--filter TEXT] [--shard I/N] [--list] [--json] [--project-root ROOT] [--capabilities POLICY]\nRun native Kelft test functions, isolated per case. Defaults to tests/kelft.\nWith --corpus, run shared conformance fixtures (default tests/conformance.json).\n",
                 None => USAGE,

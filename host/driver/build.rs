@@ -11,6 +11,12 @@ fn main() {
         assert!(value=="1" && std::env::var("CARGO_CFG_TARGET_OS").as_deref()==Ok("windows") && std::env::var_os("KELFT_TESTING_POLICY").is_some(),"host System32 binding is restricted to explicit Windows development testing builds");
         println!("cargo:rustc-cfg=kelft_development_windows_system_inputs");
     }
+    println!("cargo:rustc-check-cfg=cfg(kelft_authoring)");
+    println!("cargo:rerun-if-env-changed=KELFT_AUTHORING_POLICY");
+    if let Some(path)=std::env::var_os("KELFT_AUTHORING_POLICY") {
+        println!("cargo:rerun-if-changed={}",std::path::Path::new(&path).display());
+        println!("cargo:rustc-cfg=kelft_authoring");
+    }
     println!("cargo:rustc-check-cfg=cfg(kelft_testing)");
     println!("cargo:rerun-if-env-changed=KELFT_TESTING_POLICY");
     if let Some(path)=std::env::var_os("KELFT_TESTING_POLICY") {

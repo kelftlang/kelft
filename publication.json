@@ -4557,6 +4557,26 @@
       "path": "examples/relay/widgets.kelft"
     },
     {
+      "source": "tests/fixtures/requirement-reviewer/config.json",
+      "path": "examples/requirement-reviewer/config.json"
+    },
+    {
+      "source": "tests/fixtures/requirement-reviewer/fixtures/current.json",
+      "path": "examples/requirement-reviewer/fixtures/current.json"
+    },
+    {
+      "source": "tests/fixtures/requirement-reviewer/fixtures/stale.json",
+      "path": "examples/requirement-reviewer/fixtures/stale.json"
+    },
+    {
+      "source": "tests/fixtures/requirement-reviewer/policy.json",
+      "path": "examples/requirement-reviewer/policy.json"
+    },
+    {
+      "source": "tests/fixtures/requirement-reviewer/reviewer.kelft",
+      "path": "examples/requirement-reviewer/reviewer.kelft"
+    },
+    {
       "source": "tools/compiler-release/host/README.md",
       "path": "host/README.md"
     },
@@ -4575,6 +4595,10 @@
     {
       "source": "driver/release.json",
       "path": "host/driver/release.json"
+    },
+    {
+      "source": "driver/src/authoring-result.schema.json",
+      "path": "host/driver/src/authoring-result.schema.json"
     },
     {
       "source": "driver/src/broker_wasi.rs",
@@ -4629,6 +4653,14 @@
       "path": "host/driver/src/installed.rs"
     },
     {
+      "source": "driver/src/installed_api_provider.rs",
+      "path": "host/driver/src/installed_api_provider.rs"
+    },
+    {
+      "source": "driver/src/installed_authoring.rs",
+      "path": "host/driver/src/installed_authoring.rs"
+    },
+    {
       "source": "driver/src/installed_boundary_linux.rs",
       "path": "host/driver/src/installed_boundary_linux.rs"
     },
@@ -4647,6 +4679,14 @@
     {
       "source": "driver/src/installed_execution.rs",
       "path": "host/driver/src/installed_execution.rs"
+    },
+    {
+      "source": "driver/src/installed_intent_checks.rs",
+      "path": "host/driver/src/installed_intent_checks.rs"
+    },
+    {
+      "source": "driver/src/installed_intent_ledger.rs",
+      "path": "host/driver/src/installed_intent_ledger.rs"
     },
     {
       "source": "driver/src/installed_linux_host.rs",
@@ -4905,6 +4945,10 @@
       "path": "host/native/standalone/supervisor.c"
     },
     {
+      "source": "native/standalone/ubuntu-boundary.h",
+      "path": "host/native/standalone/ubuntu-boundary.h"
+    },
+    {
       "source": "tools/compiler-release/host/scripts/ai/common.mjs",
       "path": "host/scripts/ai/common.mjs"
     },
@@ -5015,6 +5059,10 @@
     {
       "source": "tools/compiler-release/scripts/package.mjs",
       "path": "scripts/package.mjs"
+    },
+    {
+      "source": "tools/compiler-release/scripts/prepare-ubuntu-boundary.py",
+      "path": "scripts/prepare-ubuntu-boundary.py"
     },
     {
       "source": "tools/compiler-release/scripts/prepare.mjs",
@@ -5629,12 +5677,20 @@
       "path": "selfhost/toolchain/inspect.kelft"
     },
     {
+      "source": "selfhost/toolchain/intent-authoring.kelft",
+      "path": "selfhost/toolchain/intent-authoring.kelft"
+    },
+    {
       "source": "selfhost/toolchain/object.kelft",
       "path": "selfhost/toolchain/object.kelft"
     },
     {
       "source": "selfhost/toolchain/pins.kelft",
       "path": "selfhost/toolchain/pins.kelft"
+    },
+    {
+      "source": "selfhost/toolchain/proposal-files.kelft",
+      "path": "selfhost/toolchain/proposal-files.kelft"
     },
     {
       "source": "selfhost/toolchain/rebuild.kelft",

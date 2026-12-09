@@ -37,22 +37,28 @@ pub fn unhex(input:&str)->Vec<u8>{input.as_bytes().chunks_exact(2).map(|p|{let d
 
 /// serde_json::Value normally replaces duplicate object keys. Reject them at
 /// every depth before decoding a capability-bearing request.
-pub fn decode(raw:&str)->Result<Envelope,serde_json::Error>{
- struct Strict(Value);
- impl<'de> Deserialize<'de> for Strict {
+pub fn decode(raw:&str)->Result<Envelope,serde_json::Error>{serde_json::from_value(strict_json(raw)?)}
+pub fn strict_json(raw:&str)->Result<Value,serde_json::Error>{
+ strict_value::<false>(raw)
+}
+pub fn strict_provider_json(raw:&str)->Result<Value,serde_json::Error>{strict_value::<true>(raw)}
+fn strict_value<const DECIMALS:bool>(raw:&str)->Result<Value,serde_json::Error>{
+ struct Strict<const D:bool>(Value);
+ impl<'de,const F:bool> Deserialize<'de> for Strict<F> {
   fn deserialize<D:serde::Deserializer<'de>>(d:D)->Result<Self,D::Error>{
-   struct Visitor;impl<'de> serde::de::Visitor<'de> for Visitor{type Value=Strict;fn expecting(&self,f:&mut std::fmt::Formatter)->std::fmt::Result{f.write_str("unique-key JSON")}
-    fn visit_bool<E:serde::de::Error>(self,v:bool)->Result<Strict,E>{Ok(Strict(Value::Bool(v)))}
-    fn visit_i64<E:serde::de::Error>(self,v:i64)->Result<Strict,E>{Ok(Strict(v.into()))}
-    fn visit_u64<E:serde::de::Error>(self,v:u64)->Result<Strict,E>{Ok(Strict(v.into()))}
-    fn visit_str<E:serde::de::Error>(self,v:&str)->Result<Strict,E>{Ok(Strict(v.into()))}
-    fn visit_unit<E:serde::de::Error>(self)->Result<Strict,E>{Ok(Strict(Value::Null))}
-    fn visit_seq<A:serde::de::SeqAccess<'de>>(self,mut a:A)->Result<Strict,A::Error>{let mut values=vec![];while let Some(Strict(v))=a.next_element()?{values.push(v);}Ok(Strict(Value::Array(values)))}
-    fn visit_map<A:serde::de::MapAccess<'de>>(self,mut a:A)->Result<Strict,A::Error>{let mut values=serde_json::Map::new();while let Some((k,Strict(v)))=a.next_entry::<String,Strict>()?{if values.insert(k,v).is_some(){return Err(serde::de::Error::custom("duplicate host field"));}}Ok(Strict(Value::Object(values)))}
-   }d.deserialize_any(Visitor)
+   struct Visitor<const F:bool>;impl<'de,const F:bool> serde::de::Visitor<'de> for Visitor<F>{type Value=Strict<F>;fn expecting(&self,f:&mut std::fmt::Formatter)->std::fmt::Result{f.write_str("unique-key JSON")}
+    fn visit_bool<E:serde::de::Error>(self,v:bool)->Result<Strict<F>,E>{Ok(Strict(Value::Bool(v)))}
+    fn visit_i64<E:serde::de::Error>(self,v:i64)->Result<Strict<F>,E>{Ok(Strict(v.into()))}
+    fn visit_u64<E:serde::de::Error>(self,v:u64)->Result<Strict<F>,E>{Ok(Strict(v.into()))}
+    fn visit_f64<E:serde::de::Error>(self,v:f64)->Result<Strict<F>,E>{if !F{return Err(E::custom("expected integer"));}let number=serde_json::Number::from_f64(v).ok_or_else(||E::custom("invalid number"))?;Ok(Strict(Value::Number(number)))}
+    fn visit_str<E:serde::de::Error>(self,v:&str)->Result<Strict<F>,E>{Ok(Strict(v.into()))}
+    fn visit_unit<E:serde::de::Error>(self)->Result<Strict<F>,E>{Ok(Strict(Value::Null))}
+    fn visit_seq<A:serde::de::SeqAccess<'de>>(self,mut a:A)->Result<Strict<F>,A::Error>{let mut values=vec![];while let Some(Strict(v))=a.next_element::<Strict<F>>()?{values.push(v);}Ok(Strict(Value::Array(values)))}
+    fn visit_map<A:serde::de::MapAccess<'de>>(self,mut a:A)->Result<Strict<F>,A::Error>{let mut values=serde_json::Map::new();while let Some((k,Strict(v)))=a.next_entry::<String,Strict<F>>()?{if values.insert(k,v).is_some(){return Err(serde::de::Error::custom("duplicate host field"));}}Ok(Strict(Value::Object(values)))}
+   }d.deserialize_any(Visitor::<F>)
   }
  }
- let Strict(value)=serde_json::from_str::<Strict>(raw)?;serde_json::from_value(value)
+ let Strict(value)=serde_json::from_str::<Strict<DECIMALS>>(raw)?;Ok(value)
 }
 #[cfg(test)]mod tests{use super::*;
  #[test]fn malformed_envelopes_and_duplicates_are_rejected(){for raw in ["{}","{\"schema\":\"a\",\"schema\":\"b\"}","{\"maximum\":{\"read\":[],\"read\":[]}}","{\"request\":{\"limits\":{\"timeoutMs\":1.5}}}"]{assert!(decode(raw).is_err());}}

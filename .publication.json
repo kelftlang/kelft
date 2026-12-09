@@ -1,8 +1,8 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "deeff2ee4b8eae04de658c55e70aa9a7b80f94ae",
-  "sourceDirty": true,
+  "sourceRevision": "ac3824a88af9e42a6b9029e5a776f1024877f36e",
+  "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
     {
@@ -32,8 +32,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "sha256:ef4ee8af766d2e1bc9ceac35709691e4833f686f85024699c91d8842ecbac490",
-      "bytes": 1151
+      "sha256": "sha256:457ce76ac85961022fc599988ec2ee033de619611d6fb51612c24e2ca4ac5e43",
+      "bytes": 2544
     },
     {
       "path": "CONTRIBUTING.md",
@@ -47,8 +47,8 @@
     },
     {
       "path": "INSTALL.md",
-      "sha256": "sha256:41b26fad4eb8051e81012c31fc0760a600853a7592e35a6e489dfced5ebe6080",
-      "bytes": 1337
+      "sha256": "sha256:3121081920ad955bc3acd3d0669c47b7f240a21df11d63dd570f822daa4dfda2",
+      "bytes": 7025
     },
     {
       "path": "LICENSE",
@@ -77,13 +77,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "sha256:6980ed1d2bed0505febd510a5e363875138a72c8db8232bd99c850b82c8ce8ff",
-      "bytes": 2865
+      "sha256": "sha256:f4780721a67f86f0362fee035167abcd2713182bafe536dd59f16f8c6d54c4db",
+      "bytes": 3868
     },
     {
       "path": "RELEASES.md",
-      "sha256": "sha256:a27d56dcd5ec03e14816c7d3848d4e46a170ac7408df7809c7101e49780cb2e1",
-      "bytes": 2439
+      "sha256": "sha256:b360b8a03365f2126ca9cade654a73637f20667de8f8bba92ef81b2d71ab18cd",
+      "bytes": 2449
     },
     {
       "path": "SECURITY.md",
@@ -92,8 +92,8 @@
     },
     {
       "path": "TRADEMARKS.md",
-      "sha256": "sha256:352163cb6b481e7723f992e2d2e1d2dc1757afde669d9bc8521a22cd169e174f",
-      "bytes": 1283
+      "sha256": "sha256:83b628391fd65ec6585999a54c750f935491abed74679499f48472f64cab43d9",
+      "bytes": 1305
     },
     {
       "path": "bootstrap.cmd",
@@ -5716,6 +5716,31 @@
       "bytes": 2429
     },
     {
+      "path": "examples/requirement-reviewer/config.json",
+      "sha256": "sha256:b03d47aef67d350ce2fb96e81db2b580b6b9485f60cba06c7f890dad67d20968",
+      "bytes": 474
+    },
+    {
+      "path": "examples/requirement-reviewer/fixtures/current.json",
+      "sha256": "sha256:7324953e4598d6ed134a54fc5650917f44856d2e57d7ffc3f28632d3d3e69ff4",
+      "bytes": 61
+    },
+    {
+      "path": "examples/requirement-reviewer/fixtures/stale.json",
+      "sha256": "sha256:d81f04d6ae484b4281b08dd2eee3af0cbedd34a3a2c0461129ac75b916e5197c",
+      "bytes": 59
+    },
+    {
+      "path": "examples/requirement-reviewer/policy.json",
+      "sha256": "sha256:7417c29150175c7293814c2de78307dafc08ecadf0d4678553a0614b7c92f2aa",
+      "bytes": 39
+    },
+    {
+      "path": "examples/requirement-reviewer/reviewer.kelft",
+      "sha256": "sha256:ef25486c84734b630d4970bb01b81b5c83019dd80f9d2d1eb01edcc31ffe2fed",
+      "bytes": 387
+    },
+    {
       "path": "host/README.md",
       "sha256": "sha256:1b6c8ca4b9519f6241edacba4dbfd66617d8c0b47418eeeb09d7d07ac82b1759",
       "bytes": 627
@@ -5732,13 +5757,18 @@
     },
     {
       "path": "host/driver/build.rs",
-      "sha256": "sha256:d9a053860b281b26fffb388b1f5f89e8c5214eebf7f9327e11327adc9754c839",
-      "bytes": 2949
+      "sha256": "sha256:1d1f839d3a71f16937ff311ceaa91748590b13ff58b0dd2d046ca4d79202cbef",
+      "bytes": 3287
     },
     {
       "path": "host/driver/release.json",
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "bytes": 123
+    },
+    {
+      "path": "host/driver/src/authoring-result.schema.json",
+      "sha256": "sha256:26dea34a18dcca23f4b980c517810e6aa979ec8df3117b3e53d2f77c9dd14f2f",
+      "bytes": 3121
     },
     {
       "path": "host/driver/src/broker_wasi.rs",
@@ -5787,8 +5817,8 @@
     },
     {
       "path": "host/driver/src/host_channel.rs",
-      "sha256": "sha256:b54365e100c3048db5d20abae1a06ccab071134b23ddd9dc8b5725a801700985",
-      "bytes": 8139
+      "sha256": "sha256:da88e7026228e97d20b94c61b5ac44fa271a800fa70c585970de4e29d4c394f1",
+      "bytes": 8788
     },
     {
       "path": "host/driver/src/host_observer.rs",
@@ -5802,8 +5832,18 @@
     },
     {
       "path": "host/driver/src/installed.rs",
-      "sha256": "sha256:4a05b0320e009f565c2666e80137deb3cd165beedc79eb0a69fc8011bb4eb85d",
-      "bytes": 16148
+      "sha256": "sha256:3ca09fcad37b85d284b83bf741d4e0748a1100b417da8df6fd5be888e091d0ca",
+      "bytes": 17661
+    },
+    {
+      "path": "host/driver/src/installed_api_provider.rs",
+      "sha256": "sha256:0451d58b09fe3a4d98c459ed874e3812ee5c151782fb77c065b8d01fe0950968",
+      "bytes": 9526
+    },
+    {
+      "path": "host/driver/src/installed_authoring.rs",
+      "sha256": "sha256:ec9b7b0250948e7cb4f2cb3f5ba30c93bba0b44ec70fd1096e111d0a6f04636c",
+      "bytes": 29795
     },
     {
       "path": "host/driver/src/installed_boundary_linux.rs",
@@ -5822,13 +5862,23 @@
     },
     {
       "path": "host/driver/src/installed_cli.rs",
-      "sha256": "sha256:f1e7135483f4c6790f961acf47ade2ea6d67cc3f7c59d7087b645dc868c27f82",
-      "bytes": 13890
+      "sha256": "sha256:0afdbf9eda90fd76ddd40205e7ce5f1a24ab3a804c2d20ee6643d17d62ea4b4e",
+      "bytes": 14641
     },
     {
       "path": "host/driver/src/installed_execution.rs",
       "sha256": "sha256:59bc68c1a959304922d3476d8093ad7d41edcec024a4ea4c20cb35e1accac083",
       "bytes": 6294
+    },
+    {
+      "path": "host/driver/src/installed_intent_checks.rs",
+      "sha256": "sha256:561e39913244fa224edc0e06490bfa811d256e9a0ee0e8b965f7628c7fe1ebd3",
+      "bytes": 6537
+    },
+    {
+      "path": "host/driver/src/installed_intent_ledger.rs",
+      "sha256": "sha256:31d743e5bb8d24faab0bc94726102b6be9708417c141dc7a5fa5fbf66e6802d5",
+      "bytes": 15255
     },
     {
       "path": "host/driver/src/installed_linux_host.rs",
@@ -5837,8 +5887,8 @@
     },
     {
       "path": "host/driver/src/installed_rebuild.rs",
-      "sha256": "sha256:3ae32e6f3fc8ced5649ea1c2ca377259f2bc055e6f5719ef9e954eb7b408c9c1",
-      "bytes": 54207
+      "sha256": "sha256:d8842a1ed356196e047778f99c5744ad193d4697a8f7be0a3c736805911e9500",
+      "bytes": 54487
     },
     {
       "path": "host/driver/src/installed_request.rs",
@@ -5962,8 +6012,8 @@
     },
     {
       "path": "host/driver/src/native.rs",
-      "sha256": "sha256:9de72c081289495395772345f51c27d176acbee24769ab8599e223dd27a36a05",
-      "bytes": 3551
+      "sha256": "sha256:d070bb4d7c38890aa78d532c4ae6f4611059fcb852ba566a8492d24656f53c85",
+      "bytes": 3794
     },
     {
       "path": "host/driver/src/native_artifact_channel.rs",
@@ -6147,12 +6197,17 @@
     },
     {
       "path": "host/native/standalone/supervisor.c",
-      "sha256": "sha256:93b3af0bd3d943a46feb4a368bad416d391ec7a9095eddffbc50584037a7af30",
-      "bytes": 38639
+      "sha256": "sha256:1f8ede89999c537812652fe278fa4be501894f4756a9df7285ae321ccf64e02e",
+      "bytes": 39335
+    },
+    {
+      "path": "host/native/standalone/ubuntu-boundary.h",
+      "sha256": "sha256:7d5679cdaea7e4c5b3af880d9e1fd0814c0de7b6732bf640bbdbbdfab6150a87",
+      "bytes": 4141
     },
     {
       "path": "host/package.json",
-      "sha256": "sha256:96aca4a310dee21209a11ec814d61582c42ce2b14f07e2446480c7aa9bc077db",
+      "sha256": "sha256:2637b620a231ff817f01fb1214a94d06eb1866b049f783f9e326011b61d5456d",
       "bytes": 89
     },
     {
@@ -6172,8 +6227,8 @@
     },
     {
       "path": "host/scripts/build-native-installed-host.mjs",
-      "sha256": "sha256:057cff8bf338d0e720ef425ef588dc236dc0ffdd0994259025bb5059b63965fc",
-      "bytes": 7201
+      "sha256": "sha256:99915e834c581f357985cf83ec22f0f010f880cfb821aad80baa453789e390bc",
+      "bytes": 7520
     },
     {
       "path": "host/scripts/build-native-macos-installed-host.mjs",
@@ -6182,8 +6237,8 @@
     },
     {
       "path": "host/scripts/build-native-windows-installed-host.mjs",
-      "sha256": "sha256:6b424ba5fed22f1d32c4b165c67a4e5d984c801510fc85cb6d63e87f46db258d",
-      "bytes": 6888
+      "sha256": "sha256:288e9f89b7c7be48a5df0cfcb8f9239c9ae4faaa4690123a5b8bcd960b593eaf",
+      "bytes": 7161
     },
     {
       "path": "host/scripts/direct-toolchain.mjs",
@@ -6212,8 +6267,8 @@
     },
     {
       "path": "host/scripts/native-rust-sdk.mjs",
-      "sha256": "sha256:1752deb183f8c1bdc9a4be7dc3d56cde6184aa25f154763d05037d25646c9fdf",
-      "bytes": 4642
+      "sha256": "sha256:931ca13dda68db0741cc2e0c6180af82e9627e6d5707e83b79dbafd10f914226",
+      "bytes": 4775
     },
     {
       "path": "host/scripts/package-native-engine-profiles.mjs",
@@ -6222,8 +6277,8 @@
     },
     {
       "path": "host/scripts/stage-native-installed.mjs",
-      "sha256": "sha256:f9f35fedcffdd2ea124885105baadb4e0d11d04b6dedea1beb9f4c1230acb3a7",
-      "bytes": 12960
+      "sha256": "sha256:769ed0d71965927482e7eb2ff298c147e256a9a7eec1b58734386f664bffd36f",
+      "bytes": 13283
     },
     {
       "path": "host/tests/native-macos-object-vectors.json",
@@ -6237,8 +6292,8 @@
     },
     {
       "path": "publication.json",
-      "sha256": "sha256:4b8dfc057febd006e11b5418c7dba5b60dd84ab4c0c11eb2f78256efca60ef0b",
-      "bytes": 271154
+      "sha256": "sha256:8e109244af1ba28cfe6ba7cee7ce07276d73d441c7a4d63598a35cbb61dc1449",
+      "bytes": 273051
     },
     {
       "path": "release-evidence/linux-arm64-relink.json",
@@ -6272,7 +6327,7 @@
     },
     {
       "path": "release.json",
-      "sha256": "sha256:4ea1da80b164f0ee73ca01c5863557eafb69d86a6d5a3c62376db60a660c6346",
+      "sha256": "sha256:f5917d5f12998729879e7758ba280ae7b05e324abfbf5bc117e9c30cc74fc1e7",
       "bytes": 1145
     },
     {
@@ -6282,8 +6337,8 @@
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "sha256:aeb3464957a4d4ab2233556051b212775bf6a9035f6c3ae0b20906167d9e4515",
-      "bytes": 12981
+      "sha256": "sha256:e7777d10b2baad0b5024c3827a3951dd616108a00181c7c30b675d6a468b7aee",
+      "bytes": 13606
     },
     {
       "path": "scripts/check.mjs",
@@ -6297,8 +6352,13 @@
     },
     {
       "path": "scripts/package.mjs",
-      "sha256": "sha256:5a184a331509561ad1a8e4beb365362625e1762acb08122e5f42853a02b2640d",
-      "bytes": 5417
+      "sha256": "sha256:6705b7ba6a83bca60cd9ffc831407b0be6a18e501065d32973013918eab819df",
+      "bytes": 6146
+    },
+    {
+      "path": "scripts/prepare-ubuntu-boundary.py",
+      "sha256": "sha256:9f51864c98d5257caa923a9ae43732fcc60ea884fe228e878b56bc2e864a08ee",
+      "bytes": 11483
     },
     {
       "path": "scripts/prepare.mjs",
@@ -6347,8 +6407,8 @@
     },
     {
       "path": "scripts/release-identities.mjs",
-      "sha256": "sha256:634b51ff70e46197b7558624f97457114bedcc1464fb59a005fc01505464adc9",
-      "bytes": 5198
+      "sha256": "sha256:9db723ffd1b463021d7eb9b3ac11d699dc368d1bb0bc455f9f9e542e09bb3296",
+      "bytes": 5604
     },
     {
       "path": "scripts/release-kits.mjs",
@@ -6362,8 +6422,8 @@
     },
     {
       "path": "scripts/release-package.mjs",
-      "sha256": "sha256:eb0ff491cf110a0d31e6bfa05d3a9a57beeb146634ee9f0898df9533f414630c",
-      "bytes": 2872
+      "sha256": "sha256:2b6f978b6421223d86155af00a8d985fa46681a85435537cec3b0767a324a19e",
+      "bytes": 4027
     },
     {
       "path": "scripts/release-recovery.mjs",
@@ -6397,8 +6457,8 @@
     },
     {
       "path": "scripts/seed-host.mjs",
-      "sha256": "sha256:e0b3755b474c8b7d0033d6acee945b8acb5e14927720c0c01e93e5abbe735ef4",
-      "bytes": 4942
+      "sha256": "sha256:4e2184fa10d44e339bfd0f24b7e5511deaade8c7eb14148317437df2916d1c55",
+      "bytes": 5482
     },
     {
       "path": "scripts/seed-payload.mjs",
@@ -7066,6 +7126,11 @@
       "bytes": 5096
     },
     {
+      "path": "selfhost/toolchain/intent-authoring.kelft",
+      "sha256": "sha256:17b3bd379858fd1bc7e693e24a8e42fc21eb579a5cfb5f5c875b744b0478fa26",
+      "bytes": 17642
+    },
+    {
       "path": "selfhost/toolchain/object.kelft",
       "sha256": "sha256:c774332dd863701e01fc6662c1ccdd08c81e447930aa08b6e439eb008257e81e",
       "bytes": 2113
@@ -7074,6 +7139,11 @@
       "path": "selfhost/toolchain/pins.kelft",
       "sha256": "sha256:e7d788abc352805097d9acd794e797f37d49654ef081d9bbb8e1e9b9936a3f48",
       "bytes": 6127
+    },
+    {
+      "path": "selfhost/toolchain/proposal-files.kelft",
+      "sha256": "sha256:2e646c8498f4f78dffa5929738a16748bb49fc157f3ceaf78e8e29a929b24eca",
+      "bytes": 1058
     },
     {
       "path": "selfhost/toolchain/rebuild.kelft",
