@@ -1,8 +1,20 @@
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import zlib from 'node:zlib';import {createHash} from 'node:crypto';
 import {staticRuntimeInputs} from '../scripts/seed-host.mjs';
-import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate} from '../scripts/seed-update.mjs';import {createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
+import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
 const oid=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),h=sha256('fixture'),candidate='a'.repeat(40),target='linux-x86_64';
+test('refresh admits only the reviewed trademark transition',()=>{
+ const mark={path:'TRADEMARKS.md',bytes:3,sha256:sha256('old')},license={path:'LICENSE',bytes:4,sha256:sha256('same')};
+ const changed={...mark,sha256:sha256('new')},before=[license,mark],after=[license,changed];
+ const review={path:mark.path,before:mark,after:changed,reason:'Reviewed tagline update'};
+ verifyRefreshObligations(before,before);
+ verifyRefreshObligations(before,after,review);
+ for(const [files,record] of [[after,undefined],[after,{...review,path:'LICENSE'}],[after,{...review,before:changed}],
+  [[license,{...changed,sha256:sha256('yet another tagline')}],review],[[license,{...changed,bytes:4}],review],
+  [[{...license,sha256:sha256('edit')},changed],review],[[changed],review],[[...after,{...license,path:'LICENSES/new'}],review]]){
+  assert.throws(()=>verifyRefreshObligations(before,files,record),/explicit review/);
+ }
+});
 function scratch(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'kelft seed PR Ω '));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;}
 function put(root,name,data){const file=path.join(root,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,Buffer.isBuffer(data)||typeof data==='string'?data:json(data));}
 function fixture(t){const directory=scratch(t),seed={schema:'kelft.native-seed/1',target,producer:{compilerSHA256:sha256('compiler'),coordinatorSHA256:sha256('host'),boundarySHA256:sha256('boundary')},files:[{path:'rootfs/compiler',bytes:8,sha256:sha256('compiler'),mode:493},{path:'rootfs/policies/testing',bytes:7,sha256:sha256('testing'),mode:493},{path:'bin/kelft',bytes:4,sha256:sha256('host'),mode:493},{path:'bin/kelft-boundary',bytes:8,sha256:sha256('boundary'),mode:493}],releaseEligible:false};

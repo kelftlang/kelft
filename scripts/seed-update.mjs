@@ -3,6 +3,18 @@ import fs from 'node:fs';import path from 'node:path';
 import {json,sha256,readJSON,requireThat,safeFile,safeName} from './common.mjs';
 export const hash=value=>sha256(json(value));
 export function obligationInputs(files){return files.filter(row=>/^(?:LICENSE|LICENSES\/|licensing\.json$|TRADEMARKS\.md$)|^bootstrap\/(?:sources\/dependencies\/|[^/]+\/notices\/)|^host\/(?:driver\/Cargo\.lock$|native\/artifact-tools\.lock\.json$)/.test(row.path));}
+export function verifyRefreshObligations(baselineFiles,currentFiles,transition){
+ const baseline=obligationInputs(baselineFiles),current=obligationInputs(currentFiles);
+ if(hash(baseline)===hash(current))return;
+ const name='TRADEMARKS.md',before=baseline.find(row=>row.path===name);
+ if(before&&transition?.path===name&&transition.before?.sha256===before.sha256&&transition.before.bytes===before.bytes&&transition.reason?.trim()){
+  const reviewed=baseline.map(row=>row===before?{...row,sha256:transition.after?.sha256,bytes:transition.after?.bytes}:row);
+  if(hash(reviewed)===hash(current))return;
+ }
+ const prior=new Map(baseline.map(row=>[row.path,row])),next=new Map(current.map(row=>[row.path,row]));
+ const changed=[...new Set([...prior.keys(),...next.keys()])].filter(key=>JSON.stringify(prior.get(key))!==JSON.stringify(next.get(key)));
+ throw Error('Protected seed inputs require explicit review: '+(changed.join(', ')||'inventory order or duplicate entries'));
+}
 export function updateInputs(directory,target,identity){const files=readJSON(path.join(directory,'.publication.json')).files;return {target,core:identity.components[target].core,host:identity.components[target].host,policies:identity.components[target].policies,releaseSHA256:files.find(row=>row.path==='release.json').sha256,seedSHA256:identity.seeds[target].manifestSHA256,obligations:hash(obligationInputs(files))};}
 export function splitUpdate(name,data,mode){
  requireThat(data.length<=256*1024*1024,'Seed member exceeds bound');if(data.length<=48*1024*1024)return {files:new Map([[name,{data,mode}]]),split:null};requireThat(name.startsWith('rootfs/'),'Oversized executable outside split root');const files=new Map(),parts=[];

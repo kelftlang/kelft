@@ -4392,5 +4392,17 @@
         "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
       }
     ]
+  },
+  "trademarkTransition": {
+    "path": "TRADEMARKS.md",
+    "before": {
+      "sha256": "sha256:352163cb6b481e7723f992e2d2e1d2dc1757afde669d9bc8521a22cd169e174f",
+      "bytes": 1283
+    },
+    "after": {
+      "sha256": "sha256:83b628391fd65ec6585999a54c750f935491abed74679499f48472f64cab43d9",
+      "bytes": 1305
+    },
+    "reason": "Reviewed product tagline update from \"Intent, compiled.\" to \"Build with AI. Stay in control.\" and paragraph rewrapping."
   }
 }
