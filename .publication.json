@@ -1,7 +1,7 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "e08d75825b8f27c561c7abecbe97fbc96b11e535",
+  "sourceRevision": "9a5a5d72d08d9c8c2ad34ed29e8ab417078d0318",
   "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
@@ -5652,8 +5652,8 @@
     },
     {
       "path": "docs/release-workflow.md",
-      "sha256": "sha256:199fe631e12c6a687b2c45d72ff74dd23d08d254a3636933b6b6b3169034b1be",
-      "bytes": 16699
+      "sha256": "sha256:a3ce95de74ec845d87ca3c175aa21d40b47c95b590ba81230e4282789fa5ab4c",
+      "bytes": 16998
     },
     {
       "path": "examples/hello.kelft",
@@ -6397,8 +6397,8 @@
     },
     {
       "path": "scripts/prepare-ubuntu-boundary.py",
-      "sha256": "sha256:5492e5c8eb1896055084eaf01a8651c2413955c3230be302118a2be9ef91cad0",
-      "bytes": 13447
+      "sha256": "sha256:aec4229c29340483b5879eee5a49c1ba45307b7cd375100b6b77880d372f64cf",
+      "bytes": 14012
     },
     {
       "path": "scripts/prepare.mjs",

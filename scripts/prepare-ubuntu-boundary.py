@@ -144,7 +144,15 @@ def package_record(version, sources, scratch):
                 "invalid signed package digest or size")
         require(filename.startswith("pool/") and ".." not in Path(filename).parts,
                 "unexpected signed package path")
-        return expected, size, source.archive_uri(filename)
+        url = source.archive_uri(filename)
+        if urllib.parse.urlsplit(url).scheme == "mirror+file":
+            # APT's mirror list is a transport descriptor. Fetch only the signed
+            # pool member from Ubuntu's HTTPS archive for this architecture.
+            archives = {"amd64": "https://archive.ubuntu.com/ubuntu/",
+                        "arm64": "https://ports.ubuntu.com/ubuntu-ports/"}
+            require(version.architecture in archives, "unsupported Ubuntu archive architecture")
+            url = archives[version.architecture] + filename
+        return expected, size, url
     raise ValueError(f"{version.package.shortname} {version.version} {version.architecture} lacks an "
                      f"authenticated Ubuntu index: {'; '.join(observed)}")
 
@@ -162,7 +170,7 @@ def authenticated_member(path, cache, scratch, arch):
                     break
         else:
             uri = urllib.parse.urlsplit(url)
-            require(uri.scheme in ("http", "https"), "unsupported package URI")
+            require(uri.scheme in ("http", "https"), f"unsupported package URI scheme {uri.scheme!r}")
             with urllib.request.urlopen(uri._replace(scheme="https").geturl(), timeout=45) as src, archive.open("xb") as dst:
                 remaining = size
                 while chunk := src.read(min(1024 * 1024, remaining + 1)):
