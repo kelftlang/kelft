@@ -16,6 +16,33 @@ Rust/C development tools. Refreshing a coordinator requires those development
 tools on its CI runner. Dependency preparation may use the network; compilation
 uses locked, prepared dependencies offline.
 
+## What changed since the last published compiler?
+
+Run these local checks from a fresh public compiler export with Node 24. On Linux the transport tests also require the system unzip and signature-verification tools used by the release workflow. The first command verifies the exact source inventory. The second prints each native runner and whether its coordinator needs development tools. Both commands work offline.
+
+```sh
+node scripts/check.mjs --verify-inventory
+node scripts/release-actions.mjs plan-refresh
+node --test tests/seed-refresh.test.mjs tests/release-alpha2.test.mjs tests/release-recovery.test.mjs
+```
+
+| Change | Evidence and smallest next operation |
+| --- | --- |
+| Version or release metadata | Compare the six planner rows with the prior refresh records. A matching host, rebuild policy and boundary needs no coordinator build. Exercise the version and recovery tests above. A metadata change can still require a seed delta. |
+| Compiler implementation, language or target contract | Compare the compiler input closure to the retained qualification record. A changed closure requires fresh native compiler generation and language evidence on the affected targets. Use the previous compatible seed as the bootstrap input and retain its producer identity. |
+| Host adapter, linker or rebuild policy | Use `node scripts/release-actions.mjs plan-refresh --target TARGET` with the affected target name. A changed host or policy schedules native development tools. Verify the installed coordinator against its bound compiler and supervisor, then validate the resulting update against the destination inventory. |
+| Supervisor or OS dependency | Authenticate the exact old and new supervisor and descriptor before seed promotion. On Ubuntu, prepare the system receipt with `sudo /usr/bin/python3 -I scripts/prepare-ubuntu-boundary.py`, then run installed doctor and the granted and withheld reads. Updated dependencies must pass package authentication and runtime checks. A changed execution boundary requires fresh language execution evidence. |
+| Packaging, upload or draft recovery | Run the release and recovery tests. Reuse an existing producer's evidence only when its authenticated inputs and artifact digest match the receiving operation. Follow the draft recovery section for an interrupted upload. |
+
+### Recover the failing step
+
+- **Bootstrap path or mode.** Preserve executable modes when extracting or copying seed members. Resolve the temporary parent to its physical path before passing project, output and result paths to the compiler. An interior symbolic link must still fail validation. On macOS, run `node scripts/release-actions.mjs check-macos-refresh --target TARGET --needs-build true` on the matching native machine before installing the coordinator SDK. It checks Node and kernel architecture, SDK and signing-tool discovery, and executes the retained seed's policy bootstrap.
+- **Ubuntu receipt or namespace failure.** Use the helper's package or path diagnostic to identify the changed input. Verify the signed package identity and Bubblewrap namespace operation, then repeat the same installed probe. A missing grant must still produce `KRT_CAPABILITY`.
+- If the runner cannot protect the archive keyring under `/usr/share/keyrings`, the helper checks Ubuntu's packaged `/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg`. Both locations require root ownership and protected parent directories. The selected keyring must authenticate the Ubuntu InRelease signature. If neither path passes, repair the runner image before retrying.
+- For an APT `mirror+file` source, a cache miss requires HTTPS access to `archive.ubuntu.com/ubuntu` on amd64 or `ports.ubuntu.com/ubuntu-ports` on arm64. The authenticated Packages index supplies the pool path, size and digest. A local package matching the signed digest can still be used offline.
+- **Runner or transfer failure.** Inspect the failed job and the successful sibling jobs first. Retry the failed jobs at the same commit when GitHub can retain the successful artifacts. Across commits, verify the report's complete input identities, base and artifact provenance before using it. Retain the original report when documenting historical evidence.
+- **Promotion.** Review the seed-only PR, including the per-component producers, before merge. Run a clean native bootstrap and the affected qualification gates from the merged seed. Prepare the versioned draft only after the release gates pass. Verify the downloaded bytes, then authorize publication separately.
+
 ## Configure GitHub once
 
 In **Settings → Actions → General → Workflow permissions**, enable **Allow

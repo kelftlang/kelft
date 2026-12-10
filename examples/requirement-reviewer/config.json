@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.2",
+  "implementationEntry": "reviewer-core.kelft",
+  "allowFiles": ["reviewer-core.kelft"],
+  "contextFiles": [],
+  "policyFile": "policy.json",
+  "fixtureRoot": "fixtures",
+  "adapter": {"id":"codex","model":null,"billing":"subscription-only","subscriptionConfirmed":false},
+  "maxRepairs": 0,
+  "verifiers": {
+    "Reviewer.current":{"kind":"fixture","fixture":"current.json"},
+    "Reviewer.stale":{"kind":"fixture","fixture":"stale.json"}
+  }
+}

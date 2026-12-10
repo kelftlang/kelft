@@ -17,6 +17,7 @@ third-party brand rights remain separate. Software licenses do not cover fonts
 or editable wordmarks unless their own terms say so.
 
 The branding source is [kelft-branding](https://github.com/kelftlang/kelft-branding).
-Official styling is lowercase `kelft`, with the tagline “Intent, compiled.” Follow
-the artwork's clear-space, contrast, and geometry guidance. This policy does not
+Official styling is lowercase `kelft`, with the product tagline
+“Build with AI. Stay in control.” Follow the artwork's clear-space, contrast,
+and geometry guidance. This policy does not
 assert registered trademark status.

@@ -1,0 +1,5 @@
+app Reviewer {
+  intent "Take the evidence revision and the current requirement revision as two command-line arguments. Print current when both revisions match and stale when they differ."
+  must current: passing evidence for revision 1 is current while the requirement is at revision 1
+  must stale: passing evidence for revision 1 is stale when the requirement changes to revision 2
+}

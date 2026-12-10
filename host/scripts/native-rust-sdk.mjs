@@ -13,7 +13,7 @@ export function inspectNativeRustSDK(configuration){
  assert.equal(inventorySDK(path.join(root,'lib')).sha256,value.libraryIdentity,'native SDK libraries changed');
  return {root,rustc,cargo,triple,version:version.stdout,configurationHash:hash(fs.readFileSync(configuration)),identity:hash(value),provenance:value.provenance??null};
 }
-export function buildWithNativeRustSDK({configuration,directory,pins,output,linuxWindowsCrossSHA256=null,targetCatalog=null,componentPolicy=null,workspacePolicy=null,testingPolicy=null,rebuildPolicy=null}){
+export function buildWithNativeRustSDK({configuration,directory,pins,output,linuxWindowsCrossSHA256=null,targetCatalog=null,componentPolicy=null,workspacePolicy=null,testingPolicy=null,authoringPolicy=null,rebuildPolicy=null}){
  const sdk=inspectNativeRustSDK(configuration),target=path.join(directory,'rust-target');
  const flags=['--remap-path-prefix='+repo+'=/source','--remap-path-prefix='+path.resolve(directory)+'=/build'];
  if(process.platform==='linux')flags.push('-C','target-feature=+crt-static','-C','link-arg=-Wl,--build-id=none');
@@ -24,6 +24,7 @@ export function buildWithNativeRustSDK({configuration,directory,pins,output,linu
  delete env.KELFT_TARGET_CATALOG;delete env.KELFT_COMPONENT_POLICY;if(targetCatalog){assert.ok(componentPolicy);env.KELFT_TARGET_CATALOG=path.resolve(targetCatalog);env.KELFT_COMPONENT_POLICY=path.resolve(componentPolicy);}
  delete env.KELFT_WORKSPACE_POLICY;if(workspacePolicy)env.KELFT_WORKSPACE_POLICY=path.resolve(workspacePolicy);
  delete env.KELFT_REBUILD_POLICY;if(rebuildPolicy)env.KELFT_REBUILD_POLICY=path.resolve(rebuildPolicy);
+ delete env.KELFT_AUTHORING_POLICY;if(authoringPolicy)env.KELFT_AUTHORING_POLICY=path.resolve(authoringPolicy);
  delete env.KELFT_TESTING_POLICY;if(testingPolicy)env.KELFT_TESTING_POLICY=path.resolve(testingPolicy);
  if(linuxWindowsCrossSHA256){assert.match(linuxWindowsCrossSHA256,/^sha256:[0-9a-f]{64}$/);assert.equal(process.platform,'linux');assert.equal(process.arch,'x64');env.KELFT_LINUX_WINDOWS_CROSS_SHA256=linuxWindowsCrossSHA256;}
  const args=['--manifest-path',path.join(repo,'driver/Cargo.toml'),'--locked','--offline','--no-default-features','--features','installed-native'];

@@ -1,0 +1,244 @@
+// Installed source authoring. Provider messages have authority only over staged Core files.
+import "../json.kelft" as j;
+import "../syntax.kelft" as s;
+import "./proposal-files.kelft" as files;
+import "../hash.kelft" as hash;
+
+fn text(value:j::Value,key:string)->string {return j::string(j::field(value,key));}
+fn reject(message:string)->void {eprint(message+"\n");exit(1);}
+fn fields(value:j::Value,allowed:Array<string>)->void {
+ if !j::is_object(value) {reject("expected authoring object");}
+ for (key,item) in j::object(value) {
+  let mut found:bool=false;
+  for field in allowed {if key==field {found=true;}}
+  if !found {reject("unsupported authoring field");}
+ }
+}
+fn amount(value:j::Value,maximum:i32)->i32 {
+ if !j::is_number(value)&&!j::is_string(value) {reject("invalid metered amount");}
+ let mut raw:string=j::canonical(value);if j::is_string(value){raw=j::string(value);}
+ if string_len(raw)==0||s::byte(raw,0)==46||s::byte(raw,string_len(raw)-1)==46 {reject("invalid metered amount");}
+ let mut whole:i32=0;let mut fraction:bool=false;let mut extra:bool=false;let mut at:i32=0;
+ while at<string_len(raw) {let b:i32=s::byte(raw,at);if b==46&&!fraction {fraction=true;}else if b<48||b>57 {reject("invalid metered amount");}else if fraction {if b!=48 {extra=true;}}else{whole=whole*10+b-48;if whole>maximum {reject("invalid metered amount");}}at=at+1;}
+ if extra {whole=whole+1;}if whole<1||whole>maximum {reject("invalid metered amount");}return whole;
+}
+fn integer(value:j::Value,minimum:i32,maximum:i32)->i32 {
+ if j::is_number(value) {match string_to_i32(j::canonical(value)) {Result::Ok(n)=>{if n>=minimum&&n<=maximum {return n;}},Result::Error(e)=>{}}}
+ reject("invalid metered integer");return 0;
+}
+fn metered(request:j::Value,adapter:j::Value)->j::Value {
+ if text(adapter,"billing")!="metered" {reject("direct APIs require metered billing");}
+ let rates:j::Value=j::field(adapter,"rates"); fields(rates,["asOf","inputPerMillion","outputPerMillion"]);
+ let date:string=text(rates,"asOf");if string_len(date)!=10||s::byte(date,4)!=45||s::byte(date,7)!=45 {reject("configure dated token rates");}
+ let price_in:i32=amount(j::field(rates,"inputPerMillion"),1000);let price_out:i32=amount(j::field(rates,"outputPerMillion"),1000);
+ let overhead:i32=integer(j::field(adapter,"promptOverheadTokens"),1024,1000000);
+ let budget:i32=integer(j::field(adapter,"maxCostUsd"),1,25)*1000000;
+ let max_tokens:i32=integer(j::field(adapter,"maxOutputTokens"),1,128000);
+ if text(request,"phase")!="reserve" {return j::Value::Null();}
+ let size:i32=integer(j::field(request,"requestBytes"),1,4194304);
+ let used:i32=integer(j::field(request,"reservedMicros"),0,25000000);
+ let remaining:i32=budget-used-max_tokens*price_out;
+ if remaining<0||size+overhead>remaining/price_in {reject("metered budget limit reached");}
+ return j::set(j::parse("{}"),"maximumMicros",j::Value::Number(i32_to_string((size+overhead)*price_in+max_tokens*price_out)));
+}
+fn config(request:j::Value)->Array<string> {
+ let value:j::Value=j::field(request,"config");
+ fields(value,["schemaVersion","implementationEntry","allowFiles","contextFiles","policyFile","fixtureRoot","maxRepairs","adapter","verifiers","approvedRequirementChanges","approvedVerificationChanges"]);
+ if text(value,"schemaVersion")!="0.2"||j::field(value,"contextFiles")!=j::parse("[]") {reject("installed authoring requires v0.2 configuration with empty contextFiles");}
+ let adapter:j::Value=j::field(value,"adapter");
+ let provider:string=text(adapter,"id");let api:bool=provider=="openai-responses"||provider=="claude-api";
+ if api {fields(adapter,["id","model","billing","rates","promptOverheadTokens","maxCostUsd","maxOutputTokens"]);let validated:j::Value=metered(request,adapter);}
+ else {fields(adapter,["id","model","executable","executableHash","billing","subscriptionConfirmed","allowLocalNeedsHuman"]);}
+ if !api&&provider!="codex"&&provider!="claude-code"&&provider!="grok-build"||text(adapter,"model")=="" {reject("configure a supported adapter and an explicit model");}
+ let subscription:bool=text(adapter,"billing")=="subscription-only"&&j::field(adapter,"subscriptionConfirmed")==j::Value::Bool(true);
+ let authorized:bool=text(adapter,"billing")=="needs-human"&&j::field(adapter,"allowLocalNeedsHuman")==j::Value::Bool(true);
+ if !api&&!subscription&&!authorized {reject("configure confirmed subscription billing or authorize needs-human local usage");}
+ let graph:j::Value=j::field(request,"graph");
+ if text(graph,"schemaVersion")!="0.2" {reject("synthesis requires declarative Kelft v0.2 source");}
+ for node in j::array(j::field(graph,"nodes")) {
+  let kind:string=text(node,"kind");
+  if kind!="app"&&kind!="intent"&&kind!="must" {reject("unsupported installed Intent declaration");}
+ }
+ let output:string=text(value,"implementationEntry");
+ if string_len(output)<7||s::slice(output,string_len(output)-6,string_len(output))!=".kelft" {reject("expected a Core implementation entry");}
+ let allowed:Array<string>=[output];
+ let candidates:Array<j::Value>=j::array(j::field(value,"allowFiles"));
+ if array_len::<j::Value>(candidates)!=1||candidates[0]!=j::Value::Text(output) {reject("installed authoring requires one allowlisted implementation entry");}
+ return allowed;
+}
+fn approved(value:j::Value,id:string)->bool {
+ for item in j::array(value) {if item==j::Value::Text(id) {return true;}}
+ return false;
+}
+fn preservation(request:j::Value)->void {
+ let prior:j::Value=j::field(request,"baseline");if prior==j::Value::Null() {return;}
+ let cfg:j::Value=j::field(request,"config");let old_cfg:j::Value=j::field(prior,"config");
+ let mut nodes:Map<string,j::Value>=map_new::<string,j::Value>();
+ for node in j::array(j::field(j::field(request,"graph"),"nodes")) {map_set::<string,j::Value>(inout nodes,text(node,"id"),j::remove(node,"span"));}
+ for old in j::array(j::field(j::field(prior,"graph"),"nodes")) {
+  let id:string=text(old,"id");if text(old,"kind")=="must"&&!approved(j::field(cfg,"approvedRequirementChanges"),id) {
+   match map_get::<string,j::Value>(nodes,id) {Option::Some(current)=>{if current!=j::remove(old,"span") {reject("earlier mandatory requirement changed without explicit authorization");}},Option::None=>{reject("earlier mandatory requirement changed without explicit authorization");}}
+  }
+ }
+ let previous:j::Value=j::field(j::field(prior,"inputs"),"fixtures");
+ let current:j::Value=j::field(j::field(request,"inputs"),"fixtures");
+ for (id,registration) in j::object(j::field(old_cfg,"verifiers")) {
+  if !approved(j::field(cfg,"approvedVerificationChanges"),id) {
+   let name:string=text(registration,"fixture");
+   if j::field(j::field(cfg,"verifiers"),id)!=registration||j::field(previous,text(old_cfg,"fixtureRoot")+"/"+name)!=j::field(current,text(cfg,"fixtureRoot")+"/"+name) {reject("trusted verifier changed without explicit authorization");}
+  }
+ }
+}
+fn grok_profile(request:j::Value)->j::Value {
+ let version:string=text(request,"version");
+ let parts:Array<string>=string_split(version,".");
+ if array_len::<string>(parts)!=3 {reject("Grok requires a numeric CLI version >= 1.0.46");}
+ for part in parts {
+  if string_len(part)==0||string_len(part)>8||(string_len(part)>1&&s::byte(part,0)==48) {reject("Grok requires a numeric CLI version >= 1.0.46");}
+  for b in string_to_bytes(part) {if i32_from_u8(b)<48||i32_from_u8(b)>57 {reject("Grok requires a numeric CLI version >= 1.0.46");}}
+ }
+ let major:i32=s::number(parts[0]);let minor:i32=s::number(parts[1]);let patch:i32=s::number(parts[2]);
+ if major<1||(major==1&&minor==0&&patch<46) {reject("Grok requires a numeric CLI version >= 1.0.46");}
+ let keys:Array<string>=["hooks","plugins","mcpServers","lspServers"];
+ for key in keys {
+  if j::field(j::field(request,"inspection"),key)!=j::parse("[]") {reject("Grok requires empty "+key);}
+ }
+ return j::set(j::parse("{}"),"probeInventory",j::Value::Bool(version!="1.0.46"));
+}
+pub fn decide(request:j::Value)->j::Value {
+ if text(request,"phase")=="grok-profile" {return grok_profile(request);}
+ if text(request,"phase")=="grok-inventory" {
+  let init:j::Value=j::field(request,"init");
+  if text(init,"type")!="system"||text(init,"subtype")!="init"||j::field(init,"tools")!=j::parse("[]")||j::field(init,"mcp_servers")!=j::parse("[]") {reject("Grok could not confirm an empty effective tool inventory");}
+  return j::parse("{}");
+ }
+ if text(request,"phase")=="reserve" {return metered(request,j::field(j::field(request,"config"),"adapter"));}
+ if text(request,"phase")=="accepted-command" {
+  let review:j::Value=j::field(request,"review");let cfg:j::Value=j::field(review,"config");
+  if j::field(review,"inputs")!=j::field(request,"inputs") {reject("accepted inputs changed; renewed acceptance required");}
+  let changes:Array<j::Value>=j::array(j::field(review,"implementationChanges"));
+  let entry:string=text(cfg,"implementationEntry");
+  if array_len::<j::Value>(changes)!=1||text(changes[0],"path")!=entry||j::field(request,"source")!=j::field(changes[0],"after") {reject("accepted implementation changed; renewed acceptance required");}
+  let arguments:Array<j::Value>=j::array(j::field(request,"arguments"));
+  if array_len::<j::Value>(arguments)<2 {reject("expected accepted build or run");}
+  let command:string=j::string(arguments[0]);let mut output:string="";let mut root:bool=false;
+  let mut at:i32=2;let mut passed:Array<j::Value>=[];
+  while at<array_len::<j::Value>(arguments) {
+   let flag:string=j::string(arguments[at]);at=at+1;
+   if flag=="--"&&command=="run" {
+    while at<array_len::<j::Value>(arguments) {array_push::<j::Value>(inout passed,arguments[at]);at=at+1;}
+   }else if flag=="--project-root"&&!root&&at<array_len::<j::Value>(arguments) {root=true;at=at+1;}
+   else if flag=="-o"&&command=="build"&&output==""&&at<array_len::<j::Value>(arguments) {output=j::string(arguments[at]);at=at+1;}
+   else {reject("unsupported accepted build/run option");}
+  }
+  if command=="build"&&output=="" {reject("accepted build requires -o OUTPUT");}
+  if command!="build"&&command!="run" {reject("expected accepted build or run");}
+  let mut action:j::Value=j::set(j::parse("{}"),"entry",j::Value::Text(entry));
+  action=j::set(action,"output",j::Value::Text(output));action=j::set(action,"operation",j::Value::Text(command));
+  return j::set(action,"arguments",j::Value::Array(passed));
+ }
+ let allowed:Array<string>=config(request);
+ if text(request,"phase")=="authorize" {
+  let review:j::Value=j::field(request,"review");
+  if text(review,"reviewHash")==""||text(review,"reviewHash")!=text(request,"hash") {reject("review hash differs; fresh review required");}
+  if text(review,"state")!="awaiting-approval" {reject("only a passing reviewed proposal can be accepted");}
+  if j::field(review,"inputs")!=j::field(request,"inputs")||j::field(review,"parent")!=j::field(request,"parent") {reject("proposal base changed; fresh review required");}
+  let changes:Array<j::Value>=j::array(j::field(review,"implementationChanges"));
+  if array_len::<j::Value>(changes)!=1||text(changes[0],"path")!=allowed[0]||j::field(changes[0],"before")!=j::field(request,"before") {reject("base source changed; fresh review required");}
+  return j::set(j::parse("{}"),"apply",changes[0]);
+ }
+ if text(request,"phase")=="evaluate" {
+  let mut results:Array<j::Value>=[];
+  let mut state:string="awaiting-approval";
+  if array_len::<j::Value>(j::array(j::field(j::field(request,"result"),"questions")))>0 {state="needs-human";}
+  let observations:j::Value=j::field(request,"observations");
+  let registrations:j::Value=j::field(j::field(request,"config"),"verifiers");
+  if j::field(request,"compiled")!=j::Value::Bool(true) {state="failed";}
+  for node in j::array(j::field(j::field(request,"graph"),"nodes")) {
+   if text(node,"kind")=="must" {
+    let id:string=text(node,"id");let registration:j::Value=j::field(registrations,id);
+    let fixture:string=text(registration,"fixture");
+    let observed:j::Value=j::field(observations,id);
+    let mut row:j::Value=j::parse("{\"method\":\"unverified\",\"outcome\":\"unverified\"}");
+    if text(registration,"kind")=="fixture"&&fixture!=""&&j::is_object(observed) {
+     let expected:j::Value=j::field(observed,"expected");let actual:j::Value=j::field(observed,"actual");
+     row=j::set(row,"method",j::Value::Text("tested"));row=j::set(row,"fixture",j::Value::Text(fixture));
+     let mut outcome:string="failed";
+     if actual==expected&&j::is_object(expected) {outcome="passed";}else {
+      state="failed";let mut mismatches:Array<j::Value>=[];
+      let streams:Array<string>=["exit","stdout","stderr"];
+      for key in streams {if j::field(actual,key)!=j::field(expected,key) {array_push::<j::Value>(inout mismatches,j::Value::Text(key));}}
+      row=j::set(row,"mismatches",j::Value::Array(mismatches));
+     }
+     row=j::set(row,"outcome",j::Value::Text(outcome));
+    }else if state!="failed" {state="needs-human";}
+    array_push::<j::Value>(inout results,j::set(row,"id",j::Value::Text(id)));
+   }
+  }
+  let mut review:j::Value=j::set(j::field(request,"binding"),"state",j::Value::Text(state));
+  review=j::set(review,"evidence",j::Value::Array(results));
+  return j::set(review,"reviewHash",j::Value::Text(hash::sha256(j::canonical(review))));
+ }
+ if text(request,"phase")=="configure" {
+  preservation(request);
+  let value:j::Value=j::field(request,"config");let mut repairs:i32=3;
+  for (key,limit) in j::object(value) {
+   if key=="maxRepairs" {
+    if limit==j::Value::Null() {reject("installed authoring requires a bounded repair limit");}
+    repairs=-1;match limit {j::Value::Number(raw)=>{match string_to_i32(raw) {Result::Ok(n)=>{repairs=n;},Result::Error(message)=>{}}},_=>{}}
+    if repairs<0||repairs>24 {reject("maxRepairs must be an integer from 0 to 24");}
+   }
+  }
+  let plan:j::Value=j::set(j::parse("{}"),"output",j::Value::Text(allowed[0]));
+  return j::set(plan,"maxRepairs",j::Value::Number(i32_to_string(repairs)));
+ }
+ if text(request,"phase")!="stage" {reject("unknown authoring phase");}
+ let result:j::Value=j::field(request,"result");
+ fields(result,["schemaVersion","state","summary","questions","files","intentJson","findings","implementationBindings","proposedTests"]);
+ if text(result,"schemaVersion")!="0.1"&&text(result,"schemaVersion")!="0.2" {reject("unsupported source proposal schema");}
+ if text(result,"state")!="candidate" {reject("source proposal must be a candidate");}
+ if !j::is_string(j::field(result,"summary")) {reject("missing source proposal summary");}
+ if j::field(result,"intentJson")!=j::Value::Text("") {reject("source proposal must leave intentJson empty");}
+ let messages:Array<string>=["questions","findings"];
+ for key in messages {
+  let list:j::Value=j::field(result,key);
+  if !j::is_array(list) {reject("invalid proposal messages");}
+  for message in j::array(list) {if !j::is_string(message) {reject("invalid proposal messages");}}
+ }
+ let bindings:j::Value=j::field(result,"implementationBindings");
+ if bindings!=j::Value::Null()&&bindings!=j::parse("[]") {reject("the installed must/fixture profile has no bindable behavior declarations");}
+ let suggestions:j::Value=j::field(result,"proposedTests");
+ if suggestions!=j::Value::Null()&&!j::is_array(suggestions) {reject("invalid proposed scenario test");}
+ let mut ids:Map<string,bool>=map_new::<string,bool>();
+ for suggestion in j::array(suggestions) {
+  fields(suggestion,["id","requirements","fixture"]);let id:string=text(suggestion,"id");
+  if id==""||string_len(id)>80 {reject("invalid proposed scenario test");}
+  let mut at:i32=0;while at<string_len(id) {let b:i32=s::byte(id,at);
+   if !(b==95||b>=65&&b<=90||b>=97&&b<=122||at>0&&(b>=48&&b<=57||b==45||b==46)) {reject("invalid proposed scenario test");}at=at+1;}
+  match map_get::<string,bool>(ids,id) {Option::Some(present)=>{reject("duplicate proposed scenario test");},Option::None=>{}}
+  map_set::<string,bool>(inout ids,id,true);
+  let requirements:Array<j::Value>=j::array(j::field(suggestion,"requirements"));if array_len::<j::Value>(requirements)==0 {reject("invalid proposed scenario test");}
+  for required in requirements {
+   let mut known:bool=false;for node in j::array(j::field(j::field(request,"graph"),"nodes")) {if text(node,"kind")=="must"&&j::field(node,"id")==required {known=true;}}
+   if !known {reject("unknown proposed test requirement");}
+  }
+  let fixture:j::Value=j::field(suggestion,"fixture");fields(fixture,["args","stdout","stderr","exit"]);
+  if !j::is_array(j::field(fixture,"args"))||!j::is_string(j::field(fixture,"stdout"))||!j::is_string(j::field(fixture,"stderr"))||!j::is_number(j::field(fixture,"exit")) {reject("invalid proposed scenario test");}
+  for argument in j::array(j::field(fixture,"args")) {if !j::is_string(argument) {reject("invalid proposed scenario test");}}
+  match string_to_i32(j::canonical(j::field(fixture,"exit"))) {Result::Ok(code)=>{if code<0||code>255 {reject("invalid proposed scenario test");}},Result::Error(message)=>{reject("invalid proposed scenario test");}}
+ }
+ let operations:j::Value=j::field(result,"files");
+ let error:string=files::validate(allowed,operations);
+ if error!="" {reject(error);}
+ let list:Array<j::Value>=j::array(operations);
+ if array_len::<j::Value>(list)!=1||text(list[0],"operation")!="write" {reject("candidate must supply its Core implementation");}
+ return list[0];
+}
+fn main()->void {
+ let arguments:Array<string>=args();
+ if array_len::<string>(arguments)!=1 {reject("expected one authoring request");}
+ match read_text(arguments[0]) {
+  Result::Ok(raw)=>{println(j::canonical(decide(j::parse(raw))));},
+  Result::Error(message)=>{reject("cannot read authoring request");}
+ }
+}

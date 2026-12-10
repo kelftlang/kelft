@@ -1,0 +1,60 @@
+// Seed maintenance decisions. Inputs are bounded observations from the release host.
+fn starts(text:string,prefix:string)->bool {
+ return string_len(text)>=string_len(prefix)&&string_slice(text,0,string_len(prefix))==prefix;
+}
+fn hex(value:string,hyphens:bool)->bool {
+ if string_len(value)==0 {return false;}
+ let mut i:i32=0;
+ while i<string_len(value) {
+  let b:i32=i32_from_u8(string_byte(value,i));
+  if !((b>=48&&b<=57)||(b>=97&&b<=102)||(hyphens&&b==45)) {return false;}
+  i=i+1;
+ }
+ return true;
+}
+fn digest(value:string)->bool {
+ return string_len(value)==71&&starts(value,"sha256:")&&hex(string_slice(value,7,71),false);
+}
+fn target(value:string)->bool {
+ return value=="linux-x86_64"||value=="linux-arm64"||value=="windows-x86_64"||value=="windows-arm64"||value=="macos-arm64"||value=="macos-x86_64";
+}
+fn allowed(host:string,name:string)->bool {
+ if !target(host)||string_len(name)>240 {return false;}
+ if name=="bootstrap/sources/"+host+".tar.gz" {return true;}
+ let prefix:string="bootstrap/"+host+"/";
+ if !starts(name,prefix) {return false;}
+ let file:string=string_slice(name,string_len(prefix),string_len(name));
+ if file=="bin/kelft-boundary"||file=="supervisor.json" {return host=="linux-x86_64"||host=="linux-arm64";}
+ if starts(file,"parts/") {return hex(string_slice(file,6,string_len(file)),true);}
+ return file=="bin/kelft"||file=="bin/kelft.exe"||file=="rootfs/policies/rebuild"||file=="rootfs/policies/rebuild.exe"||file=="release.json"||file=="runtime-modes.json"||file=="seed.json"||file=="seed-parts.json"||file=="provenance/refresh.json"||file=="provenance/compiler-qualification.json";
+}
+fn metadata(name:string)->bool {
+ return name==".publication.json"||name=="publication.json"||name=="release-review.json"||name=="bootstrap/assets.json"||name=="bootstrap/seeds.json";
+}
+pub fn decide(a:Array<string>)->string {
+ let n:i32=array_len::<string>(a);
+ if n<2||n>8 {return "reject";}
+ for word in a {if string_len(word)>512 {return "reject";}}
+ if a[0]!="kelft.seed-policy/1" {return "reject";}
+ if a[1]=="path"&&n==4&&allowed(a[2],a[3]) {return "allow";}
+ if a[1]=="metadata"&&n==3&&metadata(a[2]) {return "allow";}
+ if a[1]=="boundary"&&n==7&&a[2]=="linux-x86_64" {
+  if a[3]=="sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5"&&a[4]=="sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30"&&a[5]=="sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8"&&a[6]=="sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d" {return "allow";}
+ }
+ if a[1]=="boundary"&&n==7&&a[2]=="linux-arm64" {
+  if a[3]=="sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051"&&a[4]=="sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0"&&a[5]=="sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842"&&a[6]=="sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440" {return "allow";}
+ }
+ if a[1]=="language"&&n==6&&digest(a[2])&&digest(a[3])&&digest(a[4])&&digest(a[5]) {
+  if a[2]==a[3]&&a[4]==a[5] {return "reuse";}return "recheck";
+ }
+ if a[1]=="retain"&&n==4&&digest(a[2])&&a[2]==a[3] {return "allow";}
+ if a[1]=="obligations"&&n==8&&digest(a[2])&&digest(a[3]) {
+  if a[2]==a[3]||(digest(a[4])&&a[3]==a[4]&&digest(a[5])&&a[5]==a[6]&&a[7]=="TRADEMARKS.md") {return "allow";}
+ }
+ if a[1]=="path"||a[1]=="metadata" {return "deny-path";}
+ if a[1]=="boundary" {return "deny-transition";}
+ if a[1]=="retain"||a[1]=="language" {return "deny-evidence";}
+ if a[1]=="obligations" {return "deny-obligations";}
+ return "reject";
+}
+fn main()->void {println(decide(args()));}

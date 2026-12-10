@@ -1,8 +1,8 @@
 {
   "schema": "kelft.seed-components/1",
   "target": "windows-x86_64",
-  "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-  "hostInputSHA256": "sha256:5c25a18c1eea06247520546ea75e91879e833bc65aab474f66a94996823ef8c3",
+  "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035",
+  "hostInputSHA256": "sha256:f3740e9e49407c0123bf1670fe8b4379b90f30c50a2d6dbf8a7018c735c3e0c1",
   "policyInputSHA256": "sha256:0c347e4791287dff74ce93acf67094baa290f3456b1013503e49e0fe349097f4",
   "coreInputSHA256": "sha256:098122abeb506fe1ed9b256f4d8043420f9b6501805f51dfd9b51b516e458285",
   "adoption": {
@@ -453,12 +453,13 @@
       "compiler": "sha256:756320eda46b0adb947e9f8053c6f9527d05c201013d147c81db5f2e1a30354d",
       "boundary": "sha256:33c31b41231c91061970f3658750b2ccb921b6f932dbc494ad4d53f450d55188",
       "testingPolicy": "sha256:9ed73efe90c36f0e3ac6d3b63296d538b0ad7df7321a7eb96a96cd12fa4f7557",
-      "coordinator": "sha256:1378f307876b99c21139399fe35b5b549676a35dcbdf3217112fa186e5fd64d4",
+      "coordinator": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
       "rebuildPolicy": "sha256:0485665c9ee6d810672c03be3426fec3fd4190d5929fb360cd8a98c2d5efa8da"
     }
   },
   "host": {
-    "sourceHash": "sha256:5e90b3d0fe7f258d5fa327d53f1d8bfa765a32d37848ad6f0ab2a01ebc384a6d",
+    "sourceHash": "sha256:924b0a18c8a3ebb69382489ee6928b513e848309c96d996cd9bdea61a7149e26",
+    "authoringPolicySHA256": "sha256:d4148f825f0e2dcc9bc1f239b669dbaa7eaa22c1120993b0127e1eb2c2af8d55",
     "rebuildPolicySHA256": "sha256:0485665c9ee6d810672c03be3426fec3fd4190d5929fb360cd8a98c2d5efa8da",
     "boundaryReused": true,
     "schema": "kelft-windows-installed-host-build/1",
@@ -925,16 +926,16 @@
     "compilerHash": "sha256:756320eda46b0adb947e9f8053c6f9527d05c201013d147c81db5f2e1a30354d",
     "configurationHash": "sha256:15e97f1917f69eee22604569e14c023ada53099856bae4d039af5ebd9fcc553a",
     "boundaryHash": "sha256:33c31b41231c91061970f3658750b2ccb921b6f932dbc494ad4d53f450d55188",
-    "coordinatorHash": "sha256:1378f307876b99c21139399fe35b5b549676a35dcbdf3217112fa186e5fd64d4",
+    "coordinatorHash": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
     "workspacePolicySHA256": null,
     "engineProfilesHash": null,
     "crossProfileHash": null,
-    "systemInputBinding": "package-sha256/1",
+    "systemInputBinding": "os-system32/1",
     "wasmEngineLinked": false,
     "dependencyTree": "kelft-wasi v0.1.0 (D:\\a\\kelft\\kelft\\host\\driver)\n├── flate2 v1.1.5\n│   ├── crc32fast v1.5.2\n│   │   └── cfg-if v1.0.5\n│   └── miniz_oxide v0.8.9\n│       ├── adler2 v2.0.1\n│       └── simd-adler32 v0.3.10\n├── getrandom v0.3.4\n│   └── cfg-if v1.0.5\n├── hmac v0.12.1\n│   └── digest v0.10.7\n│       ├── block-buffer v0.10.4\n│       │   └── generic-array v0.14.7\n│       │       └── typenum v1.20.1\n│       │       [build-dependencies]\n│       │       └── version_check v0.9.5\n│       ├── crypto-common v0.1.7\n│       │   ├── generic-array v0.14.7 (*)\n│       │   └── typenum v1.20.1\n│       └── subtle v2.6.1\n├── serde v1.0.229\n│   ├── serde_core v1.0.229\n│   └── serde_derive v1.0.229 (proc-macro)\n│       ├── proc-macro2 v1.0.107\n│       │   └── unicode-ident v1.0.27\n│       ├── quote v1.0.47\n│       │   └── proc-macro2 v1.0.107 (*)\n│       └── syn v3.0.9\n│           ├── proc-macro2 v1.0.107 (*)\n│           ├── quote v1.0.47 (*)\n│           └── unicode-ident v1.0.27\n├── serde_json v1.0.154\n│   ├── itoa v1.0.18\n│   ├── memchr v2.8.3\n│   ├── serde_core v1.0.229\n│   └── zmij v1.0.23\n├── sha2 v0.10.9\n│   ├── cfg-if v1.0.5\n│   ├── cpufeatures v0.2.17\n│   └── digest v0.10.7 (*)\n└── windows-sys v0.61.2\n    └── windows-link v0.2.1\n"
   },
   "hostsRebuilt": true,
-  "policyRebuilt": true,
+  "policyRebuilt": false,
   "policy": {
     "first": {
       "bytes": 644096,
@@ -975,8 +976,8 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:1378f307876b99c21139399fe35b5b549676a35dcbdf3217112fa186e5fd64d4",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",

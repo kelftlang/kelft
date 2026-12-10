@@ -7,6 +7,10 @@ export function dependencyReview(directory,{relink=[]}={}){
   add('host/driver/Cargo.lock','satisfied','Locked Cargo package identities match the corresponding crate sources and retained upstream license texts.');
   add('host/native/artifact-tools.lock.json','satisfied','Pinned tool identities are disclosed; optional engines and cross-target packs are excluded from native release payloads.');
   add('bootstrap/assets.json','satisfied','Reviewed native-only allowlist binds executable bytes, notices, corresponding sources, split payloads and recorded modes.');
+  const additions='host/native/linux-static-glibc';
+  if(fs.existsSync(path.join(directory,additions)))for(const name of fs.readdirSync(path.join(directory,additions)).sort()){
+   add(additions+'/'+name,'blocked','Review the signed Ubuntu package indexes, corresponding source and notices for these static inputs.');
+  }
   for(const row of assets.files){if(!/\/(?:notices\/|seed\.json$)|^sources\//.test(row.path))continue;
     const name='bootstrap/'+row.path;requireThat(fileIdentity(safeFile(directory,name)).sha256===row.sha256,'Prepared dependency asset changed: '+row.path);let decision='satisfied',basis;
     if(row.path.includes('/notices/microsoft/'))basis='Linked Microsoft runtime code retains its own terms; raw SDK libraries and private Visual C++ DLLs are excluded. Host rebuilding requires licensed Microsoft development tools. See the retained Microsoft runtime notice and its primary source links.';

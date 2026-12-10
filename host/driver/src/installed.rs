@@ -5,6 +5,7 @@ mod protocol;
 mod native;
 mod orchestration;
 mod installed_cli;
+mod installed_authoring;
 mod installed_request;
 mod installed_targets;
 mod installed_workspace;
@@ -81,13 +82,25 @@ fn engine_dispatch(args:Vec<String>)->Result<i32,Error>{
     #[cfg(all(unix,not(target_os="macos")))] {use std::os::unix::process::CommandExt;return Err(command.exec().into());}
     #[cfg(any(target_os="macos",target_os="windows"))] {use std::io::Write;let output=boundary.run(&protocol::Limits{timeout_ms:600000,memory_bytes:1<<30,stdout_bytes:16<<20,stderr_bytes:16<<20})?;std::io::stdout().write_all(&output.stdout)?;std::io::stderr().write_all(&output.stderr)?;if let Some(error)=output.failure{return Err(error.into());}output.exit.ok_or("native engine boundary interrupted".into())}
 }
+fn doctor_environment(mut result:serde_json::Value)->serde_json::Value {
+    if cfg!(all(target_os="linux",target_arch="x86_64")) {
+        result["qualificationBaseline"]=serde_json::json!({"distribution":"Ubuntu","version":"24.04","glibc":"2.39"});
+        let release=std::fs::read_to_string("/etc/os-release").unwrap_or_default();
+        let value=|key:&str| release.lines().find_map(|line|line.strip_prefix(key)).unwrap_or("unknown").trim_matches('"').to_owned();
+        result["observedHost"]=serde_json::json!({"distribution":value("ID="),"version":value("VERSION_ID=")});
+        if result["status"]=="failure" && result["error"].as_str().is_some_and(|s|s.contains("pinned input")||s.contains("Ubuntu boundary")||s.contains("Ubuntu sandbox")) {
+            result["remediation"]=serde_json::json!("Verify the installed package and refresh the Ubuntu receipt with sudo /usr/bin/python3 -I tools/prepare-ubuntu-boundary.py from the installation directory, then rerun kelft doctor --json.");
+        }
+    }
+    result
+}
 fn dispatch()->Result<i32,Error>{
     let mut args:Vec<String>=env::args().skip(1).collect();
     installed_rebuild::watch_lifetime(&mut args)?;
     if args.first().is_some_and(|v|v=="bootstrap"){return installed_rebuild::bootstrap(&args);}
     match installed_rebuild::stage_runtime(&args){
         Ok(Some(code))=>return Ok(code),Ok(None)=>{},Err(error)=>{
-            if args.first().is_some_and(|v|v=="doctor"){println!("{}",serde_json::json!({"schema":"kelft.doctor/1","status":"failure","scope":"installed-entry-inputs","host":native_target::Target::current()?.id(),"error":error.to_string(),"certification":"not-evaluated"}));return Ok(1);}
+            if args.first().is_some_and(|v|v=="doctor"){println!("{}",doctor_environment(serde_json::json!({"schema":"kelft.doctor/1","status":"failure","scope":"installed-entry-inputs","host":native_target::Target::current()?.id(),"error":error.to_string(),"certification":"not-evaluated"})));return Ok(1);}
             if args.iter().any(|v|v=="--json"){println!("{}",serde_json::json!({"schema":"kelft.command-result/1","command":args.first(),"status":"failure","error":{"code":"INSTALLED_INPUTS","message":error.to_string()}}));return Ok(1);}return Err(error);
         }
     }
@@ -96,11 +109,14 @@ fn dispatch()->Result<i32,Error>{
     if args.first().is_some_and(|v|v=="target") {
         return match installed_targets::dispatch(&args){Ok(code)=>Ok(code),Err(e)=>{if args.iter().any(|v|v=="--json"){println!("{}",serde_json::json!({"schema":"kelft.command-result/1","command":"target","status":"failure","error":{"code":"COMPONENT_IO","message":e.to_string()}}));}else{eprintln!("error[COMPONENT_IO]: {e}");}Ok(1)}};
     }
+    if args.first().is_some_and(|s|matches!(s.as_str(),"synth"|"accept"|"review"|"recover")) {return installed_authoring::dispatch(&args);}
+    if let Some(code)=installed_authoring::accepted_command(&args)?{return Ok(code);}
     // Informational help/version remain independent of package payloads.
     if let Some(text)=installed_cli::information(&args)? {
         if args.first().is_some_and(|v|v=="capabilities") {
             let _lock=installed_targets::build_lock()?;let mut value:serde_json::Value=serde_json::from_str(&text)?;
             if installed_targets::enabled() {value["build"]["crossProfiles"]=installed_targets::status()?;value["targetCatalogSHA256"]=serde_json::json!(installed_targets::catalog_sha256());value["commands"].as_array_mut().ok_or("capability commands")?.push(serde_json::json!("target list/add/remove"));}
+            if installed_authoring::enabled() {for name in ["synth","review","accept","recover"] {value["commands"].as_array_mut().ok_or("capability commands")?.push(serde_json::json!(name));}}
             value["workspace"]=installed_workspace::capabilities();
             if installed_testing::enabled(){value["commands"].as_array_mut().ok_or("capability commands")?.push(serde_json::json!("test"));}
             value["testing"]=serde_json::json!({"available":installed_testing::enabled(),"contract":"kelft.test-report/1","backend":"native","isolation":"per-case","certification":"not-evaluated"});
@@ -122,7 +138,7 @@ fn dispatch()->Result<i32,Error>{
         let mut result=result;result["compilerSHA256"]=serde_json::json!(compiler_sha256().ok());result["origin"]=serde_json::json!(if installed_targets::root()?.join("rebuild.json").is_file(){"local-rebuild"}else{"distribution"});let mut valid=inspected.is_ok();if installed_targets::enabled(){match installed_targets::status(){Ok(components)=>{if components.as_array().is_some_and(|rows|rows.iter().any(|r|r["integrity"]=="modified"||r["integrity"]=="incomplete")){valid=false;result["status"]=serde_json::json!("failure");}result["components"]=components;},Err(e)=>{valid=false;result["componentError"]=serde_json::json!(e.to_string());result["status"]=serde_json::json!("failure");}}}
         result["release"]=installed_cli::installed_release()?;
         result["workspace"]=installed_workspace::capabilities();
-        println!("{}",serde_json::to_string(&result)?);return Ok(if valid{0}else{1});
+        println!("{}",serde_json::to_string(&doctor_environment(result))?);return Ok(if valid{0}else{1});
     }
     if args.first().is_some_and(|v|matches!(v.as_str(),"metadata"|"tree"|"lock")) {return installed_workspace::dispatch(&args);}
     if args.first().is_some_and(|v|installed_request::is_public(v)) {

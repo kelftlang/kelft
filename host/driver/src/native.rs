@@ -13,6 +13,11 @@ pub struct Output {
     pub stderr: Vec<u8>,
     pub failure: Option<String>,
 }
+pub fn create_private_directory(path: &std::path::Path) -> std::io::Result<()> {
+    let mut options = fs::DirBuilder::new();
+    #[cfg(unix)] { use std::os::unix::fs::DirBuilderExt; options.mode(0o700); }
+    options.create(path)
+}
 pub fn private_temp_dir() -> Result<std::path::PathBuf, Error> {
     #[cfg(all(target_os="windows",feature="windows-host"))]
     { Ok(kelft_wasi::windows_snapshot::temporary_directory()?) }
@@ -31,7 +36,7 @@ pub fn run_with_cancel(command: &mut Command, limits: &Limits,cancel:Option<&std
     let mut nonce = [0u8; 24];
     getrandom::fill(&mut nonce).map_err(|_| "process entropy unavailable")?;
     let directory = private_temp_dir()?.join(format!("kelft-process-{}", protocol::hex(&nonce)));
-    fs::create_dir(&directory)?;
+    create_private_directory(&directory)?;
     let run = (|| {
         let stdout = directory.join("stdout");
         let stderr = directory.join("stderr");

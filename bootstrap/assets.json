@@ -9,14 +9,14 @@
     },
     {
       "path": "linux-arm64/bin/kelft",
-      "bytes": 4342064,
-      "sha256": "sha256:1da50c02188b686126eed810d59386cd7f816efdbffd6727894c0084108dc777",
+      "bytes": 4407600,
+      "sha256": "sha256:dea5cf8280f68815e148dc71b462395fa5cad05727cbc6fbdd803e891cde2581",
       "mode": 493
     },
     {
       "path": "linux-arm64/bin/kelft-boundary",
-      "bytes": 780960,
-      "sha256": "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "bytes": 852376,
+      "sha256": "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
       "mode": 493
     },
     {
@@ -555,8 +555,8 @@
     },
     {
       "path": "linux-arm64/provenance/refresh.json",
-      "bytes": 25554,
-      "sha256": "sha256:5e6efdeedaf43727be1664cddeaf02b3e7d04a4b9942f8eb6fb510d81b5b0ef4",
+      "bytes": 25663,
+      "sha256": "sha256:0e35374f3c5da94d0600d8b8328d6dbff185f556f090223839385711928caa54",
       "mode": 420
     },
     {
@@ -568,7 +568,7 @@
     {
       "path": "linux-arm64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -1605,14 +1605,14 @@
     },
     {
       "path": "linux-arm64/seed.json",
-      "bytes": 58527,
-      "sha256": "sha256:d6bfd59dbe60ec79f36846c6827f674fae07cffd0817d391b24d842717606a94",
+      "bytes": 58355,
+      "sha256": "sha256:99ae9f850225d78213f04b8024dd3dc57b5f4ccf41ce2d4f71eaacec047cd915",
       "mode": 420
     },
     {
       "path": "linux-arm64/supervisor.json",
-      "bytes": 4679,
-      "sha256": "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "bytes": 4722,
+      "sha256": "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440",
       "mode": 420
     },
     {
@@ -1623,14 +1623,14 @@
     },
     {
       "path": "linux-x86_64/bin/kelft",
-      "bytes": 5879704,
-      "sha256": "sha256:d9117f6703ab0b8361f63e2f53cd6f043228bd24b86d11f2f0d44b37e361b0a9",
+      "bytes": 8564376,
+      "sha256": "sha256:e560b9158f0e96212916d5125caa605caf117a25bad19d5c9cf711ed405719fa",
       "mode": 493
     },
     {
       "path": "linux-x86_64/bin/kelft-boundary",
-      "bytes": 868880,
-      "sha256": "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "bytes": 1008144,
+      "sha256": "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
       "mode": 493
     },
     {
@@ -2169,8 +2169,8 @@
     },
     {
       "path": "linux-x86_64/provenance/refresh.json",
-      "bytes": 27878,
-      "sha256": "sha256:2b5f11af3573780bdf68f23fc7c540d985d9ee345a9326e97f19e74195f2601f",
+      "bytes": 27987,
+      "sha256": "sha256:dcbd325b591abc520f4767c6afeec796f50bcd3ac3d8a0f292b3d0d3d1113869",
       "mode": 420
     },
     {
@@ -2182,7 +2182,7 @@
     {
       "path": "linux-x86_64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -3219,14 +3219,14 @@
     },
     {
       "path": "linux-x86_64/seed.json",
-      "bytes": 58514,
-      "sha256": "sha256:59148f3a0f38fd19f868d9acd7992d202598a46b9876395087350f5f38ed7ddd",
+      "bytes": 58343,
+      "sha256": "sha256:25d2af4bfd9e67a89e088dd46533bd5edde82aaebd610b9e3c2ca34512b592ed",
       "mode": 420
     },
     {
       "path": "linux-x86_64/supervisor.json",
-      "bytes": 4667,
-      "sha256": "sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8",
+      "bytes": 4710,
+      "sha256": "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d",
       "mode": 420
     },
     {
@@ -3237,8 +3237,8 @@
     },
     {
       "path": "macos-arm64/bin/kelft",
-      "bytes": 3401584,
-      "sha256": "sha256:4a62838fa963e63ac09a0945fbccca9cd9512f8b5dbe82fa4508c5fe617bcf0a",
+      "bytes": 3484576,
+      "sha256": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9",
       "mode": 493
     },
     {
@@ -3729,8 +3729,8 @@
     },
     {
       "path": "macos-arm64/provenance/refresh.json",
-      "bytes": 44547,
-      "sha256": "sha256:1f0f3c446be69c4f0e2117e1fdbe318fea0b7720a6fa285089eb2c8f1e069566",
+      "bytes": 44657,
+      "sha256": "sha256:b6639d4cfd5e90ebad0bacefc06550c6b468f5329fa1448d59c48403f5e8d8af",
       "mode": 420
     },
     {
@@ -3742,7 +3742,7 @@
     {
       "path": "macos-arm64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -3802,7 +3802,7 @@
     {
       "path": "macos-arm64/seed.json",
       "bytes": 21828,
-      "sha256": "sha256:abccd7d6c8dd3218a1bbad5846726e0ce8d57d8dd0ac5fd455d4ee5e536c8cbb",
+      "sha256": "sha256:a90f74658223e781cfa0e3f3e4348af416e976227ca98c8881f438277c3beb6d",
       "mode": 420
     },
     {
@@ -3813,8 +3813,8 @@
     },
     {
       "path": "macos-x86_64/bin/kelft",
-      "bytes": 4190496,
-      "sha256": "sha256:a678e2a01535673051411c59332bf418b3c93d40d14b9b0b13ce14ee9fbee79a",
+      "bytes": 4302400,
+      "sha256": "sha256:5abb47745d05b587ba4170c3006de7aad4f8993bb7e9955eb4d811237abca3a0",
       "mode": 493
     },
     {
@@ -4305,8 +4305,8 @@
     },
     {
       "path": "macos-x86_64/provenance/refresh.json",
-      "bytes": 47970,
-      "sha256": "sha256:d2cdd226c6370cdb3b8cb8ee06a49bc0d9099f0f7c371f0b749cae2bf04169b2",
+      "bytes": 47971,
+      "sha256": "sha256:f5e41dafe1aa6d0378b922d77e0281f781e48d7a8677d87f9e8803776982980c",
       "mode": 420
     },
     {
@@ -4318,7 +4318,7 @@
     {
       "path": "macos-x86_64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -4378,13 +4378,13 @@
     {
       "path": "macos-x86_64/seed.json",
       "bytes": 21815,
-      "sha256": "sha256:d4b9740927d094d1fa80a4427d16c33c901a1ba1d20c7ef8a62c9c43717b6c96",
+      "sha256": "sha256:025295fb81c82b203981899913ab0a87bb2866bfc47fe237fc9575b9ba6d7990",
       "mode": 420
     },
     {
       "path": "seeds.json",
       "bytes": 3308,
-      "sha256": "sha256:a1e22c967329db09f594c73580c5ed7f17e63534db1468faf001e17a7a85c803",
+      "sha256": "sha256:3af2c72156361250da94c7356b85261e737837793caef27e7c0b525ba4bdb577",
       "mode": 420
     },
     {
@@ -5373,38 +5373,38 @@
     },
     {
       "path": "sources/linux-arm64.tar.gz",
-      "bytes": 1582950,
-      "sha256": "sha256:dc2ae2dd6b65dd4286f8aa25e30468ed7d31234bc9ff44446b0d8807cde7023e",
+      "bytes": 3737189,
+      "sha256": "sha256:9bc9bafe6a08c6021c3d11663918380db81c8d184a46022affba93855779be6d",
       "mode": 420
     },
     {
       "path": "sources/linux-x86_64.tar.gz",
-      "bytes": 1582943,
-      "sha256": "sha256:23eb53e425064ce1f38af7f0092b8b97daa2187262c3181fa08e5d4b8bdb717c",
+      "bytes": 3737162,
+      "sha256": "sha256:dc0f17aedb90841e1a4e080eb37dfb8f7cdb097d623d5ad1d91880b86f453307",
       "mode": 420
     },
     {
       "path": "sources/macos-arm64.tar.gz",
-      "bytes": 1582934,
-      "sha256": "sha256:90a055bc1c6776eb55a60fe7bb93a0f71e87ddb391ddf328ce52d20d41c6de38",
+      "bytes": 3736867,
+      "sha256": "sha256:d1f7a6615367fae3ffcffae5f65258a1aa7630078a8c3fc50b8d76bf92d5d0e7",
       "mode": 420
     },
     {
       "path": "sources/macos-x86_64.tar.gz",
-      "bytes": 1582955,
-      "sha256": "sha256:a0446f932a285e7d09f11a6943b3b3955749c613d5e943db3caafe879823a258",
+      "bytes": 3736912,
+      "sha256": "sha256:b0462186a17e79f33eefbaa1f34bd2751f90d6a018268841925eb1e0c608b89e",
       "mode": 420
     },
     {
       "path": "sources/windows-arm64.tar.gz",
-      "bytes": 1582924,
-      "sha256": "sha256:95570171617ae6ce9eb286ccd484a3fead914b2777ccfd967d08a02715f2c075",
+      "bytes": 3736868,
+      "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299",
       "mode": 420
     },
     {
       "path": "sources/windows-x86_64.tar.gz",
-      "bytes": 1583427,
-      "sha256": "sha256:8dc9b49bdf680d4419341d81cde02cb2cbf9f31f9e282cdd8344201a7b6087c2",
+      "bytes": 6940350,
+      "sha256": "sha256:9370a482c64ffc49da087edfee0adbd44845d938a0f5efe57bbfe8f24178504f",
       "mode": 420
     },
     {
@@ -5421,8 +5421,8 @@
     },
     {
       "path": "windows-arm64/bin/kelft.exe",
-      "bytes": 3686400,
-      "sha256": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
+      "bytes": 3795968,
+      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
       "mode": 493
     },
     {
@@ -5913,8 +5913,8 @@
     },
     {
       "path": "windows-arm64/provenance/refresh.json",
-      "bytes": 41219,
-      "sha256": "sha256:e4c0c4d62f259cbfe0343681f14463e4e0ff95eb20b8dc215392c628aaed1e3a",
+      "bytes": 41252,
+      "sha256": "sha256:694392e17580ef0d651011caecb688e20003835c558a0e90ed1ff993dbd14d2f",
       "mode": 420
     },
     {
@@ -5926,7 +5926,7 @@
     {
       "path": "windows-arm64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -6010,7 +6010,7 @@
     {
       "path": "windows-arm64/seed.json",
       "bytes": 22851,
-      "sha256": "sha256:0669a6777ae6598fb9b98e5da292aee1fdbb10ce13ce73597f17a236c68b52da",
+      "sha256": "sha256:663453aec664ed256ce799974e0980a3ee4811aa268a7ffe2853750f10b5eaa2",
       "mode": 420
     },
     {
@@ -6027,8 +6027,8 @@
     },
     {
       "path": "windows-x86_64/bin/kelft.exe",
-      "bytes": 4846592,
-      "sha256": "sha256:1378f307876b99c21139399fe35b5b549676a35dcbdf3217112fa186e5fd64d4",
+      "bytes": 7243264,
+      "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
       "mode": 493
     },
     {
@@ -6513,8 +6513,8 @@
     },
     {
       "path": "windows-x86_64/provenance/refresh.json",
-      "bytes": 41340,
-      "sha256": "sha256:f93dba07f81a50655b074eb93bb78b87eb6bab553c23c9524ce3a39a50b18823",
+      "bytes": 41442,
+      "sha256": "sha256:512a1abcc4bc5844de2ed03425371b809e92b4a97ce4d3ad7333063d4edcdfb7",
       "mode": 420
     },
     {
@@ -6526,7 +6526,7 @@
     {
       "path": "windows-x86_64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -6610,7 +6610,7 @@
     {
       "path": "windows-x86_64/seed.json",
       "bytes": 22721,
-      "sha256": "sha256:7fd9dbbb93aa4f3b0be17007d52d79df09ae8b1f17b96c5b0d34f5cd7f415e2d",
+      "sha256": "sha256:ebfa8b6ea194d84116e8495e213151e7067e9f2dd815462ec374f9d6ef713ddd",
       "mode": 420
     }
   ]

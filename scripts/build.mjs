@@ -62,6 +62,12 @@ export async function build({seed: seedDirectory, manifest: seedManifest, sha256
         requireThat(sha256(fs.readFileSync(prepared)) === previous.report.testingPolicySHA256, 'Previous testing policy changed'); fs.copyFileSync(prepared, testingPolicy);
       } else run(path.join(seedDirectory, 'bin/kelft' + suffix), ['native-build', 'selfhost/toolchain/testing.kelft', '--project-root', directory, '--capabilities', testingMaximum, '-o', testingPolicy], {cwd: directory, env: compilerEnvironment()});
       report.testingPolicySHA256 = sha256(fs.readFileSync(testingPolicy));
+      let authoringPolicy = null;
+      if (['windows-x86_64','linux-x86_64'].includes(target)) {
+        authoringPolicy = path.join(output, 'authoring-policy' + suffix);
+        run(path.join(seedDirectory, 'bin/kelft' + suffix), ['native-build', 'selfhost/toolchain/intent-authoring.kelft', '--project-root', directory, '--capabilities', testingMaximum, '-o', authoringPolicy], {cwd: directory, env: compilerEnvironment()});
+        report.authoringPolicySHA256 = sha256(fs.readFileSync(authoringPolicy));
+      }
       const rebuildPolicy = path.join(output, 'rebuild-policy' + suffix);
       run(path.join(seedDirectory, 'bin/kelft' + suffix), ['native-build', 'selfhost/toolchain/rebuild.kelft', '--project-root', directory, '--capabilities', testingMaximum, '-o', rebuildPolicy], {cwd: directory, env: compilerEnvironment()});
       report.rebuildPolicySHA256 = sha256(fs.readFileSync(rebuildPolicy));
@@ -73,14 +79,14 @@ export async function build({seed: seedDirectory, manifest: seedManifest, sha256
       };
       const configuration = path.join(packageRoot, 'rootfs/control/toolchain.json');
       const hostFiles = manifest => manifest.files.filter(row => row.path.startsWith('host/'));
-      if (previous?.report.status === 'built' && previous.report.host && report.rebuildPolicySHA256 === previous.report.rebuildPolicySHA256 && report.testingPolicySHA256 === previous.report.testingPolicySHA256 && JSON.stringify(hostFiles(previous.sources)) === JSON.stringify(hostFiles(sourceManifest))) {
+      if (previous?.report.status === 'built' && previous.report.host && report.authoringPolicySHA256 === previous.report.authoringPolicySHA256 && report.rebuildPolicySHA256 === previous.report.rebuildPolicySHA256 && report.testingPolicySHA256 === previous.report.testingPolicySHA256 && JSON.stringify(hostFiles(previous.sources)) === JSON.stringify(hostFiles(sourceManifest))) {
         verifyInventory(path.join(previousDirectory, 'package'), previous.report.installedFiles);
         fs.cpSync(path.join(previousDirectory, 'package'), packageRoot, {recursive: true});
         verifyInventory(packageRoot, previous.report.installedFiles);
         report.host = previous.report.host; report.reusedHost = {buildSHA256: report.reusedCompiler.buildSHA256, originalSourceInventorySHA256: previous.report.sourceInventorySHA256};
       } else if (windows) {
         const {buildWindowsInstalledHost} = await import('../host/scripts/build-native-windows-installed-host.mjs');
-        report.host = buildWindowsInstalledHost({directory: path.join(output, 'host'), packageRoot, compiler, configuration, run: hostRun, testingPolicy, rebuildPolicy});
+        report.host = buildWindowsInstalledHost({directory: path.join(output, 'host'), packageRoot, compiler, configuration, run: hostRun, testingPolicy, rebuildPolicy, authoringPolicy});
       } else if (mac) {
         requireThat(toolchain, 'Supply the prepared macOS toolchain configuration');
         const config = readJSON(toolchain), {inventoryNativeToolchain} = await import('../host/scripts/direct-toolchain.mjs');
@@ -98,7 +104,7 @@ export async function build({seed: seedDirectory, manifest: seedManifest, sha256
         fs.writeFileSync(path.join(bundle, 'manifest.json'), json({schema: 'kelft-native-standalone-bundle/1', profile: target, compilerHash: report.compiler.sha256, maximumHash: sha256(json(seed.maximum)), configurationIdentity: config.identity, files: Object.fromEntries(inventory(rootfs).map(r => [r.path, {sha256: r.sha256, size: r.bytes, mode: r.mode}])), productionClosureVerified: false, releaseEligible: false}));
         requireThat(hash(fs.readFileSync(path.join(rootfs, 'control/maximum.json'))) === sha256(json(seed.maximum)), 'Maximum identity differs');
         const {stageInstalledSupervisor} = await import('../host/scripts/stage-native-installed.mjs');
-        const host = stageInstalledSupervisor({bundle, directory: path.join(output, 'host'), nativeCoordinator: true, buildRoot: output, testingPolicy, rebuildPolicy});
+        const host = stageInstalledSupervisor({bundle, directory: path.join(output, 'host'), nativeCoordinator: true, buildRoot: output, testingPolicy, authoringPolicy, rebuildPolicy});
         fs.renameSync(host.destination, packageRoot); report.host = host;
         if(fs.existsSync(path.join(bundle,'notices')))fs.cpSync(path.join(bundle,'notices'),path.join(packageRoot,'notices'),{recursive:true});
       }

@@ -556,7 +556,10 @@ fn stage_from(
     let store = cache()?;
     let destination = store.join(&identity[7..]);
     if root == destination {
-        ensure_protocol(&destination)?;
+        // The Linux boundary also measures mutable OS packages and namespace
+        // policy. Re-exercise that boundary on each explicit doctor request.
+        let fresh = cfg!(target_os = "linux") && args.first().is_some_and(|s| s == "doctor");
+        ensure_protocol(&destination, fresh)?;
         return Ok(None);
     }
     let cwd = fs::canonicalize(std::env::current_dir()?)?;
@@ -731,10 +734,10 @@ fn boundary(args: Vec<String>) -> Result<native::Output, Error> {
     });
     result
 }
-fn ensure_protocol(root: &Path) -> Result<(), Error> {
+fn ensure_protocol(root: &Path, fresh: bool) -> Result<(), Error> {
     let identity = crate::compiler_sha256()?;
     let marker = root.join(".protocol-checked.json");
-    if marker.exists() {
+    if !fresh && marker.exists() {
         let value: Value = serde_json::from_slice(&read(&marker, 4096)?)?;
         if value["compilerSHA256"] == identity && value["protocol"] == "0.1" {
             return Ok(());

@@ -30,7 +30,7 @@ typedef struct {
 } PinnedFile;
 typedef struct { const char *path, *target; } PinnedAlias;
 #include "bundle-pins.h"
-static void fail(const char *why) {
+static _Noreturn void fail(const char *why) {
   fprintf(stderr, "error[K0600]: %s\n", why);
   exit(125);
 }
@@ -200,11 +200,17 @@ static void measured(int root, const PinnedFile *pin, int destination) {
       fd = openat(parent, leaf, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK);
   close(parent);
   struct stat before, after;
-  if (fd < 0 || fstat(fd, &before) || !S_ISREG(before.st_mode) ||
-      (unsigned)(before.st_mode & 0777) != pin->mode || before.st_size < 0 ||
-      (!mutable_compiler && (unsigned long long)before.st_size != pin->size) ||
-      before.st_size > 268435456 || pin->size > 268435456)
-    fail("pinned bundle file type, mode or size changed");
+  if (fd < 0 || fstat(fd, &before)) {
+    fprintf(stderr, "error[K0600]: cannot inspect pinned input %s: %s\n", pin->path, strerror(errno));
+    exit(125);
+  }
+  if (!S_ISREG(before.st_mode) || (unsigned)(before.st_mode & 0777) != pin->mode ||
+      before.st_size < 0 || (!mutable_compiler && (unsigned long long)before.st_size != pin->size) ||
+      before.st_size > 268435456 || pin->size > 268435456) {
+    fprintf(stderr, "error[K0600]: pinned input %s: expected regular file mode %03o and %llu bytes, observed mode %o and %lld bytes\n",
+            pin->path, pin->mode, pin->size, (unsigned)before.st_mode, (long long)before.st_size);
+    exit(125);
+  }
   int out = -1;
   if (destination >= 0) {
     int p = parent_at(destination, pin->path, 1, leaf);
@@ -242,8 +248,11 @@ static void measured(int root, const PinnedFile *pin, int destination) {
   }
   char digest[65];
   sha_end(&s, digest);
-  if (total != (mutable_compiler ? (unsigned long long)before.st_size : pin->size) ||
-      (!mutable_compiler && strcmp(digest, pin->sha256)) || fstat(fd, &after) ||
+  if (!mutable_compiler && strcmp(digest, pin->sha256)) {
+    fprintf(stderr, "error[K0600]: pinned input %s: expected SHA-256 %s, observed %s\n", pin->path, pin->sha256, digest);
+    exit(125);
+  }
+  if (total != (mutable_compiler ? (unsigned long long)before.st_size : pin->size) || fstat(fd, &after) ||
       before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
       before.st_size != after.st_size ||
       before.st_mtim.tv_sec != after.st_mtim.tv_sec ||
@@ -281,14 +290,22 @@ static void session_input(int source, int destination, const char *name,
                     (unsigned)st.st_mode & 0777};
   measured(source, &pin, destination);
 }
+#if defined(__x86_64__) || defined(__aarch64__)
+#include "ubuntu-boundary.h"
+#endif
 static void check_host(int root) {
+#if defined(__x86_64__) || defined(__aarch64__)
+  if (ubuntu_boundary(root)) return;
+#endif
   for (unsigned n = 0; n < sizeof host_inputs / sizeof *host_inputs; n++) {
     measured(root, &host_inputs[n], -1);
   }
   for (unsigned n = 0; n < sizeof host_aliases / sizeof *host_aliases; n++) {
     char actual[PATH_MAX];
     if (!realpath(host_aliases[n].path, actual) || strcmp(actual, host_aliases[n].target)) {
-      fail("pinned host boundary library alias changed");
+      fprintf(stderr, "error[K0600]: pinned host boundary alias %s must resolve to %s\n",
+              host_aliases[n].path, host_aliases[n].target);
+      exit(125);
     }
   }
 }

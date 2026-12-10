@@ -1,0 +1,511 @@
+[
+  {
+    "name": "seed manifest linux-arm64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-arm64",
+      "bootstrap/linux-arm64/seed.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "cross-target destination linux-arm64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-arm64",
+      "bootstrap/other/seed.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "seed manifest linux-x86_64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/seed.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "cross-target destination linux-x86_64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/other/seed.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "seed manifest macos-arm64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "macos-arm64",
+      "bootstrap/macos-arm64/seed.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "cross-target destination macos-arm64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "macos-arm64",
+      "bootstrap/other/seed.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "seed manifest macos-x86_64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "macos-x86_64",
+      "bootstrap/macos-x86_64/seed.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "cross-target destination macos-x86_64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "macos-x86_64",
+      "bootstrap/other/seed.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "seed manifest windows-arm64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "windows-arm64",
+      "bootstrap/windows-arm64/seed.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "cross-target destination windows-arm64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "windows-arm64",
+      "bootstrap/other/seed.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "seed manifest windows-x86_64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "windows-x86_64",
+      "bootstrap/windows-x86_64/seed.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "cross-target destination windows-x86_64",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "windows-x86_64",
+      "bootstrap/other/seed.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "protected rootfs/compiler",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/rootfs/compiler"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "protected bin/kelft/../kelft",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/bin/kelft/../kelft"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "protected parts/INVALID",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/parts/INVALID"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "protected rootfs/policies/testing",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/rootfs/policies/testing"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "protected ../../release-review.json",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/../../release-review.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "protected parts/",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/parts/"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "valid part",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-x86_64",
+      "bootstrap/linux-x86_64/parts/deadbeef-0"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "generated metadata",
+    "request": [
+      "kelft.seed-policy/1",
+      "metadata",
+      "bootstrap/assets.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "release rules are protected",
+    "request": [
+      "kelft.seed-policy/1",
+      "metadata",
+      "release-inputs.json"
+    ],
+    "expected": "deny-path"
+  },
+  {
+    "name": "reviewed pair",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-x86_64",
+      "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
+      "sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8",
+      "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "other architecture",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
+      "sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8",
+      "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "missing descriptor",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-x86_64",
+      "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "changed descriptor",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-x86_64",
+      "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
+      "sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "retain exact compiler",
+    "request": [
+      "kelft.seed-policy/1",
+      "retain",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "reject changed testing policy",
+    "request": [
+      "kelft.seed-policy/1",
+      "retain",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    ],
+    "expected": "deny-evidence"
+  },
+  {
+    "name": "historical coverage",
+    "request": [
+      "kelft.seed-policy/1",
+      "language",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    ],
+    "expected": "reuse"
+  },
+  {
+    "name": "changed boundary",
+    "request": [
+      "kelft.seed-policy/1",
+      "language",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    ],
+    "expected": "recheck"
+  },
+  {
+    "name": "changed corpus",
+    "request": [
+      "kelft.seed-policy/1",
+      "language",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    ],
+    "expected": "recheck"
+  },
+  {
+    "name": "missing identity",
+    "request": [
+      "kelft.seed-policy/1",
+      "language",
+      "",
+      "",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    "expected": "deny-evidence"
+  },
+  {
+    "name": "unchanged obligations",
+    "request": [
+      "kelft.seed-policy/1",
+      "obligations",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "approved trademark",
+    "request": [
+      "kelft.seed-policy/1",
+      "obligations",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "TRADEMARKS.md"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "different prior review",
+    "request": [
+      "kelft.seed-policy/1",
+      "obligations",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "TRADEMARKS.md"
+    ],
+    "expected": "deny-obligations"
+  },
+  {
+    "name": "second protected edit",
+    "request": [
+      "kelft.seed-policy/1",
+      "obligations",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "TRADEMARKS.md"
+    ],
+    "expected": "deny-obligations"
+  },
+  {
+    "name": "unknown operation",
+    "request": [
+      "kelft.seed-policy/1",
+      "accept"
+    ],
+    "expected": "reject"
+  },
+  {
+    "name": "invalid version",
+    "request": [
+      "kelft.seed-policy/2",
+      "metadata",
+      "publication.json"
+    ],
+    "expected": "reject"
+  },
+  {
+    "name": "approved ARM64 bin/kelft-boundary",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-arm64",
+      "bootstrap/linux-arm64/bin/kelft-boundary"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "approved ARM64 supervisor.json",
+    "request": [
+      "kelft.seed-policy/1",
+      "path",
+      "linux-arm64",
+      "bootstrap/linux-arm64/supervisor.json"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "approved ARM64 pair",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "ARM64 pair on x64",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-x86_64",
+      "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "ARM64 missing descriptor",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "mixed ARM64 pair field 0",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "mixed ARM64 pair field 1",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
+      "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "mixed ARM64 pair field 2",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8",
+      "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
+    ],
+    "expected": "deny-transition"
+  },
+  {
+    "name": "mixed ARM64 pair field 3",
+    "request": [
+      "kelft.seed-policy/1",
+      "boundary",
+      "linux-arm64",
+      "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d"
+    ],
+    "expected": "deny-transition"
+  }
+]

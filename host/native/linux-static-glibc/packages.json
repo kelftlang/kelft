@@ -1,0 +1,12 @@
+{
+  "amd64": {
+    "deb": "libc6-dev_2.39-0ubuntu8.13_amd64.deb",
+    "debSHA256": "sha256:130349d4f3ac508d349fcd822aa7b27516c27d21996e6fd1c448bc36741c2a49",
+    "archiveSHA256": "sha256:80efb339ac049b6cce1763199254d5ca0ac0f8ca2813b601b954e720d2cff897"
+  },
+  "arm64": {
+    "deb": "libc6-dev_2.39-0ubuntu8.13_arm64.deb",
+    "debSHA256": "sha256:36fa41ee151b706365f87075c58a531d80dded104d453d1c4d1d759a2ccbf667",
+    "archiveSHA256": "sha256:0af1a93a63c336c8d4d6ef7f3210d075fbf145b2450cc0e86299c74ce8c14550"
+  }
+}

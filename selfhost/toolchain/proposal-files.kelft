@@ -1,0 +1,18 @@
+// The caller supplies exact paths after validating project ownership and protected inputs.
+import "../json.kelft" as j;
+
+pub fn validate(allowed:Array<string>,files:j::Value)->string {
+ if !j::is_array(files) {return "proposal files must be an array";}
+ let mut permitted:Map<string,bool>=map_new::<string,bool>();
+ for name in allowed {map_set::<string,bool>(inout permitted,name,true);}
+ let mut seen:Map<string,bool>=map_new::<string,bool>();
+ for file in j::array(files) {
+  let name:string=j::string(j::field(file,"path"));
+  let operation:string=j::string(j::field(file,"operation"));
+  match map_get::<string,bool>(permitted,name) {Option::None=>{return "invalid or unauthorized proposed file";},Option::Some(ok)=>{}}
+  if (operation!="write"&&operation!="delete")||!j::is_string(j::field(file,"content")) {return "invalid or unauthorized proposed file";}
+  match map_get::<string,bool>(seen,name) {Option::Some(ok)=>{return "invalid or unauthorized proposed file";},Option::None=>{}}
+  map_set::<string,bool>(inout seen,name,true);
+ }
+ return "";
+}
