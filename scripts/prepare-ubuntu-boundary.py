@@ -56,6 +56,21 @@ def host_abi(machine):
     return abis[machine]
 
 
+def ubuntu_archive_keyring():
+    primary = Path("/usr/share/keyrings/ubuntu-archive-keyring.gpg")
+    try:
+        protected(primary)
+        return primary
+    except (FileNotFoundError, ValueError) as first:
+        # ubuntu-keyring also ships its archive signing key in APT's trusted directory.
+        alternate = Path("/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg")
+        try:
+            protected(alternate)
+        except (OSError, ValueError) as second:
+            raise ValueError(f"no protected Ubuntu archive keyring: {first}; {second}") from second
+        return alternate
+
+
 def owner(path, arch):
     names = [str(path), str(path).removeprefix("/usr")]
     for name in names:
@@ -75,8 +90,8 @@ def signed_index(filename, component, arch, scratch):
     prefix, found, compression = index.name.rpartition(suffix)
     require(found and compression in ("", ".lz4", ".xz", ".gz", ".zst"), "unsupported Ubuntu index format")
     release = index.with_name(prefix + "_InRelease")
-    keyring = Path("/usr/share/keyrings/ubuntu-archive-keyring.gpg")
-    for path in (keyring, release, index):
+    keyring = ubuntu_archive_keyring()
+    for path in (release, index):
         protected(path)
     verified = subprocess.run(["/usr/bin/gpgv", "--keyring", keyring, "--output", "-", release],
                               check=True, capture_output=True, timeout=30).stdout.decode()

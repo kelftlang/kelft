@@ -1,8 +1,8 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "0883594cb856cf3bfc53c98fbfbbd07198a3c0cd",
-  "sourceDirty": true,
+  "sourceRevision": "e08d75825b8f27c561c7abecbe97fbc96b11e535",
+  "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
     {
@@ -112,8 +112,8 @@
     },
     {
       "path": "bootstrap/assets.json",
-      "bytes": 237891,
-      "sha256": "sha256:66717ff98a4206c462554b0abcb9caba17707ba8e1f6d46bab2d1e4e748c1bf9"
+      "sha256": "sha256:66717ff98a4206c462554b0abcb9caba17707ba8e1f6d46bab2d1e4e748c1bf9",
+      "bytes": 237891
     },
     {
       "path": "bootstrap/linux-arm64/READY",
@@ -2812,8 +2812,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/bin/kelft",
-      "bytes": 3484576,
-      "sha256": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9"
+      "sha256": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9",
+      "bytes": 3484576
     },
     {
       "path": "bootstrap/macos-arm64/bin/kelft-boundary",
@@ -3222,8 +3222,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/provenance/refresh.json",
-      "bytes": 44657,
-      "sha256": "sha256:b6639d4cfd5e90ebad0bacefc06550c6b468f5329fa1448d59c48403f5e8d8af"
+      "sha256": "sha256:b6639d4cfd5e90ebad0bacefc06550c6b468f5329fa1448d59c48403f5e8d8af",
+      "bytes": 44657
     },
     {
       "path": "bootstrap/macos-arm64/provenance/seed.json",
@@ -3232,8 +3232,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/release.json",
-      "bytes": 123,
-      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
+      "bytes": 123
     },
     {
       "path": "bootstrap/macos-arm64/rootfs/compiler",
@@ -3282,8 +3282,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/seed.json",
-      "bytes": 21828,
-      "sha256": "sha256:a90f74658223e781cfa0e3f3e4348af416e976227ca98c8881f438277c3beb6d"
+      "sha256": "sha256:a90f74658223e781cfa0e3f3e4348af416e976227ca98c8881f438277c3beb6d",
+      "bytes": 21828
     },
     {
       "path": "bootstrap/macos-x86_64/READY",
@@ -3292,8 +3292,8 @@
     },
     {
       "path": "bootstrap/macos-x86_64/bin/kelft",
-      "bytes": 4302400,
-      "sha256": "sha256:5abb47745d05b587ba4170c3006de7aad4f8993bb7e9955eb4d811237abca3a0"
+      "sha256": "sha256:5abb47745d05b587ba4170c3006de7aad4f8993bb7e9955eb4d811237abca3a0",
+      "bytes": 4302400
     },
     {
       "path": "bootstrap/macos-x86_64/bin/kelft-boundary",
@@ -3702,8 +3702,8 @@
     },
     {
       "path": "bootstrap/macos-x86_64/provenance/refresh.json",
-      "bytes": 47971,
-      "sha256": "sha256:f5e41dafe1aa6d0378b922d77e0281f781e48d7a8677d87f9e8803776982980c"
+      "sha256": "sha256:f5e41dafe1aa6d0378b922d77e0281f781e48d7a8677d87f9e8803776982980c",
+      "bytes": 47971
     },
     {
       "path": "bootstrap/macos-x86_64/provenance/seed.json",
@@ -3712,8 +3712,8 @@
     },
     {
       "path": "bootstrap/macos-x86_64/release.json",
-      "bytes": 123,
-      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
+      "bytes": 123
     },
     {
       "path": "bootstrap/macos-x86_64/rootfs/compiler",
@@ -3762,13 +3762,13 @@
     },
     {
       "path": "bootstrap/macos-x86_64/seed.json",
-      "bytes": 21815,
-      "sha256": "sha256:025295fb81c82b203981899913ab0a87bb2866bfc47fe237fc9575b9ba6d7990"
+      "sha256": "sha256:025295fb81c82b203981899913ab0a87bb2866bfc47fe237fc9575b9ba6d7990",
+      "bytes": 21815
     },
     {
       "path": "bootstrap/seeds.json",
-      "bytes": 3308,
-      "sha256": "sha256:3bfe4db055d0e502839845aefbc21b9f2fb01502aa7bd46bc4a37a74a883940b"
+      "sha256": "sha256:3bfe4db055d0e502839845aefbc21b9f2fb01502aa7bd46bc4a37a74a883940b",
+      "bytes": 3308
     },
     {
       "path": "bootstrap/sources/dependencies/cargo/adler2-2.0.1.crate",
@@ -4602,18 +4602,18 @@
     },
     {
       "path": "bootstrap/sources/macos-arm64.tar.gz",
-      "bytes": 3736867,
-      "sha256": "sha256:d1f7a6615367fae3ffcffae5f65258a1aa7630078a8c3fc50b8d76bf92d5d0e7"
+      "sha256": "sha256:d1f7a6615367fae3ffcffae5f65258a1aa7630078a8c3fc50b8d76bf92d5d0e7",
+      "bytes": 3736867
     },
     {
       "path": "bootstrap/sources/macos-x86_64.tar.gz",
-      "bytes": 3736912,
-      "sha256": "sha256:b0462186a17e79f33eefbaa1f34bd2751f90d6a018268841925eb1e0c608b89e"
+      "sha256": "sha256:b0462186a17e79f33eefbaa1f34bd2751f90d6a018268841925eb1e0c608b89e",
+      "bytes": 3736912
     },
     {
       "path": "bootstrap/sources/windows-arm64.tar.gz",
-      "bytes": 3736868,
-      "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299"
+      "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299",
+      "bytes": 3736868
     },
     {
       "path": "bootstrap/sources/windows-x86_64.tar.gz",
@@ -4632,8 +4632,8 @@
     },
     {
       "path": "bootstrap/windows-arm64/bin/kelft.exe",
-      "bytes": 3795968,
-      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410"
+      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
+      "bytes": 3795968
     },
     {
       "path": "bootstrap/windows-arm64/manifest.json",
@@ -5042,8 +5042,8 @@
     },
     {
       "path": "bootstrap/windows-arm64/provenance/refresh.json",
-      "bytes": 41252,
-      "sha256": "sha256:694392e17580ef0d651011caecb688e20003835c558a0e90ed1ff993dbd14d2f"
+      "sha256": "sha256:694392e17580ef0d651011caecb688e20003835c558a0e90ed1ff993dbd14d2f",
+      "bytes": 41252
     },
     {
       "path": "bootstrap/windows-arm64/provenance/seed.json",
@@ -5052,8 +5052,8 @@
     },
     {
       "path": "bootstrap/windows-arm64/release.json",
-      "bytes": 123,
-      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
+      "bytes": 123
     },
     {
       "path": "bootstrap/windows-arm64/rootfs/compiler.exe",
@@ -5122,8 +5122,8 @@
     },
     {
       "path": "bootstrap/windows-arm64/seed.json",
-      "bytes": 22851,
-      "sha256": "sha256:663453aec664ed256ce799974e0980a3ee4811aa268a7ffe2853750f10b5eaa2"
+      "sha256": "sha256:663453aec664ed256ce799974e0980a3ee4811aa268a7ffe2853750f10b5eaa2",
+      "bytes": 22851
     },
     {
       "path": "bootstrap/windows-x86_64/READY",
@@ -5652,8 +5652,8 @@
     },
     {
       "path": "docs/release-workflow.md",
-      "sha256": "sha256:1e56cc832d25eb9dee0ed7d99da1acda328c891fce310d92743d62e3eb8ecadc",
-      "bytes": 16317
+      "sha256": "sha256:199fe631e12c6a687b2c45d72ff74dd23d08d254a3636933b6b6b3169034b1be",
+      "bytes": 16699
     },
     {
       "path": "examples/hello.kelft",
@@ -6327,8 +6327,8 @@
     },
     {
       "path": "publication.json",
-      "bytes": 274976,
-      "sha256": "sha256:af7c92831913b06a3808f01b2fba05ae9473eaaba095c533b6b8dfe6632a8aa8"
+      "sha256": "sha256:af7c92831913b06a3808f01b2fba05ae9473eaaba095c533b6b8dfe6632a8aa8",
+      "bytes": 274976
     },
     {
       "path": "release-evidence/linux-arm64-relink.json",
@@ -6357,8 +6357,8 @@
     },
     {
       "path": "release-review.json",
-      "bytes": 301341,
-      "sha256": "sha256:a2bf8917379f3027447df95c817969046c9391e57394674d526bd92ff9ec85fc"
+      "sha256": "sha256:a2bf8917379f3027447df95c817969046c9391e57394674d526bd92ff9ec85fc",
+      "bytes": 301341
     },
     {
       "path": "release.json",
@@ -6397,8 +6397,8 @@
     },
     {
       "path": "scripts/prepare-ubuntu-boundary.py",
-      "sha256": "sha256:c2a4ded5c65f483394d0de8d4314b2c1930b51e7b306ac8474b02f96d271daac",
-      "bytes": 12883
+      "sha256": "sha256:5492e5c8eb1896055084eaf01a8651c2413955c3230be302118a2be9ef91cad0",
+      "bytes": 13447
     },
     {
       "path": "scripts/prepare.mjs",
