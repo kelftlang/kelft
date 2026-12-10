@@ -4361,17 +4361,19 @@
       "target": "linux-x86_64",
       "status": "passed",
       "evidence": "release-evidence/linux-x86_64-relink.json",
-      "evidenceSHA256": "sha256:c948d06356eaa19570c368fcfa241f1c24c140a58e492e554ce8ea84842e8e7d",
+      "evidenceSHA256": "sha256:7bdf607ec2ec7be22923fa6d2d3762fe0b36d721856ad0a8d0da58a6123fadf7",
       "modifiedSource": "release-evidence/linux-x86_64-strlen.c",
-      "modifiedSourceSHA256": "sha256:b9f65f3e31e80e87025c294ee015b1113581e3c880f270a43e4ff121d292069c"
+      "modifiedSourceSHA256": "sha256:b9f65f3e31e80e87025c294ee015b1113581e3c880f270a43e4ff121d292069c",
+      "procedureSHA256": "sha256:47b06bca80be8f8dd76bd970d756f1af7e9214df56cb37e8c6c6873dd0c16c53"
     },
     {
       "target": "linux-arm64",
       "status": "passed",
       "evidence": "release-evidence/linux-arm64-relink.json",
-      "evidenceSHA256": "sha256:319aa27c8b415885375d201fa4926b9e636547976f8e3dff0c5d8438ddc67a15",
+      "evidenceSHA256": "sha256:92c0cd538f8d72dcfae5219a27d67f16c179456b5330e9b55b00c84622d4ffef",
       "modifiedSource": "release-evidence/linux-arm64-strlen.c",
-      "modifiedSourceSHA256": "sha256:b9f65f3e31e80e87025c294ee015b1113581e3c880f270a43e4ff121d292069c"
+      "modifiedSourceSHA256": "sha256:b9f65f3e31e80e87025c294ee015b1113581e3c880f270a43e4ff121d292069c",
+      "procedureSHA256": "sha256:47b06bca80be8f8dd76bd970d756f1af7e9214df56cb37e8c6c6873dd0c16c53"
     }
   ],
   "seedRefresh": {

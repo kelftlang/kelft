@@ -6,8 +6,67 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import zlib from 'node:zlib';import {createHash} from 'node:crypto';
 import {boundaryFor,reviewedBoundaryChange,probeBoundary} from '../scripts/seed-ubuntu.mjs';
 import {staticRuntimeInputs} from '../scripts/seed-linux.mjs';
-import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshBuildPlan,refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {verifyDeltaEvidence,createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
+import {currentProof,retainedProof,procedureIdentity,proofPath,withSeedOverlay} from '../scripts/seed-relink.mjs';
+import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshBuildPlan,refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {assembleReviewedRefresh,verifyDeltaEvidence,createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
 const oid=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),h=sha256('fixture'),candidate='a'.repeat(40),target='linux-x86_64';
+function relinkFixture(directory,target){
+ const source='release-evidence/'+target+'-strlen.c',manifest='bootstrap/'+target+'/seed.json';
+ const receipt='bootstrap/'+target+'/provenance/refresh.json';
+ const archives=['libc.a','libgcc.a','libgcc_eh.a'].map(name=>({path:'/usr/lib/'+name,sha256:sha256(name)}));
+ put(directory,manifest,'seed');put(directory,receipt,{host:{staticRuntimeInputs:archives}});
+ put(directory,source,'controlled source');
+ put(directory,'bootstrap/sources/dependencies/'+target+'/index.json',{packages:[{source:'glibc',archives:[{path:'glibc.orig.tar.xz',sha256:h}]}]});
+ for(const name of ['scripts/test-refreshed-linux-relink.mjs','scripts/build-ubuntu-boundary.py','scripts/seed.mjs','scripts/seed-payload.mjs',
+  'scripts/release-generation.mjs','host/scripts/build-native-installed-host.mjs','host/scripts/direct-toolchain.mjs']) put(directory,name,name);
+ const proof={schema:'kelft.modified-runtime-relink/1',target,status:'passed',emptyRuntimePATH:true,releaseEligible:false,
+  modifiedRuntimeSource:true,modifiedHostExecution:true,originalHostsUnchanged:true,modifiedSourceSHA256:sha256('controlled source'),
+  sourceArchiveSHA256:h,modifiedObjectSHA256:h,modifiedLibcSHA256:h,modifiedHostSHA256:h,modifiedBoundarySHA256:h,hostBuildScriptSHA256:h,
+  seedManifestSHA256:sha256('seed'),refreshSHA256:sha256(fs.readFileSync(path.join(directory,receipt))),
+  originalRuntimeInputs:archives.map(row=>({name:path.basename(row.path),sha256:row.sha256}))};
+ const review={target,status:'passed',evidence:proofPath(target),modifiedSource:source,modifiedSourceSHA256:proof.modifiedSourceSHA256,
+  evidenceSHA256:sha256(json(proof)),procedureSHA256:procedureIdentity(directory)};
+ put(directory,review.evidence,proof);return {proof,review,manifest};
+}
+test('Linux relink reuse binds the final seed, procedure, runtime archives and execution result', t=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'kelft-relink-test-'));
+ t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
+ const {proof,review,manifest}=relinkFixture(directory,target);put(directory,'release-review.json',{relink:[review]});
+ put(directory,'.publication.json',{files:inventory(directory)});
+ assert.equal(retainedProof(directory,target),true);
+ for(const change of [{target:'linux-arm64'},{modifiedHostExecution:false},{seedManifestSHA256:h},{refreshSHA256:h},
+  {originalRuntimeInputs:proof.originalRuntimeInputs.map(row=>({...row,sha256:h}))}])
+  assert.equal(currentProof(directory,target,review,{...proof,...change}),false);
+ assert.equal(currentProof(directory,target,{...review,procedureSHA256:h},proof),false);
+ withSeedOverlay(directory,new Map([[manifest,{data:Buffer.from('next seed'),mode:0o644}]]),view=>{
+  assert.equal(retainedProof(view,target),false);
+  assert.equal(currentProof(view,target,review,{...proof,seedManifestSHA256:sha256('next seed')}),true);
+ });
+ assert.equal(retainedProof(directory,target),true);
+ put(directory,review.evidence,{...proof,target:'linux-arm64'});
+ assert.throws(()=>retainedProof(directory,target),/evidence changed/);
+});
+test('collector reviews both evidence-only changes together and rejects incomplete assembly',t=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'kelft-collector-test-'));
+ t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
+ const fixtures=['linux-arm64','linux-x86_64'].map(target=>relinkFixture(directory,target));
+ const subjects=['host/driver/Cargo.lock','host/native/artifact-tools.lock.json','bootstrap/assets.json'].map(name=>{
+  put(directory,name,{files:[]});return {path:name,sha256:sha256(json({files:[]})),decision:'satisfied',basis:'fixture'};
+ });
+ put(directory,'release-review.json',{schema:'kelft.release-review/1',subjects,
+  components:Array.from({length:44},()=>({decision:'satisfied'})),
+  relink:fixtures.map(({review})=>({...review,procedureSHA256:h}))});
+ put(directory,'.publication.json',{files:inventory(directory)});
+ const reports=fixtures.map(({proof,review})=>({target:proof.target,files:[],evidence:{relink:{proof,procedureSHA256:review.procedureSHA256}}}));
+ assert.throws(()=>assembleReviewedRefresh(directory,new Map(),reports.slice(0,1)),/linux-x86_64.*procedure/);
+ const swapped=structuredClone(reports);swapped[0].evidence=reports[1].evidence;
+ assert.throws(()=>assembleReviewedRefresh(directory,new Map(),swapped),/target or review destination/);
+ const result=assembleReviewedRefresh(directory,new Map(),reports);
+ assert.deepEqual([...result.keys()].sort(),['.publication.json','release-review.json',...reports.map(r=>proofPath(r.target))].sort());
+ withSeedOverlay(directory,result,view=>{
+  assert.ok(reports.every(r=>retainedProof(view,r.target)));
+  assert.equal(assembleReviewedRefresh(view,new Map(),[]).size,0);
+ });
+});
 test('refresh admits only the reviewed trademark transition',()=>{
  const mark={path:'TRADEMARKS.md',bytes:3,sha256:sha256('old')},license={path:'LICENSE',bytes:4,sha256:sha256('same')};
  const changed={...mark,sha256:sha256('new')},before=[license,mark],after=[license,changed];

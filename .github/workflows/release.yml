@@ -225,7 +225,7 @@ jobs:
           NEEDS_BUILD: ${{ matrix.needs_build }}
         run: node scripts/release-actions.mjs check-macos-refresh --target "$TARGET" --needs-build "$NEEDS_BUILD"
       - name: Prepare pinned coordinator development tools
-        if: matrix.needs_build
+        if: matrix.needs_build || matrix.needs_relink
         shell: bash
         env:
           TARGET: ${{ matrix.target }}
@@ -245,7 +245,7 @@ jobs:
           export CARGO_HOME="$GITHUB_WORKSPACE/.cache/seed-cargo/$TARGET"
           rustup run "1.99.0-$triple" cargo fetch --locked --manifest-path host/driver/Cargo.toml --target "$triple"
       - name: Install reviewed static linker inputs
-        if: runner.os == 'Linux' && matrix.needs_build
+        if: runner.os == 'Linux' && (matrix.needs_build || matrix.needs_relink)
         run: sudo apt-get install -y --no-install-recommends libc6-dev=2.39-0ubuntu8.13
       - name: Prepare authenticated Ubuntu execution inputs
         if: runner.os == 'Linux'

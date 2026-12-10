@@ -1,8 +1,8 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "9a5a5d72d08d9c8c2ad34ed29e8ab417078d0318",
-  "sourceDirty": true,
+  "sourceRevision": "d12d0a7949c6fc392552f3072cb9e26e13861974",
+  "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "sha256": "sha256:068bd1123405c78650eed097af6a58734b02193979df82b790ece3f9ce6d3af4",
-      "bytes": 15820
+      "sha256": "sha256:e2f3e04375ca65455706bcad3ced918c48319731930491815d971149d1a3f753",
+      "bytes": 15868
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -112,8 +112,8 @@
     },
     {
       "path": "bootstrap/assets.json",
-      "bytes": 237892,
-      "sha256": "sha256:7b58c8b6511f75f32520727e951299955f6323521ef484dc9ae9167abd6d5899"
+      "sha256": "sha256:7b58c8b6511f75f32520727e951299955f6323521ef484dc9ae9167abd6d5899",
+      "bytes": 237892
     },
     {
       "path": "bootstrap/linux-arm64/READY",
@@ -122,13 +122,13 @@
     },
     {
       "path": "bootstrap/linux-arm64/bin/kelft",
-      "bytes": 4407600,
-      "sha256": "sha256:dea5cf8280f68815e148dc71b462395fa5cad05727cbc6fbdd803e891cde2581"
+      "sha256": "sha256:dea5cf8280f68815e148dc71b462395fa5cad05727cbc6fbdd803e891cde2581",
+      "bytes": 4407600
     },
     {
       "path": "bootstrap/linux-arm64/bin/kelft-boundary",
-      "bytes": 852376,
-      "sha256": "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0"
+      "sha256": "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "bytes": 852376
     },
     {
       "path": "bootstrap/linux-arm64/manifest.json",
@@ -577,8 +577,8 @@
     },
     {
       "path": "bootstrap/linux-arm64/provenance/refresh.json",
-      "bytes": 25663,
-      "sha256": "sha256:0e35374f3c5da94d0600d8b8328d6dbff185f556f090223839385711928caa54"
+      "sha256": "sha256:0e35374f3c5da94d0600d8b8328d6dbff185f556f090223839385711928caa54",
+      "bytes": 25663
     },
     {
       "path": "bootstrap/linux-arm64/provenance/seed.json",
@@ -587,8 +587,8 @@
     },
     {
       "path": "bootstrap/linux-arm64/release.json",
-      "bytes": 123,
-      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
+      "bytes": 123
     },
     {
       "path": "bootstrap/linux-arm64/rootfs/compiler",
@@ -1452,13 +1452,13 @@
     },
     {
       "path": "bootstrap/linux-arm64/seed.json",
-      "bytes": 58355,
-      "sha256": "sha256:99ae9f850225d78213f04b8024dd3dc57b5f4ccf41ce2d4f71eaacec047cd915"
+      "sha256": "sha256:99ae9f850225d78213f04b8024dd3dc57b5f4ccf41ce2d4f71eaacec047cd915",
+      "bytes": 58355
     },
     {
       "path": "bootstrap/linux-arm64/supervisor.json",
-      "bytes": 4722,
-      "sha256": "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
+      "sha256": "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440",
+      "bytes": 4722
     },
     {
       "path": "bootstrap/linux-x86_64/READY",
@@ -1467,13 +1467,13 @@
     },
     {
       "path": "bootstrap/linux-x86_64/bin/kelft",
-      "bytes": 8564376,
-      "sha256": "sha256:e560b9158f0e96212916d5125caa605caf117a25bad19d5c9cf711ed405719fa"
+      "sha256": "sha256:e560b9158f0e96212916d5125caa605caf117a25bad19d5c9cf711ed405719fa",
+      "bytes": 8564376
     },
     {
       "path": "bootstrap/linux-x86_64/bin/kelft-boundary",
-      "bytes": 1008144,
-      "sha256": "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30"
+      "sha256": "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
+      "bytes": 1008144
     },
     {
       "path": "bootstrap/linux-x86_64/manifest.json",
@@ -1922,8 +1922,8 @@
     },
     {
       "path": "bootstrap/linux-x86_64/provenance/refresh.json",
-      "bytes": 27987,
-      "sha256": "sha256:dcbd325b591abc520f4767c6afeec796f50bcd3ac3d8a0f292b3d0d3d1113869"
+      "sha256": "sha256:dcbd325b591abc520f4767c6afeec796f50bcd3ac3d8a0f292b3d0d3d1113869",
+      "bytes": 27987
     },
     {
       "path": "bootstrap/linux-x86_64/provenance/seed.json",
@@ -1932,8 +1932,8 @@
     },
     {
       "path": "bootstrap/linux-x86_64/release.json",
-      "bytes": 123,
-      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
+      "bytes": 123
     },
     {
       "path": "bootstrap/linux-x86_64/rootfs/compiler",
@@ -2797,13 +2797,13 @@
     },
     {
       "path": "bootstrap/linux-x86_64/seed.json",
-      "bytes": 58343,
-      "sha256": "sha256:25d2af4bfd9e67a89e088dd46533bd5edde82aaebd610b9e3c2ca34512b592ed"
+      "sha256": "sha256:25d2af4bfd9e67a89e088dd46533bd5edde82aaebd610b9e3c2ca34512b592ed",
+      "bytes": 58343
     },
     {
       "path": "bootstrap/linux-x86_64/supervisor.json",
-      "bytes": 4710,
-      "sha256": "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d"
+      "sha256": "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d",
+      "bytes": 4710
     },
     {
       "path": "bootstrap/macos-arm64/READY",
@@ -3767,8 +3767,8 @@
     },
     {
       "path": "bootstrap/seeds.json",
-      "bytes": 3308,
-      "sha256": "sha256:3af2c72156361250da94c7356b85261e737837793caef27e7c0b525ba4bdb577"
+      "sha256": "sha256:3af2c72156361250da94c7356b85261e737837793caef27e7c0b525ba4bdb577",
+      "bytes": 3308
     },
     {
       "path": "bootstrap/sources/dependencies/cargo/adler2-2.0.1.crate",
@@ -4592,13 +4592,13 @@
     },
     {
       "path": "bootstrap/sources/linux-arm64.tar.gz",
-      "bytes": 3737189,
-      "sha256": "sha256:9bc9bafe6a08c6021c3d11663918380db81c8d184a46022affba93855779be6d"
+      "sha256": "sha256:9bc9bafe6a08c6021c3d11663918380db81c8d184a46022affba93855779be6d",
+      "bytes": 3737189
     },
     {
       "path": "bootstrap/sources/linux-x86_64.tar.gz",
-      "bytes": 3737162,
-      "sha256": "sha256:dc0f17aedb90841e1a4e080eb37dfb8f7cdb097d623d5ad1d91880b86f453307"
+      "sha256": "sha256:dc0f17aedb90841e1a4e080eb37dfb8f7cdb097d623d5ad1d91880b86f453307",
+      "bytes": 3737162
     },
     {
       "path": "bootstrap/sources/macos-arm64.tar.gz",
@@ -4617,8 +4617,8 @@
     },
     {
       "path": "bootstrap/sources/windows-x86_64.tar.gz",
-      "bytes": 6940350,
-      "sha256": "sha256:9370a482c64ffc49da087edfee0adbd44845d938a0f5efe57bbfe8f24178504f"
+      "sha256": "sha256:9370a482c64ffc49da087edfee0adbd44845d938a0f5efe57bbfe8f24178504f",
+      "bytes": 6940350
     },
     {
       "path": "bootstrap/windows-arm64/READY",
@@ -5542,8 +5542,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/provenance/refresh.json",
-      "bytes": 41442,
-      "sha256": "sha256:512a1abcc4bc5844de2ed03425371b809e92b4a97ce4d3ad7333063d4edcdfb7"
+      "sha256": "sha256:512a1abcc4bc5844de2ed03425371b809e92b4a97ce4d3ad7333063d4edcdfb7",
+      "bytes": 41442
     },
     {
       "path": "bootstrap/windows-x86_64/provenance/seed.json",
@@ -5622,8 +5622,8 @@
     },
     {
       "path": "bootstrap/windows-x86_64/seed.json",
-      "bytes": 22721,
-      "sha256": "sha256:ebfa8b6ea194d84116e8495e213151e7067e9f2dd815462ec374f9d6ef713ddd"
+      "sha256": "sha256:ebfa8b6ea194d84116e8495e213151e7067e9f2dd815462ec374f9d6ef713ddd",
+      "bytes": 22721
     },
     {
       "path": "docs/architecture.md",
@@ -5652,8 +5652,8 @@
     },
     {
       "path": "docs/release-workflow.md",
-      "sha256": "sha256:a3ce95de74ec845d87ca3c175aa21d40b47c95b590ba81230e4282789fa5ab4c",
-      "bytes": 16998
+      "sha256": "sha256:4d5c754c079198087e752d85e1ad03f73149c4ac88e3bb6c3df58829c4370623",
+      "bytes": 17988
     },
     {
       "path": "examples/hello.kelft",
@@ -6327,13 +6327,13 @@
     },
     {
       "path": "publication.json",
-      "bytes": 274976,
-      "sha256": "sha256:af7c92831913b06a3808f01b2fba05ae9473eaaba095c533b6b8dfe6632a8aa8"
+      "sha256": "sha256:9c284ddcd9a63c7341bf2506ac794b78c19d9eebef18f0ec93be4f28b26273fd",
+      "bytes": 275223
     },
     {
       "path": "release-evidence/linux-arm64-relink.json",
-      "sha256": "sha256:319aa27c8b415885375d201fa4926b9e636547976f8e3dff0c5d8438ddc67a15",
-      "bytes": 2623
+      "sha256": "sha256:92c0cd538f8d72dcfae5219a27d67f16c179456b5330e9b55b00c84622d4ffef",
+      "bytes": 2521
     },
     {
       "path": "release-evidence/linux-arm64-strlen.c",
@@ -6342,8 +6342,8 @@
     },
     {
       "path": "release-evidence/linux-x86_64-relink.json",
-      "sha256": "sha256:c948d06356eaa19570c368fcfa241f1c24c140a58e492e554ce8ea84842e8e7d",
-      "bytes": 2624
+      "sha256": "sha256:7bdf607ec2ec7be22923fa6d2d3762fe0b36d721856ad0a8d0da58a6123fadf7",
+      "bytes": 2522
     },
     {
       "path": "release-evidence/linux-x86_64-strlen.c",
@@ -6357,8 +6357,8 @@
     },
     {
       "path": "release-review.json",
-      "bytes": 302731,
-      "sha256": "sha256:4aa1a34942adffefa92e5fd7db636c9259227ed2a3d27d04a8917c494f83243a"
+      "sha256": "sha256:a3c557e8571db82168a3ed504c9976494fe351570471676782e6b772874df753",
+      "bytes": 302931
     },
     {
       "path": "release.json",
@@ -6407,8 +6407,8 @@
     },
     {
       "path": "scripts/release-actions.mjs",
-      "sha256": "sha256:754c56201adfc373556403c445c79233c48f25df5a4c1a67cdcd232365eef68c",
-      "bytes": 9781
+      "sha256": "sha256:b68bfeace7fed39691cad844a1a253a82143bb5ec7ecddf9001bd39339b607d5",
+      "bytes": 10085
     },
     {
       "path": "scripts/release-artifact.mjs",
@@ -6427,8 +6427,8 @@
     },
     {
       "path": "scripts/release-contracts.mjs",
-      "sha256": "sha256:b03a093e1f263224e69001715c06ddf336ec4b19fe4da44a8b103a1c09218b2d",
-      "bytes": 16647
+      "sha256": "sha256:d2c779d1dc5eb4e1c9fe958938d6a7bd9f77cc198bfd99a25279cef530fcf2b7",
+      "bytes": 16523
     },
     {
       "path": "scripts/release-generation.mjs",
@@ -6522,13 +6522,18 @@
     },
     {
       "path": "scripts/seed-pull-request.mjs",
-      "sha256": "sha256:7c1338003dad8754362cb67e9a1ce4543e79aa9c54a72523ca8a1ac90d8cba93",
-      "bytes": 14356
+      "sha256": "sha256:889c79ace63cbd0904348362381d270fe1a322e9df0dae14910a775571988d97",
+      "bytes": 16561
     },
     {
       "path": "scripts/seed-refresh.mjs",
-      "sha256": "sha256:ad4ed030053a9a713a7693859fb795db16052afed0aaa80c7f3e1a283d4b2553",
-      "bytes": 17221
+      "sha256": "sha256:bb3d8e133e89b45513c537d22d0accf80a1c11a19c8329b875123b15c2c2ca1b",
+      "bytes": 17562
+    },
+    {
+      "path": "scripts/seed-relink.mjs",
+      "sha256": "sha256:76e5b2ad777bf54889e3762b75959a1442a05227d45aa73f2682ca94962c9eba",
+      "bytes": 6551
     },
     {
       "path": "scripts/seed-ubuntu.mjs",
@@ -6537,8 +6542,8 @@
     },
     {
       "path": "scripts/seed-update.mjs",
-      "sha256": "sha256:0a9505ff1a8377e0561eb73d2ab77ea28235ec950023c45cdba218a66e0898ab",
-      "bytes": 16095
+      "sha256": "sha256:8942bffff725b3f850670cf0b2898ec6893fec6fabe66c717e5ee9b1eee71bfe",
+      "bytes": 16239
     },
     {
       "path": "scripts/seed.mjs",
@@ -6554,6 +6559,11 @@
       "path": "scripts/test-language.mjs",
       "sha256": "sha256:f54f0a0d994489ea3bb2ab50f447d4a8fadcbe0d44b0d30488f702b82f772a8c",
       "bytes": 1948
+    },
+    {
+      "path": "scripts/test-refreshed-linux-relink.mjs",
+      "sha256": "sha256:a47406ecb1781f947dbb5141fbf9b1d399b9ede7483ba9ccdd3a0f23550b1f34",
+      "bytes": 8661
     },
     {
       "path": "selfhost/c/emitter.kelft",
@@ -7802,13 +7812,13 @@
     },
     {
       "path": "tests/seed-policy-cases.json",
-      "sha256": "sha256:f9f328f85212677de7b7f7c14796bdd776e2f8efabb67946cbf1b0103439547d",
-      "bytes": 14670
+      "sha256": "sha256:7e0cc06be63f413d0157af1f6828dce93596ca245e5e1f7e74c5fcec4554f0a6",
+      "bytes": 15607
     },
     {
       "path": "tests/seed-refresh.test.mjs",
-      "sha256": "sha256:c5d814610221c5a38238d1b14ed8e258accca88130e9600673d0f6b667d172f4",
-      "bytes": 41031
+      "sha256": "sha256:91374a5432fe8a56c62f62e3f0af54c538bd2b528c8233da9fdfd7bd39dea416",
+      "bytes": 45948
     },
     {
       "path": "tests/source-archive.test.mjs",

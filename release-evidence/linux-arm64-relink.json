@@ -5,6 +5,8 @@
   "modifiedRuntimeSource": true,
   "modifiedHostExecution": true,
   "originalHostsUnchanged": true,
+  "seedManifestSHA256": "sha256:99ae9f850225d78213f04b8024dd3dc57b5f4ccf41ce2d4f71eaacec047cd915",
+  "refreshSHA256": "sha256:0e35374f3c5da94d0600d8b8328d6dbff185f556f090223839385711928caa54",
   "sourceArchiveSHA256": "sha256:f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926",
   "sourcePath": "string/strlen.c",
   "originalSourceSHA256": "sha256:8c587c08dbf09f858ffe707686570d4bf517662154d345b92dfbebf5280b8db0",
@@ -32,7 +34,7 @@
     },
     {
       "name": "libc.a",
-      "sha256": "sha256:c3af740b6fb3c926807bb267d366bb848ace6e6b8d48ac366287083b708695ea"
+      "sha256": "sha256:0af1a93a63c336c8d4d6ef7f3210d075fbf145b2450cc0e86299c74ce8c14550"
     },
     {
       "name": "libgcc.a",
@@ -43,17 +45,12 @@
       "sha256": "sha256:ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
     }
   ],
-  "modifiedLibcSHA256": "sha256:dfd45503a762df685e6779c9f773a0567ea0c90aeee559505036edc1f6716973",
-  "modifiedObjectSHA256": "sha256:c089d44eb5063dddf9519598671bd49d06e0fbedc43511585a5b6069dc66051d",
-  "modifiedHostSHA256": "sha256:66b076c9142dffd9538a6bae30dbc1a3e58a4469a63e404c53981253859e315a",
-  "modifiedBoundarySHA256": "sha256:dc775efad1372ac81253cb1146d06beea755bcdb3865ae795c79bafa39d26329",
-  "hostBuildScriptSHA256": "sha256:7041b221e5a3fbade916e1b161ca8bc672e8055f28289b14841d52328c4906e6",
-  "method": "Recompile a controlled strlen source replacement in the exact vendor static libc archive; select it with the documented compiler/linker SDK route; relink both source-built hosts and execute doctor and a native program. The original runtime archives and release hosts remain unchanged.",
+  "modifiedLibcSHA256": "sha256:aa3f568e82a6a6ea206b7910ba19bde3fca2c7b19ef3c20acae84e093e7b76c7",
+  "modifiedObjectSHA256": "sha256:ab5fc0ccc7626ce273f265e13e5cc3c5453430d234615e8fad90f63f072a8b50",
+  "modifiedHostSHA256": "sha256:5423bbe4e26da653b144028c462e15f9b19c4992f19c4bc32aef2c03392fa47f",
+  "modifiedBoundarySHA256": "sha256:8c46b98d47dfeb455bcf41f4bec8ac3c169002e909467e0c0c81167e18ccd7ee",
+  "hostBuildScriptSHA256": "sha256:b19aaad3197d3d5e0cf4271b9347b00fe62663725a3f795c78c0cda2ccb03e97",
+  "method": "Replace the compiled strlen member in a copy of the refreshed host runtime archive, link both hosts through that SDK, and execute doctor and Hello World.",
   "emptyRuntimePATH": true,
-  "releaseEligible": false,
-  "ci": {
-    "run": 39977684519,
-    "artifact": 12511728088,
-    "artifactSHA256": "sha256:6eb7503ac6b6bd5722ffa97af448143ff1dd95edc94f3cc167190e020d91bdd0"
-  }
+  "releaseEligible": false
 }

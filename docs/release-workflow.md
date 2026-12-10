@@ -142,6 +142,10 @@ an artifact name alone is never enough to execute downloaded files.
 
 ## Prepare a draft
 
+The Linux refresh planner reports `needs_relink` separately from `needs_build`. A stale proof alone selects the native relink tools. Each Linux producer checks the exact final seed and static runtime archives, then supplies its proof in the authenticated refresh report. The collector checks both Linux proofs against the assembled tree before creating one PR. An evidence-only refresh updates the review and publication inventory without changing the seed.
+
+After merging seed updates, run `node scripts/release.mjs review --target publication` locally on the intended release tree. For each Linux host this checks the modified-runtime relink proof against the static archives that produced the refreshed coordinator. If this check identifies a stale proof, select the affected architecture in `refresh-seeds`. Its native job relinks the coordinator and supervisor and exercises them with an empty runtime PATH. Review the evidence and its digest together before dispatching preparation.
+
 Merge the seed PR into `dev`, then merge the reviewed `dev` → `main` PR through
 GitHub. Select that resulting `main` commit. Dispatch `prepare` from `main`,
 target `all`, with the exact candidate SHA. No private qualification cycle or

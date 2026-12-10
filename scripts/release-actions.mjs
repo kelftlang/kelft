@@ -1,3 +1,4 @@
+import {linuxTarget,retainedProof} from './seed-relink.mjs';
 import {releaseContext,releaseIdentity} from './release-source.mjs';import {snapshot} from './release-contracts.mjs';import {recoverKit,validateKit} from './release-kits.mjs';import {qualifyRetained} from './release-retained.mjs';import {refreshContext,refreshBuildPlan} from './seed-refresh.mjs';
 import {seedDecision} from './seed-policy.mjs';
 import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
@@ -39,7 +40,9 @@ export function planRefresh(directory=root,selection='all'){
     const file=path.join(directory,'bootstrap',target,'provenance/refresh.json');
     const prior=fs.existsSync(file)?readJSON(file):null;
     const plan=refreshBuildPlan(target,identity.seeds[target].hosts.boundary,identity.components[target],prior);
-    return {target,runner:runners[target],needs_build:plan.hostBuilt};
+    const versionChanged=readJSON(path.join(directory,'bootstrap',target,'release.json')).version!==identity.version;
+    const needs_relink=linuxTarget(target)&&(plan.hostBuilt||versionChanged||!retainedProof(directory,target));
+    return {target,runner:runners[target],needs_build:plan.hostBuilt,needs_relink};
   });
 }
 export async function preflight(directory=root){const operation=process.env.RELEASE_OPERATION??'verify',target=process.env.RELEASE_TARGET??'all';requireThat(['verify','prepare','publish','refresh-seeds'].includes(operation),'Unknown release operation');requireThat(target==='all'||TARGETS.includes(target),'Unknown release target');requireThat(['verify','refresh-seeds'].includes(operation)||target==='all','Publication requires all six hosts');const candidate=process.env.RELEASE_CANDIDATE||process.env.GITHUB_SHA;requireThat(/^[a-f0-9]{40}$/.test(candidate??''),'Exact source commit required');const config=readJSON(path.join(directory,'release-inputs.json')),release=readJSON(path.join(directory,'release.json')),version=releaseIdentity(release,fs.readFileSync(path.join(directory,'CHANGELOG.md'),'utf8')).version;
