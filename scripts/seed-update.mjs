@@ -1,6 +1,6 @@
 import {seedDecision} from './seed-policy.mjs';
 // Seed updates are bounded deltas against an authenticated publication inventory.
-import {ubuntuBoundary,reviewedBoundaryChange} from './seed-ubuntu.mjs';
+import {boundaryFor,reviewedBoundaryChange} from './seed-ubuntu.mjs';
 import fs from 'node:fs';import path from 'node:path';
 import {json,sha256,readJSON,requireThat,safeFile,safeName} from './common.mjs';
 export const hash=value=>sha256(json(value));
@@ -32,8 +32,9 @@ export function makeUpdate({directory,target,identity,updates,removals=[],eviden
  const value={schema:'kelft.seed-refresh/1',status:'passed',target,sourceCommit,baseBranch,inputs:updateInputs(directory,target,identity),files,evidence,compilerGenerationsRebuilt:false,releaseEligible:false};return {...value,id:hash(value)};
 }
 export function validateUpdate(report,read,directory,identity){
+ const ubuntuBoundary=boundaryFor(report.target);
  const {id,...value}=report;requireThat(report.schema==='kelft.seed-refresh/1'&&report.status==='passed'&&id===hash(value),'Refresh report differs');requireThat(JSON.stringify(report.inputs)===JSON.stringify(updateInputs(directory,report.target,identity)),'Relevant source or seed drift; refresh inputs changed');
- requireThat(report.compilerGenerationsRebuilt===false&&report.evidence?.compilerRetained===true&&(report.evidence?.boundaryRetained===true||report.target===ubuntuBoundary.target&&report.evidence?.boundaryRetained===false&&report.evidence?.ubuntuBoundary?.doctor===true&&report.evidence.ubuntuBoundary.grantedRead===true&&report.evidence.ubuntuBoundary.withheldRead==='KRT_CAPABILITY')&&report.evidence?.testingPolicyRetained===true&&report.evidence?.metadata?.status==='passed'&&report.evidence?.policy?.status==='passed'&&report.evidence?.hello===true,'Incomplete focused refresh evidence');
+ requireThat(report.compilerGenerationsRebuilt===false&&report.evidence?.compilerRetained===true&&(report.evidence?.boundaryRetained===true||ubuntuBoundary&&report.evidence?.boundaryRetained===false&&report.evidence?.ubuntuBoundary?.doctor===true&&report.evidence.ubuntuBoundary.grantedRead===true&&report.evidence.ubuntuBoundary.withheldRead==='KRT_CAPABILITY')&&report.evidence?.testingPolicyRetained===true&&report.evidence?.metadata?.status==='passed'&&report.evidence?.policy?.status==='passed'&&report.evidence?.hello===true,'Incomplete focused refresh evidence');
  const before=new Map(readJSON(path.join(directory,'.publication.json')).files.map(row=>[row.path,row])),seen=new Set();requireThat(Array.isArray(report.files)&&report.files.length<=8192,'Refresh file bound');
  const updates=new Map();for(const row of report.files){safeName(row.path);requireThat(allowedUpdate(row.path,report.target)&&!seen.has(row.path.toLowerCase()),'Unexpected or duplicate seed update');seen.add(row.path.toLowerCase());requireThat((before.get(row.path)?.sha256??null)===row.before,'Modified seed destination: '+row.path);if(row.before!==null)requireThat(sha256(fs.readFileSync(safeFile(directory,row.path)))===row.before,'Modified seed destination bytes: '+row.path);else requireThat(!fs.existsSync(safeFile(directory,row.path)),'Unexpected seed destination: '+row.path);if(row.after===null){updates.set(row.path,null);continue;}const bytes=read(row.path);requireThat(bytes.length===row.bytes&&sha256(bytes)===row.after&&[0o644,0o755].includes(row.mode),'Seed artifact bytes or mode differ: '+row.path);updates.set(row.path,{data:bytes,mode:row.mode});}
  const prefix='bootstrap/'+report.target+'/',seedData=updates.get(prefix+'seed.json');if(!seedData){requireThat(report.evidence.boundaryRetained && updates.size===0,'Missing updated seed manifest');return updates;}
@@ -51,7 +52,7 @@ export function validateUpdate(report,read,directory,identity){
    producer.sha256===ubuntuBoundary.files['bin/kelft-boundary'].after && producer.supervisorSHA256===ubuntuBoundary.files['supervisor.json'].after,
    'Ubuntu boundary producer differs');
  }
- for(const name of Object.keys(ubuntuBoundary.files)){
+ for(const name of ['bin/kelft-boundary','supervisor.json']){
   const change=updates.get(prefix+name);
   if(transitioning){requireThat(change&&change.mode===oldRows.get(name).mode,'Unreviewed Ubuntu boundary change: '+name);}
   else requireThat(!updates.has(prefix+name),'Retained Ubuntu boundary changed: '+name);

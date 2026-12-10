@@ -30,7 +30,7 @@ typedef struct {
 } PinnedFile;
 typedef struct { const char *path, *target; } PinnedAlias;
 #include "bundle-pins.h"
-static void fail(const char *why) {
+static _Noreturn void fail(const char *why) {
   fprintf(stderr, "error[K0600]: %s\n", why);
   exit(125);
 }
@@ -290,11 +290,11 @@ static void session_input(int source, int destination, const char *name,
                     (unsigned)st.st_mode & 0777};
   measured(source, &pin, destination);
 }
-#if defined(__x86_64__)
+#if defined(__x86_64__) || defined(__aarch64__)
 #include "ubuntu-boundary.h"
 #endif
 static void check_host(int root) {
-#if defined(__x86_64__)
+#if defined(__x86_64__) || defined(__aarch64__)
   if (ubuntu_boundary(root)) return;
 #endif
   for (unsigned n = 0; n < sizeof host_inputs / sizeof *host_inputs; n++) {

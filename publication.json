@@ -4961,6 +4961,10 @@
       "path": "host/native/standalone/ubuntu-boundary.h"
     },
     {
+      "source": "native/standalone/ubuntu-x64-reviewed.patch",
+      "path": "host/native/standalone/ubuntu-x64-reviewed.patch"
+    },
+    {
       "source": "tools/compiler-release/host/scripts/ai/common.mjs",
       "path": "host/scripts/ai/common.mjs"
     },
@@ -5023,6 +5027,10 @@
     {
       "source": "tools/compiler-release/licensing.json",
       "path": "licensing.json"
+    },
+    {
+      "source": "tools/compiler-release/maintenance/seed-policy-linux-arm64",
+      "path": "maintenance/seed-policy-linux-arm64"
     },
     {
       "source": "tools/compiler-release/maintenance/seed-policy-linux-x86_64",

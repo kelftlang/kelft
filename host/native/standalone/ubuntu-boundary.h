@@ -31,7 +31,7 @@ static int system_open(int root, const char *relative, int optional) {
   system_owned(fd, 0);
   return fd;
 }
-static void boundary_refresh(void) {
+static _Noreturn void boundary_refresh(void) {
   fail("Ubuntu sandbox dependencies changed; refresh with sudo /usr/bin/python3 -I tools/prepare-ubuntu-boundary.py");
 }
 static int ubuntu_boundary(int root) {
@@ -53,7 +53,11 @@ static int ubuntu_boundary(int root) {
   }
   if (!input || ferror(input) || count<3) boundary_refresh();
   fclose(input);
+#if defined(__aarch64__)
+  const char *loader="/lib/ld-linux-aarch64.so.1";
+#else
   const char *loader="/lib64/ld-linux-x86-64.so.2";
+#endif
   char exe[PATH_MAX],ld[PATH_MAX];
   if (!realpath(BWRAP_PATH,exe) || strcmp(exe,names[0]) ||
       !realpath(loader,ld) || strcmp(ld,names[1])) boundary_refresh();
@@ -69,7 +73,9 @@ static int ubuntu_boundary(int root) {
     struct rlimit bound={65536,65536};
     if (setrlimit(RLIMIT_FSIZE,&bound) || dup2(out,1)<0 || dup2(out,2)<0) _exit(125);
     alarm(5);
-    char *args[]={ld,"--list",exe,NULL}, *env[]={"PATH=/usr/bin:/bin","LC_ALL=C",NULL};
+    /* Select dependency-only tracing explicitly. glibc 2.39 can otherwise
+     * include an unnamed main-program record in --list output. */
+    char *args[]={ld,"--list",exe,NULL}, *env[]={"PATH=/usr/bin:/bin","LC_ALL=C","LD_TRACE_LOADED_OBJECTS=1",NULL};
     execve(ld,args,env); _exit(125);
   }
   int status;

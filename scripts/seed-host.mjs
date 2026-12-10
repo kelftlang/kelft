@@ -1,3 +1,4 @@
+import {compilerCopy} from './release-generation.mjs';
 // Offline coordinator build mechanisms; retained boundaries are never rebuilt.
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
 import {hostTarget,requireThat} from './common.mjs';import {fileIdentity,writeJSON} from './release-contracts.mjs';
@@ -9,10 +10,12 @@ export async function coordinator(directory,installation,output,logs){
  const run=(file,args,name,settings={})=>{const result=spawnSync(file,args,{cwd:path.join(directory,'host'),encoding:'utf8',timeout:600000,maxBuffer:32<<20,windowsHide:true,...settings});fs.mkdirSync(logs,{recursive:true});fs.writeFileSync(path.join(logs,name+'.stdout'),result.stdout??'');fs.writeFileSync(path.join(logs,name+'.stderr'),result.stderr??'');requireThat(result.status===0,name+' failed: '+(result.error?.message||result.stderr||result.stdout).slice(0,2000));return result;};
  fs.chmodSync(path.join(installation,'bin/kelft'+suffix),0o700);
  let authoringPolicy=null;
- if(['windows-x86_64','linux-x86_64'].includes(target)){
-   authoringPolicy=path.join(output,'intent-authoring'+suffix);const maximum=path.join(output,'intent-authoring-maximum.json');
+ if(target==='windows-x86_64'){
+   const project=path.join(output,'authoring-project');
+   compilerCopy(directory,project);
+   authoringPolicy=path.join(output,'intent-authoring'+suffix);const maximum=path.join(project,'intent-authoring-maximum.json');
    writeJSON(maximum,{read:['/project'],write:[],execute:false});
-   run(path.join(installation,'bin/kelft'+suffix),['native-build','selfhost/toolchain/intent-authoring.kelft','--project-root',directory,'--capabilities',maximum,'-o',authoringPolicy],'build-authoring-policy',{cwd:directory});
+   run(path.join(installation,'bin/kelft'+suffix),['native-build','selfhost/toolchain/intent-authoring.kelft','--project-root',project,'--capabilities',maximum,'-o',authoringPolicy],'build-authoring-policy',{cwd:project});
  }
  let report;if(target.startsWith('windows')){const {buildWindowsInstalledHost}=await import(pathToFileURL(path.join(directory,'host/scripts/build-native-windows-installed-host.mjs')));report=buildWindowsInstalledHost({directory:path.join(output,'host'),packageRoot:installation,compiler,configuration:path.join(installation,'rootfs/control/toolchain.json'),run,testingPolicy,authoringPolicy,rebuildPolicy:policy,retainedBoundary:boundary});}
  else if(target.startsWith('macos')){const xcrun=(...args)=>run('/usr/bin/xcrun',args,'xcrun-'+args.at(-1)).stdout.trim(),sdk=xcrun('--sdk','macosx','--show-sdk-path'),sdkVersion=xcrun('--sdk','macosx','--show-sdk-version'),toolchain={profile:target,sdk,linker:xcrun('--sdk','macosx','--find','ld'),rustLinker:xcrun('--sdk','macosx','--find','clang'),signer:'/usr/bin/codesign',signerHelper:xcrun('--sdk','macosx','--find','codesign_allocate'),flags:['-arch',process.arch==='arm64'?'arm64':'x86_64','-platform_version','macos','14.0',sdkVersion,'-syslibroot',sdk,'-lSystem','-no_uuid'],signingFlags:['--force','--sign','-','--timestamp=none']};const {buildMacosInstalledHost}=await import(pathToFileURL(path.join(directory,'host/scripts/build-native-macos-installed-host.mjs')));report=buildMacosInstalledHost({directory:path.join(output,'host'),packageRoot:installation,compiler,configuration:path.join(installation,'rootfs/control/linker.json'),session:path.join(installation,'rootfs/control/toolchain.json'),toolchain,run,testingPolicy,rebuildPolicy:policy,retainedBoundary:boundary});}

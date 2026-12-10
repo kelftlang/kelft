@@ -1,9 +1,12 @@
-import {runSeedRequest} from '../scripts/seed-policy.mjs';
+import {spawnSync} from 'node:child_process';
+import {checkMacRefreshHost} from '../scripts/release-actions.mjs';
+import {runSeedRequest,createPolicyWorkDirectory,hostInputDifferences} from '../scripts/seed-policy.mjs';
+import {safeFile} from '../scripts/common.mjs';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import zlib from 'node:zlib';import {createHash} from 'node:crypto';
-import {ubuntuBoundary,reviewedBoundaryChange,probeBoundary} from '../scripts/seed-ubuntu.mjs';
+import {boundaryFor,reviewedBoundaryChange,probeBoundary} from '../scripts/seed-ubuntu.mjs';
 import {staticRuntimeInputs} from '../scripts/seed-linux.mjs';
-import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {verifyDeltaEvidence,createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
+import {json,sha256,inventory} from '../scripts/common.mjs';import {refreshBuildPlan,refreshContext,sourceBundle,policyProbes,metadataChecks} from '../scripts/seed-refresh.mjs';import {makeUpdate,validateUpdate,deriveFiles,hash,splitUpdate,verifyRefreshObligations} from '../scripts/seed-update.mjs';import {verifyDeltaEvidence,createSeedPR,maintenanceClient,seedOnlyPaths} from '../scripts/seed-pull-request.mjs';import {tarGzip,readTar,zip} from '../scripts/archive.mjs';import {inputClosure} from '../scripts/release-identities.mjs';import {BASELINE,adoptCompiler} from '../scripts/release-baseline.mjs';import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';import {TARGETS,validateQualification} from '../scripts/release-contracts.mjs';
 const oid=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),h=sha256('fixture'),candidate='a'.repeat(40),target='linux-x86_64';
 test('refresh admits only the reviewed trademark transition',()=>{
  const mark={path:'TRADEMARKS.md',bytes:3,sha256:sha256('old')},license={path:'LICENSE',bytes:4,sha256:sha256('same')};
@@ -17,9 +20,29 @@ test('refresh admits only the reviewed trademark transition',()=>{
   assert.throws(()=>verifyRefreshObligations(before,files,record),/explicit review/);
  }
 });
-function scratch(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'kelft seed PR Ω '));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;}
+function scratch(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'kelft seed PR Î© '));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;}
+test('policy bootstrap resolves the scratch parent and rejects symlinks inside the work directory',t=>{
+ const directory=scratch(t),alias=path.join(directory,'alias'),physical=path.join(directory,'physical');
+ fs.mkdirSync(physical);
+ fs.symlinkSync(physical,alias,'junction');
+ const work=createPolicyWorkDirectory(alias);
+ assert.equal(work,fs.realpathSync.native(work));
+ fs.symlinkSync(physical,path.join(work,'inner'),'junction');
+ assert.throws(()=>safeFile(work,'inner/source'),/Symlink input/);
+});
+test('snapshot diagnostic identifies changed, same-size and missing host files',t=>{
+ const file=path.join(scratch(t),'input');
+ fs.writeFileSync(file,'old');
+ const input={path:file,size:3,sha256:sha256('old'),mode:fs.statSync(file).mode&0o7777};
+ assert.deepEqual(hostInputDifferences([input]),[]);
+ fs.writeFileSync(file,'new');
+ const [difference]=hostInputDifferences([input]);
+ assert.ok([file,input.sha256,sha256('new')].every(value=>difference.includes(value)));
+ fs.unlinkSync(file);
+ assert.deepEqual(hostInputDifferences([input]),[file+': ENOENT']);
+});
 function put(root,name,data){const file=path.join(root,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,Buffer.isBuffer(data)||typeof data==='string'?data:json(data));}
-function fixture(t){const directory=scratch(t),seed={schema:'kelft.native-seed/1',target,producer:{compilerSHA256:sha256('compiler'),coordinatorSHA256:sha256('host'),boundarySHA256:sha256('boundary')},files:[{path:'rootfs/compiler',bytes:8,sha256:sha256('compiler'),mode:493},{path:'rootfs/policies/testing',bytes:7,sha256:sha256('testing'),mode:493},{path:'bin/kelft',bytes:4,sha256:sha256('host'),mode:493},{path:'bin/kelft-boundary',bytes:8,sha256:sha256('boundary'),mode:493}],releaseEligible:false};
+function fixture(t,target='linux-x86_64'){const directory=scratch(t),seed={schema:'kelft.native-seed/1',target,producer:{compilerSHA256:sha256('compiler'),coordinatorSHA256:sha256('host'),boundarySHA256:sha256('boundary')},files:[{path:'rootfs/compiler',bytes:8,sha256:sha256('compiler'),mode:493},{path:'rootfs/policies/testing',bytes:7,sha256:sha256('testing'),mode:493},{path:'bin/kelft',bytes:4,sha256:sha256('host'),mode:493},{path:'bin/kelft-boundary',bytes:8,sha256:sha256('boundary'),mode:493}],releaseEligible:false};
  put(directory,'release.json',{version:'0.1.0-alpha.2',coreVersion:'0.1',intentVersion:'0.2',targets:{[target]:{entry:'selfhost/core.kelft',baseline:'native'}}});put(directory,'selfhost/core.kelft','im'+'port "../stdlib/shared.kelft" as shared;\nfn main()->void {}\n');put(directory,'stdlib/shared.kelft','pub fn hello()->void {}\n');put(directory,'selfhost/toolchain/rebuild.kelft','fn main()->void {}\n');put(directory,'selfhost/toolchain/testing.kelft','fn main()->void {}\n');put(directory,'tests/kelft/a.test.kelft','fn main()->void {}\n');put(directory,'host/driver/src/installed_cli.rs','metadata implementation');put(directory,'README.md','unrelated documentation');put(directory,'LICENSE','existing license');put(directory,'bootstrap/'+target+'/seed.json',seed);
  for(const row of seed.files)put(directory,'bootstrap/'+target+'/'+row.path,row.path.includes('compiler')?'compiler':row.path.includes('testing')?'testing':row.path.includes('boundary')?'boundary':'host');
  put(directory,'bootstrap/seeds.json',{version:'0.1.0-alpha.1',hosts:[{target,releaseEligible:false}],releaseEligible:false});put(directory,'bootstrap/assets.json',{schema:'kelft.seed-assets/1',files:inventory(path.join(directory,'bootstrap')).map(row=>({...row,mode:row.path.includes('bin/')?493:420}))});put(directory,'publication.json',{files:inventory(directory).map(row=>({path:row.path,source:'tools/compiler-release/'+row.path}))});put(directory,'release-review.json',{schema:'kelft.release-review/1',components:[{decision:'satisfied'}],relink:[{status:'passed'}],subjects:[{path:'bootstrap/'+target+'/seed.json',sha256:sha256(json(seed)),decision:'satisfied',basis:'unchanged dependencies'},{path:'bootstrap/assets.json',sha256:sha256(fs.readFileSync(path.join(directory,'bootstrap/assets.json'))),decision:'satisfied',basis:'reviewed dependencies'}]});put(directory,'.publication.json',{schema:'kelft.public-export/1',files:inventory(directory)});
@@ -122,7 +145,7 @@ test('workflow permissions, native cost limits and main rules match the operator
 });
 
 test('Ubuntu seed migration requires each exact reviewed artifact on the matching architecture',()=>{
- const [binary,descriptor]=Object.values(ubuntuBoundary.files);
+ const [binary,descriptor]=Object.values(boundaryFor(target).files);
  const request=[target,binary.before,binary.after,descriptor.before,descriptor.after];
  assert.equal(reviewedBoundaryChange(...request),true);
  for(let i=0;i<request.length;i++){
@@ -173,4 +196,55 @@ test('received report claiming success for a protected write is rejected before 
  assert.throws(()=>validateUpdate(report,()=>{reads++;return Buffer.alloc(7);},f.directory,f.identity),/Unexpected or duplicate seed update/);
  assert.equal(reads,0);
  assert.deepEqual(fs.readFileSync(path.join(f.directory,name)),original);
+});
+test('ARM64 refresh application requires complete confinement evidence before reading payloads',t=>{
+ const target='linux-arm64',f=fixture(t,target);
+ const report=makeUpdate({...f,target,updates:new Map(),...f.context});
+ const probes={doctor:true,grantedRead:true,withheldRead:'KRT_CAPABILITY'};
+ for(const missing of Object.keys(probes)){
+  const ubuntuBoundary={...probes};delete ubuntuBoundary[missing];
+  const evidence={...report.evidence,boundaryRetained:false,ubuntuBoundary};
+  const {id,...body}={...report,evidence};
+  assert.throws(()=>validateUpdate({...body,id:hash(body)},()=>assert.fail('read before evidence validation'),f.directory,f.identity),/Incomplete focused refresh evidence/);
+ }
+});
+
+test('preflight and refresh schedule native tools for the same component changes',()=>{
+ const component={host:'host',policies:{rebuild:'policy'}};
+ const prior={hostInputSHA256:'host',policyInputSHA256:'policy'};
+ for(const target of ['linux-arm64','linux-x86_64']){
+  const {before,after}=boundaryFor(target).files['bin/kelft-boundary'];
+  assert.deepEqual(refreshBuildPlan(target,before,component,prior),{migrateBoundary:true,policyBuilt:false,hostBuilt:true});
+  assert.deepEqual(refreshBuildPlan(target,after,component,prior),{migrateBoundary:false,policyBuilt:false,hostBuilt:false});
+ }
+ for(const target of ['macos-arm64','macos-x86_64','windows-arm64','windows-x86_64']){
+  assert.equal(refreshBuildPlan(target,'retained',component,prior).hostBuilt,false);
+  assert.equal(refreshBuildPlan(target,'retained',component,{...prior,hostInputSHA256:'old'}).hostBuilt,true);
+  assert.deepEqual(refreshBuildPlan(target,'retained',component,null),{migrateBoundary:false,policyBuilt:true,hostBuilt:true});
+  assert.deepEqual(refreshBuildPlan(target,'retained',component,{...prior,policyInputSHA256:'old'}),{migrateBoundary:false,policyBuilt:true,hostBuilt:true});
+ }
+});
+
+test('macOS refresh checks use the target architecture, SDK tools and native policy',()=>{
+ for(const [target,arch,machine] of [['macos-arm64','arm64','arm64'],['macos-x86_64','x64','x86_64']]){
+  const accessed=[],host={platform:'darwin',arch,exec:(tool,args)=>tool==='/usr/bin/uname'?machine:args.includes('--show-sdk-version')?'15.1':'/test/'+args.at(-1),access:file=>accessed.push(file),policy:(...args)=>{assert.deepEqual(args,['metadata','bootstrap/seeds.json']);return 'allow';}};
+  checkMacRefreshHost(target,true,host);
+  assert.deepEqual(accessed,['/test/--show-sdk-path','/test/clang','/test/ld','/test/codesign_allocate','/usr/bin/codesign']);
+  assert.throws(()=>checkMacRefreshHost(target,true,{...host,arch:'wrong'}),/architecture/);
+  assert.throws(()=>checkMacRefreshHost(target,true,{...host,exec:(tool,args)=>args.includes('--show-sdk-version')?'13.3':host.exec(tool,args)}),/compatible SDK/);
+  assert.throws(()=>checkMacRefreshHost(target,true,{...host,access:file=>{if(file.endsWith('/ld'))throw Error('missing ld');}}),/missing ld/);
+  assert.throws(()=>checkMacRefreshHost(target,false,{...host,policy:()=>'reject'}),/bootstrap failed/);
+ }
+});
+
+test('native policy bootstrap accepts an aliased temporary parent',t=>{
+ if(process.platform==='linux')return t.skip('Linux runs a prebuilt policy');
+ const parent=scratch(t),alias=path.join(parent,'temp-alias'),physical=path.join(parent,'physical');
+ fs.mkdirSync(physical);fs.symlinkSync(physical,alias,'junction');
+ const module=new URL('../scripts/seed-policy.mjs',import.meta.url);
+ const result=spawnSync(process.execPath,['--input-type=module','-e',
+  'import {seedDecision} from '+JSON.stringify(module.href)+';console.log(seedDecision("metadata","bootstrap/seeds.json"));'],
+  {env:{...process.env,TMPDIR:alias,TMP:alias,TEMP:alias},encoding:'utf8',timeout:180000});
+ assert.equal(result.status,0,result.stderr||result.error?.message);
+ assert.equal(result.stdout.trim(),'allow');
 });

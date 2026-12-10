@@ -24,7 +24,7 @@ fn allowed(host:string,name:string)->bool {
  let prefix:string="bootstrap/"+host+"/";
  if !starts(name,prefix) {return false;}
  let file:string=string_slice(name,string_len(prefix),string_len(name));
- if file=="bin/kelft-boundary"||file=="supervisor.json" {return host=="linux-x86_64";}
+ if file=="bin/kelft-boundary"||file=="supervisor.json" {return host=="linux-x86_64"||host=="linux-arm64";}
  if starts(file,"parts/") {return hex(string_slice(file,6,string_len(file)),true);}
  return file=="bin/kelft"||file=="bin/kelft.exe"||file=="rootfs/policies/rebuild"||file=="rootfs/policies/rebuild.exe"||file=="release.json"||file=="runtime-modes.json"||file=="seed.json"||file=="seed-parts.json"||file=="provenance/refresh.json"||file=="provenance/compiler-qualification.json";
 }
@@ -40,6 +40,9 @@ pub fn decide(a:Array<string>)->string {
  if a[1]=="metadata"&&n==3&&metadata(a[2]) {return "allow";}
  if a[1]=="boundary"&&n==7&&a[2]=="linux-x86_64" {
   if a[3]=="sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5"&&a[4]=="sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30"&&a[5]=="sha256:49055869e90107c3e7a1b5b217cb034e6c5491ab9a72a8448f0c63f6c05ecbb8"&&a[6]=="sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d" {return "allow";}
+ }
+ if a[1]=="boundary"&&n==7&&a[2]=="linux-arm64" {
+  if a[3]=="sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051"&&a[4]=="sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0"&&a[5]=="sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842"&&a[6]=="sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440" {return "allow";}
  }
  if a[1]=="language"&&n==6&&digest(a[2])&&digest(a[3])&&digest(a[4])&&digest(a[5]) {
   if a[2]==a[3]&&a[4]==a[5] {return "reuse";}return "recheck";

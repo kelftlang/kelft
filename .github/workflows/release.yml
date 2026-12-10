@@ -88,7 +88,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends bubblewrap unzip
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Prepare authenticated Ubuntu execution inputs
-        if: matrix.target == 'linux-x86_64'
+        if: runner.os == 'Linux'
         run: sudo /usr/bin/python3 -I scripts/prepare-ubuntu-boundary.py
       - name: Recover earlier attempts without replacing their evidence
         # Signature verification authenticates public kit producer commits.
@@ -218,6 +218,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends bubblewrap unzip
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Check native macOS refresh inputs
+        if: runner.os == 'macOS'
+        env:
+          TARGET: ${{ matrix.target }}
+          NEEDS_BUILD: ${{ matrix.needs_build }}
+        run: node scripts/release-actions.mjs check-macos-refresh --target "$TARGET" --needs-build "$NEEDS_BUILD"
       - name: Prepare pinned coordinator development tools
         if: matrix.needs_build
         shell: bash
@@ -242,7 +248,7 @@ jobs:
         if: runner.os == 'Linux' && matrix.needs_build
         run: sudo apt-get install -y --no-install-recommends libc6-dev=2.39-0ubuntu8.13
       - name: Prepare authenticated Ubuntu execution inputs
-        if: matrix.target == 'linux-x86_64'
+        if: runner.os == 'Linux'
         run: sudo /usr/bin/python3 -I scripts/prepare-ubuntu-boundary.py
       - name: Refresh changed components and run focused checks
         env:

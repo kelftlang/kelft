@@ -1,4 +1,4 @@
-import {ubuntuBoundary,prepareBoundary,probeBoundary} from './seed-ubuntu.mjs';
+import {boundaryFor,prepareBoundary,probeBoundary} from './seed-ubuntu.mjs';
 import {coordinator as linuxCoordinator} from './seed-linux.mjs';
 import {coordinator as retainedCoordinator} from './seed-host.mjs';
 // Public maintenance preparation. No compiler-core generations are rebuilt.
@@ -27,19 +27,27 @@ export function metadataChecks(installation,directory,project,logs,{run=native,t
  finally{fs.writeFileSync(file,original);fs.unlinkSync(path.join(project,'release.json'));}
  run(cli,['rebuild','--unknown'],project,logs,'rebuild-rejected',64);fs.writeFileSync(path.join(project,'hello.kelft'),'fn main()->void {println("Hello, Kelft!");}\n');requireThat(run(cli,['run','hello.kelft','--project-root',project],project,logs,'hello').stdout==='Hello, Kelft!\n','Hello output differs');return {status:'passed',installedVersion:true,projectMetadataIgnored:true,malformedRejected:true,oversizedRejected:true,legacyFallback:true,emptyRuntimePATH:true};
 }
+export function refreshBuildPlan(target,boundaryHash,component,prior){
+ const transition=boundaryFor(target);
+ const migrateBoundary=Boolean(transition && boundaryHash===transition.files['bin/kelft-boundary'].before);
+ const policyBuilt=prior?.policyInputSHA256!==component.policies.rebuild;
+ const hostBuilt=migrateBoundary || policyBuilt || prior?.hostInputSHA256!==component.host;
+ return {migrateBoundary,policyBuilt,hostBuilt};
+}
 export async function refreshSeed({directory=root,target=hostTarget(),out,token=process.env.GH_TOKEN,env=process.env,fetcher=fetch}={}){
  const coordinator=target.startsWith('linux')?linuxCoordinator:retainedCoordinator;
  const context=refreshContext(env);requireThat(target===hostTarget(),'Native seed-refresh runner required');const identity=snapshot(directory),seedDirectory=path.join(directory,'bootstrap',target),seed=verifySeed(seedDirectory,path.join(seedDirectory,'seed.json'),identity.seeds[target].manifestSHA256,target),reader=seedPayloadReader(seedDirectory,seed),output=newDirectory(out),suffix=target.startsWith('windows')?'.exe':'',refreshFile=path.join(seedDirectory,'provenance/refresh.json');
- let baseline=fs.existsSync(refreshFile)?readJSON(path.join(seedDirectory,'provenance/compiler-qualification.json')):await loadBaseline({directory,target,out:path.join(output,'baseline'),token,fetcher});const migrateBoundary=target===ubuntuBoundary.target&&seed.producer.boundarySHA256===ubuntuBoundary.files['bin/kelft-boundary'].before;
- const adoption=adoptCompiler({directory,target,...baseline,coverageBoundary:migrateBoundary?ubuntuBoundary.files['bin/kelft-boundary'].after:seed.producer.boundarySHA256});verifyRefreshObligations(baseline.files,readJSON(path.join(directory,'.publication.json')).files,readJSON(path.join(directory,'release-review.json')).trademarkTransition);const prior=fs.existsSync(refreshFile)?readJSON(refreshFile):null,policyBuilt=prior?.policyInputSHA256!==identity.components[target].policies.rebuild,hostBuilt=migrateBoundary||prior?.hostInputSHA256!==identity.components[target].host||policyBuilt;
+ let baseline=fs.existsSync(refreshFile)?readJSON(path.join(seedDirectory,'provenance/compiler-qualification.json')):await loadBaseline({directory,target,out:path.join(output,'baseline'),token,fetcher});const prior=fs.existsSync(refreshFile)?readJSON(refreshFile):null,ubuntuBoundary=boundaryFor(target);
+ const {migrateBoundary,policyBuilt,hostBuilt}=refreshBuildPlan(target,seed.producer.boundarySHA256,identity.components[target],prior);
+ const adoption=adoptCompiler({directory,target,...baseline,coverageBoundary:migrateBoundary?ubuntuBoundary.files['bin/kelft-boundary'].after:seed.producer.boundarySHA256});verifyRefreshObligations(baseline.files,readJSON(path.join(directory,'.publication.json')).files,readJSON(path.join(directory,'release-review.json')).trademarkTransition);
  if(!hostBuilt&&readJSON(path.join(seedDirectory,'release.json')).version===identity.version){const report=makeUpdate({directory,target,identity,updates:new Map(),evidence:{...prior.evidence,boundaryRetained:true},...context});writeJSON(path.join(output,'refresh.json'),report);return report;}
  const installation=newDirectory(path.join(output,'installation')),logs=newDirectory(path.join(output,'logs')),project=newDirectory(path.join(output,'project Ω space')),modes=new Map(JSON.parse(reader.read('runtime-modes.json')).files.map(row=>[row.path,row.mode]));
  for(const row of seed.files){const file=safeFile(installation,row.path),mode=modes.get(row.path)??row.mode;fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,reader.read(row.path),{flag:'wx',mode});if(process.platform!=='win32')fs.chmodSync(file,mode);}
  const launcher=prepareSeedLauncher(seedDirectory,path.join(output,'launcher'),seed.producer.coordinatorSHA256),maximum=path.join(output,'policy-maximum.json');fs.writeFileSync(maximum,json({read:['/project'],write:[],execute:false}));let host=prior?.host??null;
  const run=(file,args,name,expected=0)=>native(file,args,project,logs,name,expected);
  if(migrateBoundary){
-  prepareBoundary(directory,installation,output,run);
-  await coordinator(directory,installation,newDirectory(path.join(output,'bootstrap-host')),logs,{bootstrap:true});
+  prepareBoundary(directory,installation,output,run,ubuntuBoundary);
+  if(policyBuilt||target==='linux-x86_64')await coordinator(directory,installation,newDirectory(path.join(output,'bootstrap-host')),logs,{bootstrap:true});
  }
  if(policyBuilt){for(const name of ['first','second']){fs.mkdirSync(path.join(output,name));native(migrateBoundary?path.join(installation,'bin/kelft'):launcher,[...(migrateBoundary?[]:['bootstrap','--package',seedDirectory,'--']),'native-build','selfhost/toolchain/rebuild.kelft','--project-root',directory,'--capabilities',maximum,'-o',path.join(output,name,'rebuild'+suffix)],directory,logs,'policy-build-'+name);}same(fileIdentity(path.join(output,'first','rebuild'+suffix)),fileIdentity(path.join(output,'second','rebuild'+suffix)),'Rebuild policy is not reproducible');const file=path.join(installation,'rootfs/policies/rebuild'+suffix);fs.chmodSync(file,0o644);fs.copyFileSync(path.join(output,'first','rebuild'+suffix),file);fs.chmodSync(file,0o755);}if(hostBuilt){
   host=await coordinator(directory,installation,output,logs);

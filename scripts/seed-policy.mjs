@@ -7,6 +7,28 @@ import {compilerEnvironment,hostTarget,readJSON,requireThat,root,safeFile,sha256
 // Release-only transport. The checkout supplies the policy inputs, independently of any proposed update.
 let prepared;
 const decisions=new Map();
+export function createPolicyWorkDirectory(temporary=os.tmpdir()){
+ return fs.mkdtempSync(path.join(fs.realpathSync.native(temporary),'kelft-seed-policy-'));
+}
+
+// Diagnose the retained broker's generic snapshot error without altering its decision.
+export function hostInputDifferences(inputs){
+ const differences=[];
+ for(const input of inputs){
+  try{
+   const stat=fs.lstatSync(input.path);
+   if(!stat.isFile()||stat.size>64*1024*1024){
+    differences.push(input.path+' is not a bounded regular file');
+    continue;
+   }
+   const actual=sha256(fs.readFileSync(input.path)),mode=stat.mode&0o7777;
+   if(actual!==input.sha256||stat.size!==input.size||mode!==input.mode){
+    differences.push(`${input.path}: expected ${input.sha256} ${input.size} bytes mode ${input.mode.toString(8)}, observed ${actual} ${stat.size} bytes mode ${mode.toString(8)}`);
+   }
+  }catch(error){differences.push(input.path+': '+error.code);}
+ }
+ return differences;
+}
 function run(file,args,cwd){
  const result=spawnSync(file,args,{cwd,env:compilerEnvironment(),encoding:'utf8',timeout:120000,maxBuffer:1<<20,windowsHide:true});
  requireThat(!result.error&&result.status===0,'Native seed policy failed: '+(result.error?.message??result.stderr).slice(0,400));
@@ -17,14 +39,15 @@ function prepare(){
  const source=fs.existsSync(path.join(root,'.publication.json'))?path.join(root,receipt.entry):path.resolve(receipt.entry);
  const bytes=fs.readFileSync(source);
  requireThat(receipt.schema==='kelft.seed-policy-bootstrap/1'&&sha256(bytes)===receipt.sourceSHA256,'Reviewed seed policy source differs');
- const work=fs.mkdtempSync(path.join(os.tmpdir(),'kelft-seed-policy-'));
+ const work=createPolicyWorkDirectory();
  process.once('exit',()=>fs.rmSync(work,{force:true,recursive:true}));
  const suffix=target.startsWith('windows')?'.exe':'',program=path.join(work,'policy'+suffix);
- if(target==='linux-x86_64'){
-  const image=fs.readFileSync(path.join(root,'maintenance/seed-policy-linux-x86_64'));
-  requireThat(sha256(image)===receipt.linuxExecutableSHA256,'Reviewed seed policy executable differs');
+ if(target==='linux-x86_64'||target==='linux-arm64'){
+  const expected=target==='linux-arm64'?receipt.arm64ExecutableSHA256:receipt.linuxExecutableSHA256;
+  const image=fs.readFileSync(path.join(root,'maintenance/seed-policy-'+target));
+  requireThat(sha256(image)===expected,'Reviewed seed policy executable differs');
   fs.writeFileSync(program,image,{flag:'wx',mode:0o500});
-  return {program,work,identity:receipt.linuxExecutableSHA256};
+  return {program,work,identity:expected};
  }
  const seedRoot=path.join(root,'bootstrap',target),assets=readJSON(path.join(root,'bootstrap/assets.json'));
  const manifest=fs.readFileSync(safeFile(seedRoot,'seed.json'));

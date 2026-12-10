@@ -1,6 +1,7 @@
 // Native Linux host build with reviewed static linker inputs.
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
 import {hostTarget,requireThat} from './common.mjs';import {fileIdentity,writeJSON} from './release-contracts.mjs';
+import {compilerCopy} from './release-generation.mjs';
 export function staticRuntimeInputs(directory,target,inspect=fileIdentity,resolve=file=>file){
  const review=JSON.parse(fs.readFileSync(path.join(directory,'bootstrap/sources/dependencies',target,'index.json')));
  const rows=review.files.filter(row=>row.role?.startsWith('static '));
@@ -24,9 +25,11 @@ export async function coordinator(directory,installation,output,logs,{bootstrap=
  fs.chmodSync(path.join(installation,'bin/kelft'+suffix),0o700);
  let authoringPolicy=null;
  if(!bootstrap&&target==='linux-x86_64'){
-   authoringPolicy=path.join(output,'intent-authoring'+suffix);const maximum=path.join(output,'intent-authoring-maximum.json');
+   const project=path.join(output,'authoring-project');
+   compilerCopy(directory,project);
+   authoringPolicy=path.join(output,'intent-authoring'+suffix);const maximum=path.join(project,'intent-authoring-maximum.json');
    writeJSON(maximum,{read:['/project'],write:[],execute:false});
-   run(path.join(installation,'bin/kelft'+suffix),['native-build','selfhost/toolchain/intent-authoring.kelft','--project-root',directory,'--capabilities',maximum,'-o',authoringPolicy],'build-authoring-policy',{cwd:directory});
+   run(path.join(installation,'bin/kelft'+suffix),['native-build','selfhost/toolchain/intent-authoring.kelft','--project-root',project,'--capabilities',maximum,'-o',authoringPolicy],'build-authoring-policy',{cwd:project});
  }
  let report;
  const triple=(process.arch==='arm64'?'aarch64':'x86_64')+'-unknown-linux-gnu',linker='/usr/bin/cc',staticInputs=staticRuntimeInputs(directory,target,fileIdentity,file=>run(linker,['-print-file-name='+path.basename(file)],'static-input-'+path.basename(file)).stdout.trim()),toolchain=process.env.KELFT_NATIVE_RUST_TOOLCHAIN??'1.99.0-'+triple,{inventorySDK,nativeFileHash}=await import(pathToFileURL(path.join(directory,'host/scripts/direct-toolchain.mjs'))),sdk=run('rustup',['run',toolchain,'rustc','--print','sysroot'],'rust-sdk').stdout.trim(),configuration=path.join(output,'rust-sdk.json');writeJSON(configuration,{schema:'kelft-native-rust-sdk/1',root:sdk,rustcSHA256:nativeFileHash(path.join(sdk,'bin/rustc')),cargoSHA256:nativeFileHash(path.join(sdk,'bin/cargo')),libraryIdentity:inventorySDK(path.join(sdk,'lib')).sha256});process.env.KELFT_NATIVE_RUST_SDK=configuration;process.env['CARGO_TARGET_'+triple.toUpperCase().replaceAll('-','_')+'_LINKER']=linker;const {buildNativeInstalledHost}=await import(pathToFileURL(path.join(directory,'host/scripts/build-native-installed-host.mjs')));fs.mkdirSync(path.join(output,'host'));report=buildNativeInstalledHost({directory:path.join(output,'host'),boundary,compiler,output:path.join(installation,'bin/kelft'),testingPolicy,authoringPolicy,rebuildPolicy:policy});report.staticRuntimeInputs=staticInputs;

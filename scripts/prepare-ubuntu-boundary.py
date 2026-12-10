@@ -1,4 +1,4 @@
-"""Prepare the local receipt used by Kelft's Linux x86-64 supervisor."""
+"""Authenticate the native Ubuntu Bubblewrap executable and its loader closure."""
 import contextlib
 import hashlib
 import os
@@ -47,13 +47,22 @@ def protected(path, directory=False):
     return info
 
 
-def owner(path):
+def host_abi(machine):
+    abis = {
+        "x86_64": ("amd64", 62, "/lib64/ld-linux-x86-64.so.2", "x86-64"),
+        "aarch64": ("arm64", 183, "/lib/ld-linux-aarch64.so.1", "AArch64"),
+    }
+    require(machine in abis, f"unsupported Ubuntu boundary architecture {machine}")
+    return abis[machine]
+
+
+def owner(path, arch):
     names = [str(path), str(path).removeprefix("/usr")]
     for name in names:
         query = subprocess.run(["/usr/bin/dpkg-query", "-S", name], capture_output=True, text=True)
         for line in query.stdout.splitlines():
             pkg, sep, file = line.partition(": ")
-            if sep and file == name and re.fullmatch(r"[a-z0-9+.-]+(:amd64)?", pkg):
+            if sep and file == name and re.fullmatch(r"[a-z0-9+.-]+(:" + arch + r")?", pkg):
                 return pkg
     raise ValueError(f"no installed Ubuntu package owns {path}")
 
@@ -97,21 +106,38 @@ def signed_package(index, name, version, arch):
     with index.open("rb") as stream:
         for stanza in apt_pkg.TagFile(stream):
             if (stanza.get("Package"), stanza.get("Version"), stanza.get("Architecture")) == (name, version, arch):
-                return stanza["SHA256"]
+                return stanza["SHA256"], int(stanza["Size"]), stanza["Filename"]
     raise ValueError(f"{name} {version} missing from signed Ubuntu index")
 
 
-def authenticated_member(path, cache, scratch):
-    version = cache[owner(path)].installed
-    origins = [o for o in version.origins if o.site]
-    require(origins and all(o.trusted and o.origin == "Ubuntu" for o in origins),
-            f"installed version of {version.package.name} lacks an authenticated Ubuntu origin")
-    expected = version.sha256
-    require(re.fullmatch(r"[a-f0-9]{64}", expected), "missing authenticated package SHA-256")
-    index = next(file for file, _ in version._cand.file_list if file.origin == "Ubuntu")
-    verified = signed_index(index.filename, index.component, index.architecture, scratch)
-    require(signed_package(verified, version.package.shortname, version.version, version.architecture) == expected,
-            "APT package digest differs from signed Ubuntu archive")
+def package_record(version, sources, scratch):
+    observed = []
+    for index, _ in version._cand.file_list:
+        source = sources.find_index(index)
+        trusted = bool(source and source.is_trusted)
+        observed.append(f"{Path(index.filename).name} origin={index.origin!r} trusted={trusted}")
+        if not (trusted and index.origin == "Ubuntu"):
+            continue
+        try:
+            verified = signed_index(index.filename, index.component, index.architecture, scratch)
+            expected, size, filename = signed_package(verified, version.package.shortname,
+                                                      version.version, version.architecture)
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+            raise ValueError(f"{version.package.shortname} {version.version} {version.architecture}: "
+                             f"{observed[-1]}: {error}") from error
+        require(re.fullmatch(r"[a-f0-9]{64}", expected) and 0 < size <= 512 << 20,
+                "invalid signed package digest or size")
+        require(filename.startswith("pool/") and ".." not in Path(filename).parts,
+                "unexpected signed package path")
+        return expected, size, source.archive_uri(filename)
+    raise ValueError(f"{version.package.shortname} {version.version} {version.architecture} lacks an "
+                     f"authenticated Ubuntu index: {'; '.join(observed)}")
+
+
+def authenticated_member(path, cache, scratch, arch):
+    version = cache[owner(path, arch)].installed
+    require(version is not None and version.architecture == arch, f"{path} requires a native {arch} package")
+    expected, size, url = package_record(version, cache._list, scratch)
     archive = scratch / expected
     if not archive.exists():
         for candidate in Path("/var/cache/apt/archives").glob(version.package.shortname + "_*.deb"):
@@ -120,10 +146,10 @@ def authenticated_member(path, cache, scratch):
                     archive = candidate
                     break
         else:
-            uri = urllib.parse.urlsplit(version.uri)
+            uri = urllib.parse.urlsplit(url)
             require(uri.scheme in ("http", "https"), "unsupported package URI")
             with urllib.request.urlopen(uri._replace(scheme="https").geturl(), timeout=45) as src, archive.open("xb") as dst:
-                remaining = version.size
+                remaining = size
                 while chunk := src.read(min(1024 * 1024, remaining + 1)):
                     remaining -= len(chunk)
                     require(remaining >= 0, "package exceeded authenticated size")
@@ -150,11 +176,12 @@ def authenticated_member(path, cache, scratch):
 
 
 def prepare():
-    require(os.getuid() == 0 and platform.machine() == "x86_64", "requires administrator on Ubuntu x86-64")
+    require(os.getuid() == 0, "requires administrator on Ubuntu")
+    arch, machine, interpreter, cache_tag = host_abi(platform.machine())
     require(platform.freedesktop_os_release().get("ID") == "ubuntu", "expected Ubuntu")
     preload = Path("/etc/ld.so.preload")
     require(not preload.exists() or preload.stat().st_size == 0, "system preload configuration is unsupported")
-    exe, loader = Path("/usr/bin/bwrap").resolve(strict=True), Path("/lib64/ld-linux-x86-64.so.2").resolve(strict=True)
+    exe, loader = Path("/usr/bin/bwrap").resolve(strict=True), Path(interpreter).resolve(strict=True)
     env = {"LC_ALL": "C", "PATH": "/usr/bin:/bin"}
     os.environ.clear()
     os.environ.update(env)
@@ -162,11 +189,12 @@ def prepare():
     with tempfile.TemporaryDirectory() as tmp:
         def verify(path):
             require(str(path).startswith("/usr/") and not any(c.isspace() for c in str(path)), "unexpected system library path")
-            return authenticated_member(path, cache, Path(tmp))
+            return authenticated_member(path, cache, Path(tmp), arch)
         rows = [verify(exe), verify(loader)]
         # The kernel must invoke the interpreter whose closure we inspect.
         image = exe.read_bytes()
         require(image[:6] == b"\x7fELF\x02\x01", "expected little-endian ELF64 launcher")
+        require(struct.unpack_from("<H", image, 18)[0] == machine, "unexpected Bubblewrap ELF machine")
         offset = struct.unpack_from("<Q", image, 32)[0]
         size, count = struct.unpack_from("<HH", image, 54)
         interpreters = []
@@ -176,14 +204,14 @@ def prepare():
                 start = struct.unpack_from("<Q", image, at+8)[0]
                 length = struct.unpack_from("<Q", image, at+32)[0]
                 interpreters.append(image[start:start+length])
-        require(interpreters == [b"/lib64/ld-linux-x86-64.so.2\0"], "unexpected Bubblewrap ELF interpreter")
+        require(interpreters == [interpreter.encode() + b"\0"], "unexpected Bubblewrap ELF interpreter")
         # Resolve package dependencies without executing an unverified library
         # as administrator. The supervisor compares the actual loader resolution
         # to this receipt on each operation.
         listing = subprocess.check_output(["/sbin/ldconfig", "-p"], env=env, text=True)
         available = {}
         for line in listing.splitlines():
-            match = re.fullmatch(r"\s*(\S+) \(libc6,x86-64\) => (/\S+)", line)
+            match = re.fullmatch(r"\s*(\S+) \(libc6," + cache_tag + r"\) => (/\S+)", line)
             if match:
                 available.setdefault(match[1], Path(match[2]))
         pending, seen = [exe, loader], {exe, loader}
