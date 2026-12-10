@@ -85,7 +85,7 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends bubblewrap unzip
+          sudo apt-get install -y --no-install-recommends bubblewrap libc6 libcap2 libselinux1 libpcre2-8-0 unzip
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Prepare authenticated Ubuntu execution inputs
         if: runner.os == 'Linux'

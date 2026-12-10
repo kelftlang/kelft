@@ -1,7 +1,7 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "d12d0a7949c6fc392552f3072cb9e26e13861974",
+  "sourceRevision": "de2220d1a620380bbc8bc5f836d700163b81d88d",
   "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
@@ -17,8 +17,8 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "sha256": "sha256:e2f3e04375ca65455706bcad3ced918c48319731930491815d971149d1a3f753",
-      "bytes": 15868
+      "sha256": "sha256:8897d714cf3c1937aade407f37e76c9f8144fda28f5fcf85988d55ed0b8e9d38",
+      "bytes": 15907
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -5652,8 +5652,8 @@
     },
     {
       "path": "docs/release-workflow.md",
-      "sha256": "sha256:4d5c754c079198087e752d85e1ad03f73149c4ac88e3bb6c3df58829c4370623",
-      "bytes": 17988
+      "sha256": "sha256:54114007f75a5ef13c5a555bb61f2b85d4488f283aee1ef1d19d227dee2abae0",
+      "bytes": 18657
     },
     {
       "path": "examples/hello.kelft",
@@ -6422,8 +6422,8 @@
     },
     {
       "path": "scripts/release-checks.mjs",
-      "sha256": "sha256:a2122e179dba7a1ea5acd0d6878556d7f56179280fef7bcb38f80053a5a93c9e",
-      "bytes": 8874
+      "sha256": "sha256:4dc915dd8dde569611cb5a73058452ff3f7357d35e2a9c98e834ecc71dc1e1e6",
+      "bytes": 9590
     },
     {
       "path": "scripts/release-contracts.mjs",
@@ -7797,8 +7797,8 @@
     },
     {
       "path": "tests/release-pipeline.test.mjs",
-      "sha256": "sha256:1a6ef753dc86f25f37247ef2c9de1f7a9064b2bab9c89ce0df082f4cb3196003",
-      "bytes": 19875
+      "sha256": "sha256:12940f9d3950fd4eea38cb639f011f0d97145f8f0bac04362b690c17e73deea7",
+      "bytes": 20876
     },
     {
       "path": "tests/release-recovery.test.mjs",
