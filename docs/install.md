@@ -4,7 +4,7 @@ Obtain available packages from [GitHub Releases](https://github.com/kelftlang/ke
 The instructions below describe the alpha package format; available targets and
 qualified OS baselines are identified by each published release.
 
-Select `kelft-v0.1.0-alpha.2-OS-ARCH`: `OS` is `linux`, `windows`, or `macos`;
+Select `kelft-v0.1.0-alpha.3-OS-ARCH`: `OS` is `linux`, `windows`, or `macos`;
 `ARCH` is `x86_64` or `arm64`. Windows uses ZIP; other hosts use tar.gz.
 Verify the package's GitHub artifact attestation against this repository and
 its exact release-producing workflow, then compare its SHA-256 with the
@@ -22,6 +22,10 @@ kelft check main.kelft --json
 kelft build main.kelft -o hello
 kelft run main.kelft --project-root .
 ```
+
+For installed Intent authoring on Windows x64 or Linux x86-64, follow the
+[requirement reviewer walkthrough](https://github.com/kelftlang/kelft/blob/main/INSTALL.md#installed-intent-authoring).
+It covers provider setup, reviewing changes, accepting the exact hash and rebuilding offline.
 
 The invocation directory is the default project root. `--project-root` restricts
 source access; it does not rebase relative paths. The output directory must

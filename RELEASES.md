@@ -2,7 +2,7 @@
 
 ## Versions and compatibility
 
-The candidate compiler version is `0.1.0-alpha.3`. Alpha releases are experimental and may
+The published compiler version is `0.1.0-alpha.3`. Alpha releases are experimental and may
 change source support, commands, package layouts, and backend ABIs. Check the
 [changelog](CHANGELOG.md) and notes for the exact release before upgrading.
 Core, Intent, specification snapshots, and runtime profiles have separate

@@ -22,11 +22,10 @@ user namespace. Consult the release notes for exact tested OS configurations.
 
 ## Installed Intent authoring
 
-The Windows x64 and Ubuntu x86-64 authoring candidates adds the commands below. The published
-alpha.2 predates this feature. Check `kelft capabilities --json` for `synth`
-and `kelft help synth` for its invocation. A package that includes the feature
-also includes `examples/requirement-reviewer`. Copy the example to a directory
-you own and run these commands from that copy.
+The published Windows x64 and Linux x86-64 packages include the authoring commands
+and `examples/requirement-reviewer`. On either host, run `kelft capabilities --json`
+and look for `synth`. Copy the example directory to a writable location outside
+the installation and run the commands below from that copy.
 
 Install and authenticate the native Codex CLI separately. In `config.json`,
 set `adapter.model` to an exact model your account can use. Optionally set
@@ -90,7 +89,7 @@ command-line fixtures. Other declarations, provider-supplied bindings and test
 registrations require a broader profile. Keep proposal directories private.
 They contain project source and provider responses.
 
-The Windows x64 candidate targets Windows 11 clients with the required native
+The Windows x64 package targets Windows 11 clients with the required native
 isolation and loader features. Its installed LLD linker uses the host's
 System32 DLLs and verifies the packaged tool and import libraries by hash.
 Windows 11 x64 build 26300.9974 passed the local rehearsal. Earlier Windows
