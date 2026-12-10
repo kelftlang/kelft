@@ -1,8 +1,8 @@
 {
   "schema": "kelft.seed-components/1",
   "target": "linux-x86_64",
-  "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-  "hostInputSHA256": "sha256:5c25a18c1eea06247520546ea75e91879e833bc65aab474f66a94996823ef8c3",
+  "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035",
+  "hostInputSHA256": "sha256:b24c5297358b9d1ee08131536e939ab00c3613f22621b33bdbb7a17913a263f4",
   "policyInputSHA256": "sha256:0c347e4791287dff74ce93acf67094baa290f3456b1013503e49e0fe349097f4",
   "coreInputSHA256": "sha256:6e8a784bd101ee4bcc3317ca8e75c0d2de302414c276e86bb7b6993820626a2c",
   "adoption": {
@@ -535,7 +535,7 @@
         "sha256": "sha256:0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
       }
     ],
-    "languageReusable": true,
+    "languageReusable": false,
     "originalSnapshotID": "sha256:958416883845807639591515188cb6220f9718682d45bde6bc119d7218b69780",
     "originalReportSHA256": "sha256:bea739f2b4a7e5a82644a9bc8496b95bddf6e8b6f3caf710b755bb5cf6aee15b",
     "producerCommit": "64b4da174db450ff96a9ce7a04555d3514758fe9",
@@ -543,7 +543,12 @@
   },
   "evidence": {
     "compilerRetained": true,
-    "boundaryRetained": true,
+    "boundaryRetained": false,
+    "ubuntuBoundary": {
+      "doctor": true,
+      "grantedRead": true,
+      "withheldRead": "KRT_CAPABILITY"
+    },
     "testingPolicyRetained": true,
     "metadata": {
       "status": "passed",
@@ -561,14 +566,14 @@
     "hello": true,
     "componentHashes": {
       "compiler": "sha256:d2e3767252d3820acc593a6477d4784d5f56cc7155c1132bfc7b8571d6dfd2a3",
-      "boundary": "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+      "boundary": "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
       "testingPolicy": "sha256:bd1f79cff6a8daf090044da39f8b94af9fdb03a37536edfe79884970a25cb0cb",
-      "coordinator": "sha256:d9117f6703ab0b8361f63e2f53cd6f043228bd24b86d11f2f0d44b37e361b0a9",
+      "coordinator": "sha256:e560b9158f0e96212916d5125caa605caf117a25bad19d5c9cf711ed405719fa",
       "rebuildPolicy": "sha256:1280ad2e3becd691f4f37fc8b956e03590a1af5239f6849bff80142a6b61926c"
     }
   },
   "host": {
-    "sourceHash": "sha256:7c161c42e1fe38542750cfcebfb55ccb6a5e0c8f9fd987f593b8544dc4ce0e81",
+    "sourceHash": "sha256:adab1a22079795bfcaa83895258271f15af98bddde3b12072d360b3056488ffc",
     "schema": "kelft-installed-native-host-build/1",
     "sdk": {
       "root": "/home/runner/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu",
@@ -581,9 +586,9 @@
       "provenance": null
     },
     "dependencyTree": "kelft-wasi v0.1.0 (/home/runner/work/kelft/kelft/host/driver)\n├── flate2 v1.1.5\n│   ├── crc32fast v1.5.2\n│   │   └── cfg-if v1.0.5\n│   └── miniz_oxide v0.8.9\n│       ├── adler2 v2.0.1\n│       └── simd-adler32 v0.3.10\n├── getrandom v0.3.4\n│   ├── cfg-if v1.0.5\n│   └── libc v0.2.190\n├── hmac v0.12.1\n│   └── digest v0.10.7\n│       ├── block-buffer v0.10.4\n│       │   └── generic-array v0.14.7\n│       │       └── typenum v1.20.1\n│       │       [build-dependencies]\n│       │       └── version_check v0.9.5\n│       ├── crypto-common v0.1.7\n│       │   ├── generic-array v0.14.7 (*)\n│       │   └── typenum v1.20.1\n│       └── subtle v2.6.1\n├── libc v0.2.190\n├── serde v1.0.229\n│   ├── serde_core v1.0.229\n│   └── serde_derive v1.0.229 (proc-macro)\n│       ├── proc-macro2 v1.0.107\n│       │   └── unicode-ident v1.0.27\n│       ├── quote v1.0.47\n│       │   └── proc-macro2 v1.0.107 (*)\n│       └── syn v3.0.9\n│           ├── proc-macro2 v1.0.107 (*)\n│           ├── quote v1.0.47 (*)\n│           └── unicode-ident v1.0.27\n├── serde_json v1.0.154\n│   ├── itoa v1.0.18\n│   ├── memchr v2.8.3\n│   ├── serde_core v1.0.229\n│   └── zmij v1.0.23\n└── sha2 v0.10.9\n    ├── cfg-if v1.0.5\n    ├── cpufeatures v0.2.17\n    └── digest v0.10.7 (*)\n",
-    "executableSHA256": "sha256:d9117f6703ab0b8361f63e2f53cd6f043228bd24b86d11f2f0d44b37e361b0a9",
+    "executableSHA256": "sha256:e560b9158f0e96212916d5125caa605caf117a25bad19d5c9cf711ed405719fa",
     "wasmEngineLinked": false,
-    "boundarySHA256": "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
+    "boundarySHA256": "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
     "compilerSHA256": "sha256:d2e3767252d3820acc593a6477d4784d5f56cc7155c1132bfc7b8571d6dfd2a3",
     "static": true,
     "staticRuntimeInputs": [
@@ -591,8 +596,10 @@
         "path": "/usr/lib/x86_64-linux-gnu/libc.a",
         "selectedPath": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/libc.a",
         "role": "static native host libc",
-        "bytes": 6136944,
-        "sha256": "sha256:a40c7eae7581f977b65eddb81cbc799213a695749e039d966db55bdee4ac9621"
+        "bytes": 6135912,
+        "sha256": "sha256:80efb339ac049b6cce1763199254d5ca0ac0f8ca2813b601b954e720d2cff897",
+        "package": "libc6-dev_2.39-0ubuntu8.13_amd64.deb",
+        "packageSHA256": "sha256:130349d4f3ac508d349fcd822aa7b27516c27d21996e6fd1c448bc36741c2a49"
       },
       {
         "path": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a",
@@ -611,7 +618,7 @@
     ]
   },
   "hostsRebuilt": true,
-  "policyRebuilt": true,
+  "policyRebuilt": false,
   "policy": {
     "first": {
       "bytes": 811456,
@@ -652,15 +659,13 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:d9117f6703ab0b8361f63e2f53cd6f043228bd24b86d11f2f0d44b37e361b0a9",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:e560b9158f0e96212916d5125caa605caf117a25bad19d5c9cf711ed405719fa",
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035"
     },
     "boundary": {
-      "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",
-      "compilerSHA256": "sha256:d2e3767252d3820acc593a6477d4784d5f56cc7155c1132bfc7b8571d6dfd2a3",
-      "coordinatorSHA256": "sha256:17c2f9e846ae174340b0f3420fb440e1a9532668c4834ba6552b1a39582adc34",
-      "boundarySHA256": "sha256:557d046d5902b422362b96e408dd8fb089569bf7fabe89c7e8bc6de81907e2a5",
-      "sourceIdentity": "authenticated corresponding source files"
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035",
+      "sha256": "sha256:0f021a5a091a676d8f17a4e795ff08c60bbe2be99a9a530c7c4ea59e075cdb30",
+      "supervisorSHA256": "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d"
     }
   },
   "releaseEligible": false

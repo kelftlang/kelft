@@ -2,7 +2,7 @@
   "schema": "kelft-installed-native-supervisor/1",
   "compilerHash": "sha256:c4b5615bbcec9bf5657d30e979e5178cb0c70e13797df664cbe7568499d579b9",
   "manifestHash": "sha256:b64a64265a21b406059e962024b1affa6b344f9ec5d4d092ec5dda5285f70a8f",
-  "sourceHash": "sha256:b9660b8e1520adea1b85d1d65967dc81aae4ccf5415a47625953a4243b911f99",
+  "sourceHash": "sha256:70f1fc93bd8bf393c30cb1baa85984d5a07b6f578557e132624fb3ff6d98c251",
   "hostBoundary": {
     "binary": "/usr/bin/bwrap",
     "inputs": [
@@ -68,7 +68,8 @@
         "path": "/usr/bin/bwrap",
         "target": "/usr/bin/bwrap"
       }
-    ]
+    ],
+    "systemReceipt": "ubuntu-boundary-v1"
   },
   "resourceContracts": [
     {

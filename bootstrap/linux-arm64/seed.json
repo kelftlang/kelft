@@ -3,10 +3,10 @@
   "target": "linux-arm64",
   "trust": "initial-binary-trust",
   "producer": {
-    "revision": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
+    "revision": "3310475a4941e34841a7859e6c2285b5c42f6035",
     "compilerSHA256": "sha256:7d470de17e961286d51be6affc34b8f7b8700b4f10868b12489da4841293e712",
-    "coordinatorSHA256": "sha256:1da50c02188b686126eed810d59386cd7f816efdbffd6727894c0084108dc777",
-    "boundarySHA256": "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+    "coordinatorSHA256": "sha256:dea5cf8280f68815e148dc71b462395fa5cad05727cbc6fbdd803e891cde2581",
+    "boundarySHA256": "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
     "sourceIdentity": "per-component producers recorded in provenance/refresh.json"
   },
   "compilerProducer": {
@@ -35,27 +35,27 @@
   },
   "sources": {
     "file": "../sources/linux-arm64.tar.gz",
-    "sha256": "sha256:dc2ae2dd6b65dd4286f8aa25e30468ed7d31234bc9ff44446b0d8807cde7023e"
+    "sha256": "sha256:9bc9bafe6a08c6021c3d11663918380db81c8d184a46022affba93855779be6d"
   },
   "compilerSources": {
     "file": "../sources/linux-arm64.tar.gz",
-    "sha256": "sha256:dc2ae2dd6b65dd4286f8aa25e30468ed7d31234bc9ff44446b0d8807cde7023e"
+    "sha256": "sha256:9bc9bafe6a08c6021c3d11663918380db81c8d184a46022affba93855779be6d"
   },
   "hostSources": {
     "file": "../sources/linux-arm64.tar.gz",
-    "sha256": "sha256:dc2ae2dd6b65dd4286f8aa25e30468ed7d31234bc9ff44446b0d8807cde7023e"
+    "sha256": "sha256:9bc9bafe6a08c6021c3d11663918380db81c8d184a46022affba93855779be6d"
   },
   "files": [
     {
       "path": "bin/kelft",
-      "bytes": 4342064,
-      "sha256": "sha256:1da50c02188b686126eed810d59386cd7f816efdbffd6727894c0084108dc777",
+      "bytes": 4407600,
+      "sha256": "sha256:dea5cf8280f68815e148dc71b462395fa5cad05727cbc6fbdd803e891cde2581",
       "mode": 493
     },
     {
       "path": "bin/kelft-boundary",
-      "bytes": 780960,
-      "sha256": "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
+      "bytes": 852376,
+      "sha256": "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
       "mode": 493
     },
     {
@@ -594,8 +594,8 @@
     },
     {
       "path": "provenance/refresh.json",
-      "bytes": 25554,
-      "sha256": "sha256:5e6efdeedaf43727be1664cddeaf02b3e7d04a4b9942f8eb6fb510d81b5b0ef4",
+      "bytes": 25663,
+      "sha256": "sha256:0e35374f3c5da94d0600d8b8328d6dbff185f556f090223839385711928caa54",
       "mode": 420
     },
     {
@@ -607,7 +607,7 @@
     {
       "path": "release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -1644,8 +1644,8 @@
     },
     {
       "path": "supervisor.json",
-      "bytes": 4679,
-      "sha256": "sha256:5e3ce4efa20f9bf40276bf876f865d61eb90a521ceff7360e51a31624cc98842",
+      "bytes": 4722,
+      "sha256": "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440",
       "mode": 420
     }
   ],
@@ -1691,15 +1691,13 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:1da50c02188b686126eed810d59386cd7f816efdbffd6727894c0084108dc777",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:dea5cf8280f68815e148dc71b462395fa5cad05727cbc6fbdd803e891cde2581",
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035"
     },
     "boundary": {
-      "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",
-      "compilerSHA256": "sha256:7d470de17e961286d51be6affc34b8f7b8700b4f10868b12489da4841293e712",
-      "coordinatorSHA256": "sha256:ebc783c33bd69ce85e36c8d3b8d487946cc7418dfe881bedf10de4b94b696e30",
-      "boundarySHA256": "sha256:95cb84c99d11a7822b7a6a3775ea7ef70062f295cca55d2531aafe56867f4051",
-      "sourceIdentity": "authenticated corresponding source files"
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035",
+      "sha256": "sha256:025438ae7c939705be8525918b3eccb7dd6a4e351da59662effdd58007262cf0",
+      "supervisorSHA256": "sha256:964dfc49c702d41578fa34845d2d57a2a0a9ec189e8bc7f476ad55ecc38f1440"
     }
   }
 }

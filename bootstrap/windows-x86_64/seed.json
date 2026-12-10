@@ -3,7 +3,7 @@
   "target": "windows-x86_64",
   "trust": "initial-binary-trust",
   "producer": {
-    "revision": "2aeb1d18a598b2cece4701b61df8acab9d35728e",
+    "revision": "3310475a4941e34841a7859e6c2285b5c42f6035",
     "compilerSHA256": "sha256:756320eda46b0adb947e9f8053c6f9527d05c201013d147c81db5f2e1a30354d",
     "coordinatorSHA256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
     "boundarySHA256": "sha256:33c31b41231c91061970f3658750b2ccb921b6f932dbc494ad4d53f450d55188",
@@ -30,15 +30,15 @@
   },
   "sources": {
     "file": "../sources/windows-x86_64.tar.gz",
-    "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c"
+    "sha256": "sha256:9370a482c64ffc49da087edfee0adbd44845d938a0f5efe57bbfe8f24178504f"
   },
   "compilerSources": {
     "file": "../sources/windows-x86_64.tar.gz",
-    "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c"
+    "sha256": "sha256:9370a482c64ffc49da087edfee0adbd44845d938a0f5efe57bbfe8f24178504f"
   },
   "hostSources": {
     "file": "../sources/windows-x86_64.tar.gz",
-    "sha256": "sha256:370e49653e6620a19c52b45190640e1a0473bdfee744067a0e4b376c48a4e48c"
+    "sha256": "sha256:9370a482c64ffc49da087edfee0adbd44845d938a0f5efe57bbfe8f24178504f"
   },
   "files": [
     {
@@ -518,7 +518,7 @@
     {
       "path": "provenance/refresh.json",
       "bytes": 41442,
-      "sha256": "sha256:3ca50c317ca0712a64fbb2d9116f091424a9129a630452cb97bce0f9d0884041",
+      "sha256": "sha256:512a1abcc4bc5844de2ed03425371b809e92b4a97ce4d3ad7333063d4edcdfb7",
       "mode": 420
     },
     {
@@ -655,7 +655,7 @@
     },
     "coordinator": {
       "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
-      "sourceCommit": "2aeb1d18a598b2cece4701b61df8acab9d35728e"
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",

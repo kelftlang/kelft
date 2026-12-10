@@ -1,8 +1,8 @@
 {
   "schema": "kelft.seed-components/1",
   "target": "windows-x86_64",
-  "sourceCommit": "2aeb1d18a598b2cece4701b61df8acab9d35728e",
-  "hostInputSHA256": "sha256:e45e284d3ee42530ec68a5bc9aade411d21e57a2299878c0836bf957184cc6ca",
+  "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035",
+  "hostInputSHA256": "sha256:f3740e9e49407c0123bf1670fe8b4379b90f30c50a2d6dbf8a7018c735c3e0c1",
   "policyInputSHA256": "sha256:0c347e4791287dff74ce93acf67094baa290f3456b1013503e49e0fe349097f4",
   "coreInputSHA256": "sha256:098122abeb506fe1ed9b256f4d8043420f9b6501805f51dfd9b51b516e458285",
   "adoption": {
@@ -977,7 +977,7 @@
     },
     "coordinator": {
       "sha256": "sha256:8e5a62bdbd49076fdca09a4fdc3b0120fe47b48a39355bf7efa1a553c762a94f",
-      "sourceCommit": "2aeb1d18a598b2cece4701b61df8acab9d35728e"
+      "sourceCommit": "3310475a4941e34841a7859e6c2285b5c42f6035"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",
