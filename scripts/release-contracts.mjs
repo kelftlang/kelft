@@ -1,3 +1,4 @@
+import {currentProof} from './seed-relink.mjs';
 import {releaseComponents} from './release-identities.mjs';
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
 import {readJSON,json,sha256,requireThat,safeFile,safeName} from './common.mjs';import {checkSource} from './check.mjs';
@@ -25,9 +26,8 @@ export function validateReview(review,directory,{publication=false}={}){
   for(const name of required)requireThat(seen.has(name.toLowerCase()),'Unreviewed dependency input: '+name);
   requireThat(Array.isArray(review.relink)&&review.relink.length===2,'Both Linux relink decisions required');
   for(const target of ['linux-x86_64','linux-arm64']){const result=review.relink.find(row=>row.target===target);requireThat(result,'Missing Linux relink review');if(publication){requireThat(result.status==='passed'&&/^sha256:[a-f0-9]{64}$/.test(result.evidenceSHA256??''),'Modified-runtime relink proof required: '+target);requireThat(result.evidence&&fileIdentity(safeFile(directory,result.evidence)).sha256===result.evidenceSHA256,'Relink evidence changed');const proof=readJSON(safeFile(directory,result.evidence));requireThat(proof.status==='passed'&&proof.target===target&&proof.modifiedRuntimeSource===true&&proof.modifiedHostExecution===true&&proof.originalHostsUnchanged===true,'Incomplete relink evidence');requireThat(result.modifiedSource&&fileIdentity(safeFile(directory,result.modifiedSource)).sha256===proof.modifiedSourceSHA256&&result.modifiedSourceSHA256===proof.modifiedSourceSHA256,'Modified runtime source changed');const refreshFile=path.join(directory,'bootstrap',target,'provenance/refresh.json');
-    if(fs.existsSync(refreshFile)){
-     const linked=readJSON(refreshFile).host?.staticRuntimeInputs;
-     for(const row of linked??[])requireThat(proof.originalRuntimeInputs?.some(input=>input.name===path.basename(row.path)&&input.sha256===row.sha256),'Fresh modified-runtime relink proof required for '+target+' '+row.path);
+    if(result.procedureSHA256 || proof.seedManifestSHA256 || fs.existsSync(refreshFile)){
+     currentProof(directory,target,result,proof,{required:true});
     }
     const sources=readJSON(safeFile(directory,'bootstrap/sources/dependencies/'+target+'/index.json'));requireThat(sources.packages.find(row=>row.source==='glibc')?.archives.some(row=>row.sha256===proof.sourceArchiveSHA256),'Relink source archive differs');}}
   return {status:review.subjects.every(row=>row.decision==='satisfied')&&review.relink.every(row=>row.status==='passed')?'passed':'blocked',subjects:review.subjects.length};

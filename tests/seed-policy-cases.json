@@ -507,5 +507,35 @@
       "sha256:d3c0d122c2929776b1a57b6612c3427c5ef15988306a417047a2d7b9c5e8fc7d"
     ],
     "expected": "deny-transition"
+  },
+  {
+    "name": "Linux relink matching proof",
+    "request": [
+      "kelft.seed-policy/1",
+      "retain",
+      "sha256:49f77fda9ac9a82861548ad6d2307c126146756cf2e1cfb25e902dd5b224fa5e",
+      "sha256:49f77fda9ac9a82861548ad6d2307c126146756cf2e1cfb25e902dd5b224fa5e"
+    ],
+    "expected": "allow"
+  },
+  {
+    "name": "Linux relink changed inputs",
+    "request": [
+      "kelft.seed-policy/1",
+      "retain",
+      "sha256:49f77fda9ac9a82861548ad6d2307c126146756cf2e1cfb25e902dd5b224fa5e",
+      "sha256:9b8299e6a62f829dcaf68c77c31888396472648946a30d2a4eb07483f7aac2cb"
+    ],
+    "expected": "deny-evidence"
+  },
+  {
+    "name": "Linux relink changed procedure",
+    "request": [
+      "kelft.seed-policy/1",
+      "retain",
+      "sha256:49f77fda9ac9a82861548ad6d2307c126146756cf2e1cfb25e902dd5b224fa5e",
+      "sha256:d7d740e97c0aad8ecffd129075a8864c29af782016cce9b719deae233d63618b"
+    ],
+    "expected": "deny-evidence"
   }
 ]

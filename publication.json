@@ -5201,6 +5201,10 @@
       "path": "scripts/seed-refresh.mjs"
     },
     {
+      "source": "tools/compiler-release/scripts/seed-relink.mjs",
+      "path": "scripts/seed-relink.mjs"
+    },
+    {
       "source": "tools/compiler-release/scripts/seed-ubuntu.mjs",
       "path": "scripts/seed-ubuntu.mjs"
     },
@@ -5219,6 +5223,10 @@
     {
       "source": "tools/compiler-release/scripts/test-language.mjs",
       "path": "scripts/test-language.mjs"
+    },
+    {
+      "source": "scripts/test-refreshed-linux-relink.mjs",
+      "path": "scripts/test-refreshed-linux-relink.mjs"
     },
     {
       "source": "selfhost/c/emitter.kelft",

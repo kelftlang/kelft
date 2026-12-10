@@ -86,5 +86,7 @@ export function deriveFiles(directory,updates,reports,metadata={}){
  const priorReview=hash(review);for(const subject of review.subjects){if(updates.has(subject.path)){const item=updates.get(subject.path);requireThat(item,'Reviewed input retired; explicit dependency review required: '+subject.path);subject.sha256=sha256(item.data);subject.carriedForwardFrom=priorReview;subject.basis+='; reviewed bootstrap delta with per-component producer and dependency identities';}}
  review.seedRefresh={schema:'kelft.seed-review-carry-forward/1',priorReviewSHA256:priorReview,obligationsSHA256:hash(obligationInputs(publication.files)),reports:reports.map(row=>({target:row.target,id:row.id,sourceCommit:row.sourceCommit}))};put('release-review.json',review);
  for(const [name,item]of updates){if(item)rows.set(name,{path:name,bytes:item.data.length,sha256:sha256(item.data)});else rows.delete(name);}
- put('.publication.json',{...publication,sourceDirty:true,generatedSeeds:reports.map(row=>({target:row.target,sourceCommit:row.sourceCommit,reportSHA256:hash(row)})),files:[...rows.values()].sort((a,b)=>a.path<b.path?-1:1)});return updates;
+ const producers=new Map((publication.generatedSeeds??[]).map(row=>[row.target,row]));
+ for(const row of reports)producers.set(row.target,{target:row.target,sourceCommit:row.sourceCommit,reportSHA256:hash(row)});
+ put('.publication.json',{...publication,sourceDirty:true,generatedSeeds:[...producers.values()],files:[...rows.values()].sort((a,b)=>a.path<b.path?-1:1)});return updates;
 }
