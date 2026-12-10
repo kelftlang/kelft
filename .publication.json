@@ -113,7 +113,7 @@
     {
       "path": "bootstrap/assets.json",
       "bytes": 237891,
-      "sha256": "sha256:18cb26e3787921e51142d49c7b9b35e018463fd68a98d3674058c35247181afa"
+      "sha256": "sha256:66717ff98a4206c462554b0abcb9caba17707ba8e1f6d46bab2d1e4e748c1bf9"
     },
     {
       "path": "bootstrap/linux-arm64/READY",
@@ -2812,8 +2812,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/bin/kelft",
-      "sha256": "sha256:4a62838fa963e63ac09a0945fbccca9cd9512f8b5dbe82fa4508c5fe617bcf0a",
-      "bytes": 3401584
+      "bytes": 3484576,
+      "sha256": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9"
     },
     {
       "path": "bootstrap/macos-arm64/bin/kelft-boundary",
@@ -3222,8 +3222,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/provenance/refresh.json",
-      "sha256": "sha256:1f0f3c446be69c4f0e2117e1fdbe318fea0b7720a6fa285089eb2c8f1e069566",
-      "bytes": 44547
+      "bytes": 44657,
+      "sha256": "sha256:b6639d4cfd5e90ebad0bacefc06550c6b468f5329fa1448d59c48403f5e8d8af"
     },
     {
       "path": "bootstrap/macos-arm64/provenance/seed.json",
@@ -3232,8 +3232,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/release.json",
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
-      "bytes": 123
+      "bytes": 123,
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3"
     },
     {
       "path": "bootstrap/macos-arm64/rootfs/compiler",
@@ -3282,8 +3282,8 @@
     },
     {
       "path": "bootstrap/macos-arm64/seed.json",
-      "sha256": "sha256:abccd7d6c8dd3218a1bbad5846726e0ce8d57d8dd0ac5fd455d4ee5e536c8cbb",
-      "bytes": 21828
+      "bytes": 21828,
+      "sha256": "sha256:a90f74658223e781cfa0e3f3e4348af416e976227ca98c8881f438277c3beb6d"
     },
     {
       "path": "bootstrap/macos-x86_64/READY",
@@ -3768,7 +3768,7 @@
     {
       "path": "bootstrap/seeds.json",
       "bytes": 3308,
-      "sha256": "sha256:b17c82922be4cbc355d0544008b6fd33a5bc93bb4bc8375d46b06b144784ebcc"
+      "sha256": "sha256:3bfe4db055d0e502839845aefbc21b9f2fb01502aa7bd46bc4a37a74a883940b"
     },
     {
       "path": "bootstrap/sources/dependencies/cargo/adler2-2.0.1.crate",
@@ -4602,8 +4602,8 @@
     },
     {
       "path": "bootstrap/sources/macos-arm64.tar.gz",
-      "sha256": "sha256:90a055bc1c6776eb55a60fe7bb93a0f71e87ddb391ddf328ce52d20d41c6de38",
-      "bytes": 1582934
+      "bytes": 3736867,
+      "sha256": "sha256:d1f7a6615367fae3ffcffae5f65258a1aa7630078a8c3fc50b8d76bf92d5d0e7"
     },
     {
       "path": "bootstrap/sources/macos-x86_64.tar.gz",
@@ -6357,8 +6357,8 @@
     },
     {
       "path": "release-review.json",
-      "bytes": 300975,
-      "sha256": "sha256:5b9e595cb9334247d9ec8a69ee7fac0f8ec857be225153aa42634e31086316e2"
+      "bytes": 301341,
+      "sha256": "sha256:a2bf8917379f3027447df95c817969046c9391e57394674d526bd92ff9ec85fc"
     },
     {
       "path": "release.json",
@@ -7817,6 +7817,11 @@
     }
   ],
   "generatedSeeds": [
+    {
+      "target": "macos-arm64",
+      "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da",
+      "reportSHA256": "sha256:6c7d1368743c34db30760e34eea41ab223409cb399f482dad3c6732e9482f882"
+    },
     {
       "target": "macos-x86_64",
       "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da",

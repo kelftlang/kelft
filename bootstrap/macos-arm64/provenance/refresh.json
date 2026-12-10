@@ -1,8 +1,8 @@
 {
   "schema": "kelft.seed-components/1",
   "target": "macos-arm64",
-  "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-  "hostInputSHA256": "sha256:5c25a18c1eea06247520546ea75e91879e833bc65aab474f66a94996823ef8c3",
+  "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da",
+  "hostInputSHA256": "sha256:8a349ea425bc292e80ccb531a3fd97b57045a3407367aa3d4a497a6431318610",
   "policyInputSHA256": "sha256:0c347e4791287dff74ce93acf67094baa290f3456b1013503e49e0fe349097f4",
   "coreInputSHA256": "sha256:315ba9ff3cc521a2eb7a311762c089df59f54c3e3fd9475edfe032f3b8b30fb8",
   "adoption": {
@@ -413,12 +413,12 @@
       "compiler": "sha256:bee54f1159def076cdc9d0f358b0c6425ad5a3effd74f0f7da3ada86e5d07500",
       "boundary": "sha256:3136e774524fca9f8166316eeda1318ef036d8d36886b54ea3c2314835ded6da",
       "testingPolicy": "sha256:d3b996f34b4ec6a9c7a6f7d04f39e081566aa01a0e28ed6d7c9d5a2667d890a2",
-      "coordinator": "sha256:4a62838fa963e63ac09a0945fbccca9cd9512f8b5dbe82fa4508c5fe617bcf0a",
+      "coordinator": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9",
       "rebuildPolicy": "sha256:9c6a6f9cd7d58a73424904e35bdf192f073e3d0f0a54edc4c7ea523609345413"
     }
   },
   "host": {
-    "sourceHash": "sha256:5e90b3d0fe7f258d5fa327d53f1d8bfa765a32d37848ad6f0ab2a01ebc384a6d",
+    "sourceHash": "sha256:924b0a18c8a3ebb69382489ee6928b513e848309c96d996cd9bdea61a7149e26",
     "rebuildPolicySHA256": "sha256:9c6a6f9cd7d58a73424904e35bdf192f073e3d0f0a54edc4c7ea523609345413",
     "schema": "kelft-macos-installed-host-build/1",
     "triple": "aarch64-apple-darwin",
@@ -957,21 +957,21 @@
     },
     "coordinator": {
       "file": "/Users/runner/work/kelft/kelft/build/seed-refresh/host/target/aarch64-apple-darwin/release/kelft-native-host",
-      "unsignedSHA256": "sha256:de670715416ebdb129b4255dd87e42d282e84ad4da5a1c489fe94ce82ae2d0d1",
-      "signedSHA256": "sha256:4a62838fa963e63ac09a0945fbccca9cd9512f8b5dbe82fa4508c5fe617bcf0a"
+      "unsignedSHA256": "sha256:6b1ed42501149452bb954f3d77ae6f237048d3fd2d6f978fd941c32d4e42cf7a",
+      "signedSHA256": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9"
     },
     "engineProfilesHash": null,
-    "signerSHA256": "sha256:2c2c5205345cadfa0ad45d1590599529d1288f8d40508f2fbd89cc3e76964158",
-    "signerHelperSHA256": "sha256:f22511586792c37a503222cbcfaf11db75f4f0dbf11d27e0b436765cbb81b8de",
-    "linkerSHA256": "sha256:baa4f178e00429c83c782a67ea6872216b9970e5180bc7e603dcce917b2b6109",
-    "rustLinkerSHA256": "sha256:784df96b97c9f606b92cedd700abde10bc5708e1d64d5761906e64f61a39fd86",
+    "signerSHA256": "sha256:1cdff754c0405ff031983ade8791ad0835777ae5787957d8d63090da0e159f88",
+    "signerHelperSHA256": "sha256:6e4b25746b2a82d280c34b855323682974c6f6a22dca8edb610c220a794f7fde",
+    "linkerSHA256": "sha256:648a8aac7f6f829a42305d24dddd7a3cfa48ee0bd9d4e7ec1ded5c51edea372b",
+    "rustLinkerSHA256": "sha256:4c458256bcdf913774de1bb4a37768244d3b41f32ad55afb2dfec3432f46f4fe",
     "flags": [
       "-C",
-      "link-arg=--ld-path=/Applications/Xcode_15.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "link-arg=--ld-path=/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
       "-C",
       "link-arg=-isysroot",
       "-C",
-      "link-arg=/Applications/Xcode_15.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.5.sdk",
+      "link-arg=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
       "-C",
       "link-arg=-Xlinker",
       "-C",
@@ -995,7 +995,7 @@
       "-C",
       "link-arg=-Xlinker",
       "-C",
-      "link-arg=14.5",
+      "link-arg=15.5",
       "-C",
       "link-arg=-Xlinker",
       "-C",
@@ -1003,7 +1003,7 @@
       "-C",
       "link-arg=-Xlinker",
       "-C",
-      "link-arg=/Applications/Xcode_15.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.5.sdk",
+      "link-arg=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
       "-C",
       "link-arg=-Xlinker",
       "-C",
@@ -1019,10 +1019,15 @@
     ],
     "wasmEngineLinked": false,
     "dependencyTree": "kelft-wasi v0.1.0 (/Users/runner/work/kelft/kelft/host/driver)\n├── flate2 v1.1.5\n│   ├── crc32fast v1.5.2\n│   │   └── cfg-if v1.0.5\n│   └── miniz_oxide v0.8.9\n│       ├── adler2 v2.0.1\n│       └── simd-adler32 v0.3.10\n├── getrandom v0.3.4\n│   ├── cfg-if v1.0.5\n│   └── libc v0.2.190\n├── hmac v0.12.1\n│   └── digest v0.10.7\n│       ├── block-buffer v0.10.4\n│       │   └── generic-array v0.14.7\n│       │       └── typenum v1.20.1\n│       │       [build-dependencies]\n│       │       └── version_check v0.9.5\n│       ├── crypto-common v0.1.7\n│       │   ├── generic-array v0.14.7 (*)\n│       │   └── typenum v1.20.1\n│       └── subtle v2.6.1\n├── libc v0.2.190\n├── mach2 v0.6.0\n├── serde v1.0.229\n│   ├── serde_core v1.0.229\n│   └── serde_derive v1.0.229 (proc-macro)\n│       ├── proc-macro2 v1.0.107\n│       │   └── unicode-ident v1.0.27\n│       ├── quote v1.0.47\n│       │   └── proc-macro2 v1.0.107 (*)\n│       └── syn v3.0.9\n│           ├── proc-macro2 v1.0.107 (*)\n│           ├── quote v1.0.47 (*)\n│           └── unicode-ident v1.0.27\n├── serde_json v1.0.154\n│   ├── itoa v1.0.18\n│   ├── memchr v2.8.3\n│   ├── serde_core v1.0.229\n│   └── zmij v1.0.23\n└── sha2 v0.10.9\n    ├── cfg-if v1.0.5\n    ├── cpufeatures v0.2.17\n    │   └── libc v0.2.190\n    └── digest v0.10.7 (*)\n",
-    "certified": false
+    "certified": false,
+    "runner": {
+      "architecture": "arm64",
+      "os": "15.8.2",
+      "deploymentTarget": "14.0"
+    }
   },
   "hostsRebuilt": true,
-  "policyRebuilt": true,
+  "policyRebuilt": false,
   "policy": {
     "first": {
       "bytes": 495440,
@@ -1063,8 +1068,8 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:4a62838fa963e63ac09a0945fbccca9cd9512f8b5dbe82fa4508c5fe617bcf0a",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:69ec27ec2b8d86d8622ccb6c61ca2290914ff3eb46c231d798c8844910efe5f9",
+      "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",
