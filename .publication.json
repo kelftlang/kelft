@@ -1,7 +1,7 @@
 {
   "schema": "kelft.public-export/1",
   "kind": "compiler",
-  "sourceRevision": "de2220d1a620380bbc8bc5f836d700163b81d88d",
+  "sourceRevision": "36b7127948c74a7db0b13f75f867ed636a511fcb",
   "sourceDirty": false,
   "publication": "prepared-not-published",
   "files": [
@@ -32,8 +32,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "sha256:457ce76ac85961022fc599988ec2ee033de619611d6fb51612c24e2ca4ac5e43",
-      "bytes": 2544
+      "sha256": "sha256:e3fa375bf071eae98a949c005f47492a5faeb009fc12e66ec3b3737037192703",
+      "bytes": 2563
     },
     {
       "path": "CONTRIBUTING.md",
@@ -47,8 +47,8 @@
     },
     {
       "path": "INSTALL.md",
-      "sha256": "sha256:3121081920ad955bc3acd3d0669c47b7f240a21df11d63dd570f822daa4dfda2",
-      "bytes": 7025
+      "sha256": "sha256:71f6468859ecda144bd4ffccdba8db14e8b59702df765662d0d9a5e8e066c35e",
+      "bytes": 6955
     },
     {
       "path": "LICENSE",
@@ -77,12 +77,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "sha256:f4780721a67f86f0362fee035167abcd2713182bafe536dd59f16f8c6d54c4db",
-      "bytes": 3868
+      "sha256": "sha256:5685c87a62212760b5cd3a8dbd9188ad576019c18d1acee561fcb89100e09a9b",
+      "bytes": 3741
     },
     {
       "path": "RELEASES.md",
-      "sha256": "sha256:b360b8a03365f2126ca9cade654a73637f20667de8f8bba92ef81b2d71ab18cd",
+      "sha256": "sha256:9bc7dcf537013a2779f63021efe0ccdf41bd9d71c4cad695d0a7f34ce626962c",
       "bytes": 2449
     },
     {
@@ -5642,8 +5642,8 @@
     },
     {
       "path": "docs/install.md",
-      "sha256": "sha256:9f92db51a9da6cefeb8a2d3fc1d315000bca7051c7f6a1c5486bc67c4209e183",
-      "bytes": 2450
+      "sha256": "sha256:f840405e00add72dcfd6bc022a1a21a39bf6bc71b50ddf9639193913c103b0d4",
+      "bytes": 2739
     },
     {
       "path": "docs/licensing.md",
@@ -5652,8 +5652,8 @@
     },
     {
       "path": "docs/release-workflow.md",
-      "sha256": "sha256:54114007f75a5ef13c5a555bb61f2b85d4488f283aee1ef1d19d227dee2abae0",
-      "bytes": 18657
+      "sha256": "sha256:9814e0947dfa161e436912f2ccf2dcfbff2b73bdf632fae50cc73c291ba0e29a",
+      "bytes": 19437
     },
     {
       "path": "examples/hello.kelft",
@@ -7797,8 +7797,8 @@
     },
     {
       "path": "tests/release-pipeline.test.mjs",
-      "sha256": "sha256:12940f9d3950fd4eea38cb639f011f0d97145f8f0bac04362b690c17e73deea7",
-      "bytes": 20876
+      "sha256": "sha256:85240d3926c895ad54e25de6e0861b5d22600400ea111f12c46d1a52bc4dbb9d",
+      "bytes": 21684
     },
     {
       "path": "tests/release-recovery.test.mjs",

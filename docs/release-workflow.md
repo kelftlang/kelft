@@ -206,6 +206,17 @@ It authenticates the manifest before using it, rechecks eligibility, the tag,
 complete asset set, downloaded bytes, and attestations, then publishes the same
 assets without rebuilding. Publication races are rejected.
 
+After GitHub reports success, read the release by its public version tag and
+confirm its candidate, release ID and prerelease status. Download an authoring
+archive from that page, verify its digest against the authenticated inventory,
+and copy its bundled reviewer to a fresh application directory. Exercise
+synthesis, review and hash-bound acceptance. Disconnect the provider and build
+twice. Compare both executables with the reviewed digest and run the reviewer
+with revisions `1 1` and `1 2` (expected `current` and `stale`). Record the
+archive, proposal and executable identities and whether the provider was live
+or a fixture. Update the public download and install links, then refresh the
+website's development documentation after the compiler documentation reaches main.
+
 Windows signing and Apple notarization remain deferred. macOS uses ad-hoc
 signing. Release notes disclose these alpha limitations. Source archives retain
 the 2 GiB aggregate and 256 MiB member limits; native and sandbox limits remain

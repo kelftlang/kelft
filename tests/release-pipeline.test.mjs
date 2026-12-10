@@ -6,6 +6,18 @@ import {readTimeoutReceipt} from '../scripts/release-checks.mjs';
 import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';
 import {zip} from '../scripts/archive.mjs';
 const eligible={releaseEligible:true,eligibility:{scope:'qualified-alpha',checks:Object.fromEntries(['publicSource','sourceInventory','dependencyReview','qualification','reproduciblePackages','packageIntegrity','hostFeatures'].map(key=>[key,true]))}};
+test('Linux package qualification installs indexed boundary packages before authenticating the receipt',()=>{
+ const workflow=fs.readFileSync(new URL('../.github/workflows/release.yml',import.meta.url),'utf8');
+ const native=workflow.match(/^  native:\r?\n([\s\S]*?)(?=^  [\w-]+:)/m)[1];
+ const receipt=native.indexOf('scripts/prepare-ubuntu-boundary.py');
+ assert.ok(receipt>0);
+ const preparation=native.slice(0,receipt);
+ const install=preparation.match(/sudo apt-get install ([^\r\n]+)/);
+ assert.ok(install && preparation.indexOf('sudo apt-get update')>=0 && preparation.indexOf('sudo apt-get update')<install.index);
+ for(const name of ['bubblewrap','libc6','libcap2','libselinux1','libpcre2-8-0']){
+   assert.ok(install[1].split(/\s+/).includes(name),'Missing indexed boundary package '+name);
+ }
+});
 test('Intel timeout qualification distinguishes startup failure from candidate execution',t=>{
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'kelft-timeout-'));
  t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
