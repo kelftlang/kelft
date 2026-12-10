@@ -1,8 +1,8 @@
 {
   "schema": "kelft.seed-components/1",
   "target": "macos-x86_64",
-  "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-  "hostInputSHA256": "sha256:5c25a18c1eea06247520546ea75e91879e833bc65aab474f66a94996823ef8c3",
+  "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da",
+  "hostInputSHA256": "sha256:8a349ea425bc292e80ccb531a3fd97b57045a3407367aa3d4a497a6431318610",
   "policyInputSHA256": "sha256:0c347e4791287dff74ce93acf67094baa290f3456b1013503e49e0fe349097f4",
   "coreInputSHA256": "sha256:2247fd4606eeebb02b9af957c343ddd078320f4b581ed149a68507c54455c936",
   "adoption": {
@@ -403,12 +403,12 @@
       "compiler": "sha256:213dc4136f608660476b4dde31c094d2c6f2271251f308049ccfce105d16099d",
       "boundary": "sha256:d47e4fb737000362f5ad2a49ffa25aa777d0d3b924b205f889f07232da37042f",
       "testingPolicy": "sha256:a72c7adfb7163dbf10040897b2879afe80f0809236f7aed7ba7302924aaca160",
-      "coordinator": "sha256:a678e2a01535673051411c59332bf418b3c93d40d14b9b0b13ce14ee9fbee79a",
+      "coordinator": "sha256:5abb47745d05b587ba4170c3006de7aad4f8993bb7e9955eb4d811237abca3a0",
       "rebuildPolicy": "sha256:077ae82a3c1dcbdebfca861135d21386d66710a85daee0368fe18544d7ac29fa"
     }
   },
   "host": {
-    "sourceHash": "sha256:5e90b3d0fe7f258d5fa327d53f1d8bfa765a32d37848ad6f0ab2a01ebc384a6d",
+    "sourceHash": "sha256:924b0a18c8a3ebb69382489ee6928b513e848309c96d996cd9bdea61a7149e26",
     "rebuildPolicySHA256": "sha256:077ae82a3c1dcbdebfca861135d21386d66710a85daee0368fe18544d7ac29fa",
     "schema": "kelft-macos-installed-host-build/1",
     "triple": "x86_64-apple-darwin",
@@ -1049,8 +1049,8 @@
     },
     "coordinator": {
       "file": "/Users/runner/work/kelft/kelft/build/seed-refresh/host/target/x86_64-apple-darwin/release/kelft-native-host",
-      "unsignedSHA256": "sha256:8e35584845d27809a912e6738f66e3d2d43187ee36f44f097dd46671cccc50ab",
-      "signedSHA256": "sha256:a678e2a01535673051411c59332bf418b3c93d40d14b9b0b13ce14ee9fbee79a"
+      "unsignedSHA256": "sha256:2379071a16e7663c5b25597f45cfb78e10b466b32e9be1b68883d84f1b27fce3",
+      "signedSHA256": "sha256:5abb47745d05b587ba4170c3006de7aad4f8993bb7e9955eb4d811237abca3a0"
     },
     "engineProfilesHash": null,
     "signerSHA256": "sha256:1ee421cb4ddc493c4a5312294a36c4f76742381abdd7e46d745ecd62db9839b5",
@@ -1114,7 +1114,7 @@
     "certified": false
   },
   "hostsRebuilt": true,
-  "policyRebuilt": true,
+  "policyRebuilt": false,
   "policy": {
     "first": {
       "bytes": 635792,
@@ -1155,8 +1155,8 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:a678e2a01535673051411c59332bf418b3c93d40d14b9b0b13ce14ee9fbee79a",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:5abb47745d05b587ba4170c3006de7aad4f8993bb7e9955eb4d811237abca3a0",
+      "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",
