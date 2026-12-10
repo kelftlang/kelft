@@ -86,8 +86,8 @@
       ],
       "releaseEligible": false,
       "componentRefresh": {
-        "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-        "reportSHA256": "sha256:84f928fb2115ebb9ce4203d62f26e8aa7693cf587d98046b69e2dd39952b82e8"
+        "sourceCommit": "377893016a3dc9fb4d3aa03ec6252abe02cc42da",
+        "reportSHA256": "sha256:6c7d1368743c34db30760e34eea41ab223409cb399f482dad3c6732e9482f882"
       }
     }
   ],
