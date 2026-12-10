@@ -2,9 +2,22 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {sha256,json} from '../scripts/common.mjs';import {TARGETS,fileIdentity,validateQualification,assembleManifest,validateReleaseContext} from '../scripts/release-contracts.mjs';import {checkDraft,publishDraft,prepareDraft,releaseTransport,verifyAttestation} from '../scripts/release-github.mjs';
 import {validateReuseInputs,reusableCoverage,retainedInputs} from '../scripts/release-reuse.mjs';
 import {candidateTimeoutContract,prepareSeedLauncher} from '../scripts/release.mjs';
+import {readTimeoutReceipt} from '../scripts/release-checks.mjs';
 import {authenticateRemoteArtifact} from '../scripts/release-artifact.mjs';
 import {zip} from '../scripts/archive.mjs';
 const eligible={releaseEligible:true,eligibility:{scope:'qualified-alpha',checks:Object.fromEntries(['publicSource','sourceInventory','dependencyReview','qualification','reproduciblePackages','packageIntegrity','hostFeatures'].map(key=>[key,true]))}};
+test('Intel timeout qualification distinguishes startup failure from candidate execution',t=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'kelft-timeout-'));
+ t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
+ const result=path.join(directory,'limit.json'),target='macos-x86_64';
+ const probe={stdout:'timeout-probe-started\n',stderr:'error[K0600]: Resource temporarily unavailable (os error 35)'};
+ assert.throws(()=>readTimeoutReceipt(result,probe,target),/receipt missing: .*os error 35/);
+ fs.writeFileSync(result,json({elapsedMs:100}));
+ assert.throws(()=>readTimeoutReceipt(result,probe,target),/before its execution deadline/);
+ fs.writeFileSync(result,json({elapsedMs:2010}));
+ assert.throws(()=>readTimeoutReceipt(result,{...probe,stdout:''},target),/before its execution deadline/);
+ assert.equal(readTimeoutReceipt(result,probe,target).elapsedMs,2010);
+});
 const h=sha256('identity'),artifact={sha256:h,bytes:10},hosts={coordinator:h,boundary:h},policies={rebuild:artifact,testing:artifact};
 function fixtures(){const snapshot={id:h,version:'0.1.0-alpha.1',publicCommit:'a'.repeat(40),compilerSourcesSHA256:h,seeds:Object.fromEntries(TARGETS.map(target=>[target,{manifestSHA256:h,compilerSHA256:h,hosts}]))};const reports=TARGETS.map(target=>({schema:'kelft.release-qualification/1',target,status:'passed',snapshot,seedManifestSHA256:h,generations:[{name:'S1',compiler:artifact,hosts},...['S2','S3'].map(name=>({name,compiler:artifact,object:artifact,policies,hosts,sourceInventorySHA256:h,producerCompilerSHA256:h,independentSourceCopy:name==='S3'}))],coverage:{tests:{failed:0,passed:38,cases:Array.from({length:38},(_,i)=>'test-'+i)},corpus:{failed:0,passed:53,cases:Array.from({length:53},(_,i)=>'case-'+i)}},emptyRuntimePATH:true,reproduciblePackage:true,extracted:{status:'passed',compilerSourceEdit:{status:'passed',actualIdentityReported:true,changedDiagnosticObserved:true},checks:['cli','hello','diagnostics','unicode-paths','source-edit','tampered-runtime','confinement','resource-limit','descendant-cleanup'].map(name=>({name,status:'passed'}))},artifact:{file:target+'.tar.gz',...artifact}}));return {snapshot,reports};}
 test('release evidence rejects stale snapshots, missing native coverage and unequal or unrelated generations',()=>{const {snapshot,reports}=fixtures();validateQualification(reports[0],snapshot);for(const change of [r=>r.snapshot={id:sha256('stale')},r=>r.generations[2].compiler={...artifact,sha256:sha256('other')},r=>r.generations[2].hosts={},r=>r.generations[2].producerCompilerSHA256=sha256('wrong'),r=>r.coverage.tests.passed=5,r=>r.coverage.corpus.cases[1]=r.coverage.corpus.cases[0],r=>r.extracted.checks.pop(),r=>r.generations[1].sourceInventorySHA256=sha256('changed')]){const copy=structuredClone(reports[0]);change(copy);assert.throws(()=>validateQualification(copy,snapshot));}
@@ -37,7 +50,7 @@ test('seed launchers authenticate copies and restore execution modes without cha
  const suffix=process.platform==='win32'?'.exe':'',seed=path.join(directory,'seed'),source=path.join(seed,'bin/kelft'+suffix);fs.mkdirSync(path.dirname(source),{recursive:true});fs.writeFileSync(source,'authenticated seed',{mode:0o644});
  const launcher=prepareSeedLauncher(seed,path.join(directory,'starter'),fileIdentity(source).sha256);assert.deepEqual(fs.readFileSync(launcher),fs.readFileSync(source));if(process.platform!=='win32'){assert.equal(fs.statSync(launcher).mode&0o777,0o700);assert.equal(fs.statSync(source).mode&0o777,0o644);}
  assert.throws(()=>prepareSeedLauncher(seed,path.join(directory,'wrong'),sha256('modified seed')),/launcher differs/);
- for(const target of TARGETS)assert.deepEqual(candidateTimeoutContract(target),{...(target.startsWith('linux-')?{exit:124,boundaryFailure:124}:{exit:125,boundaryFailure:1}),protocolMemoryBytes:1073741824});
+ for(const target of TARGETS)assert.deepEqual(candidateTimeoutContract(target),{...(target.startsWith('linux-')?{exit:124,boundaryFailure:124}:{exit:125,boundaryFailure:1}),timeoutMs:target==='macos-x86_64'?2000:100,protocolMemoryBytes:1073741824});
 });
 
 test('retained CI artifacts require their original workflow, source revision, digest and downloaded members',async t=>{
