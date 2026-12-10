@@ -3,9 +3,9 @@
   "target": "windows-arm64",
   "trust": "initial-binary-trust",
   "producer": {
-    "revision": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
+    "revision": "98ca3061f7f3c9aa1755b84f2357bb52d5dec28d",
     "compilerSHA256": "sha256:d1efb818c32864ad3f99780e3df09f1ddae9f904280a211fae6178b792ed6f4d",
-    "coordinatorSHA256": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
+    "coordinatorSHA256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
     "boundarySHA256": "sha256:b257fa4aa63bbd028f0519f0c04fe62abf34d5e6ea63f0ab08cbd027c18eb063",
     "sourceIdentity": "per-component producers recorded in provenance/refresh.json"
   },
@@ -30,15 +30,15 @@
   },
   "sources": {
     "file": "../sources/windows-arm64.tar.gz",
-    "sha256": "sha256:95570171617ae6ce9eb286ccd484a3fead914b2777ccfd967d08a02715f2c075"
+    "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299"
   },
   "compilerSources": {
     "file": "../sources/windows-arm64.tar.gz",
-    "sha256": "sha256:95570171617ae6ce9eb286ccd484a3fead914b2777ccfd967d08a02715f2c075"
+    "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299"
   },
   "hostSources": {
     "file": "../sources/windows-arm64.tar.gz",
-    "sha256": "sha256:95570171617ae6ce9eb286ccd484a3fead914b2777ccfd967d08a02715f2c075"
+    "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299"
   },
   "files": [
     {
@@ -49,8 +49,8 @@
     },
     {
       "path": "bin/kelft.exe",
-      "bytes": 3686400,
-      "sha256": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
+      "bytes": 3795968,
+      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
       "mode": 493
     },
     {
@@ -523,8 +523,8 @@
     },
     {
       "path": "provenance/refresh.json",
-      "bytes": 41219,
-      "sha256": "sha256:e4c0c4d62f259cbfe0343681f14463e4e0ff95eb20b8dc215392c628aaed1e3a",
+      "bytes": 41252,
+      "sha256": "sha256:694392e17580ef0d651011caecb688e20003835c558a0e90ed1ff993dbd14d2f",
       "mode": 420
     },
     {
@@ -536,7 +536,7 @@
     {
       "path": "release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -660,8 +660,8 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
+      "sourceCommit": "98ca3061f7f3c9aa1755b84f2357bb52d5dec28d"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",

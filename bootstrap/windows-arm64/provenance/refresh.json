@@ -1,8 +1,8 @@
 {
   "schema": "kelft.seed-components/1",
   "target": "windows-arm64",
-  "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509",
-  "hostInputSHA256": "sha256:5c25a18c1eea06247520546ea75e91879e833bc65aab474f66a94996823ef8c3",
+  "sourceCommit": "98ca3061f7f3c9aa1755b84f2357bb52d5dec28d",
+  "hostInputSHA256": "sha256:8a349ea425bc292e80ccb531a3fd97b57045a3407367aa3d4a497a6431318610",
   "policyInputSHA256": "sha256:0c347e4791287dff74ce93acf67094baa290f3456b1013503e49e0fe349097f4",
   "coreInputSHA256": "sha256:c09830d058107db30136317c05d88a05aa9134fd944886fcec2b9cf724118363",
   "adoption": {
@@ -448,12 +448,13 @@
       "compiler": "sha256:d1efb818c32864ad3f99780e3df09f1ddae9f904280a211fae6178b792ed6f4d",
       "boundary": "sha256:b257fa4aa63bbd028f0519f0c04fe62abf34d5e6ea63f0ab08cbd027c18eb063",
       "testingPolicy": "sha256:7c0d5f4f83948134fe1f96513adaa001200c86fefda940e273fb86a6884a3a1c",
-      "coordinator": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
+      "coordinator": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
       "rebuildPolicy": "sha256:f60917bc78a280ccefc4b2656873e87a3dc15716cd1ad9f92a7a403e457af307"
     }
   },
   "host": {
-    "sourceHash": "sha256:5e90b3d0fe7f258d5fa327d53f1d8bfa765a32d37848ad6f0ab2a01ebc384a6d",
+    "sourceHash": "sha256:924b0a18c8a3ebb69382489ee6928b513e848309c96d996cd9bdea61a7149e26",
+    "authoringPolicySHA256": null,
     "rebuildPolicySHA256": "sha256:f60917bc78a280ccefc4b2656873e87a3dc15716cd1ad9f92a7a403e457af307",
     "boundaryReused": true,
     "schema": "kelft-windows-installed-host-build/1",
@@ -920,16 +921,16 @@
     "compilerHash": "sha256:d1efb818c32864ad3f99780e3df09f1ddae9f904280a211fae6178b792ed6f4d",
     "configurationHash": "sha256:2274fd8ad8c3814ad4421d9923d996e60de4864ae2870504c2d13c3da758ec7d",
     "boundaryHash": "sha256:b257fa4aa63bbd028f0519f0c04fe62abf34d5e6ea63f0ab08cbd027c18eb063",
-    "coordinatorHash": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
+    "coordinatorHash": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
     "workspacePolicySHA256": null,
     "engineProfilesHash": null,
     "crossProfileHash": null,
-    "systemInputBinding": "package-sha256/1",
+    "systemInputBinding": "os-system32/1",
     "wasmEngineLinked": false,
-    "dependencyTree": "kelft-wasi v0.1.0 (C:\\a\\kelft\\kelft\\host\\driver)\n├── flate2 v1.1.5\n│   ├── crc32fast v1.5.2\n│   │   └── cfg-if v1.0.5\n│   └── miniz_oxide v0.8.9\n│       ├── adler2 v2.0.1\n│       └── simd-adler32 v0.3.10\n├── getrandom v0.3.4\n│   └── cfg-if v1.0.5\n├── hmac v0.12.1\n│   └── digest v0.10.7\n│       ├── block-buffer v0.10.4\n│       │   └── generic-array v0.14.7\n│       │       └── typenum v1.20.1\n│       │       [build-dependencies]\n│       │       └── version_check v0.9.5\n│       ├── crypto-common v0.1.7\n│       │   ├── generic-array v0.14.7 (*)\n│       │   └── typenum v1.20.1\n│       └── subtle v2.6.1\n├── serde v1.0.229\n│   ├── serde_core v1.0.229\n│   └── serde_derive v1.0.229 (proc-macro)\n│       ├── proc-macro2 v1.0.107\n│       │   └── unicode-ident v1.0.27\n│       ├── quote v1.0.47\n│       │   └── proc-macro2 v1.0.107 (*)\n│       └── syn v3.0.9\n│           ├── proc-macro2 v1.0.107 (*)\n│           ├── quote v1.0.47 (*)\n│           └── unicode-ident v1.0.27\n├── serde_json v1.0.154\n│   ├── itoa v1.0.18\n│   ├── memchr v2.8.3\n│   ├── serde_core v1.0.229\n│   └── zmij v1.0.23\n├── sha2 v0.10.9\n│   ├── cfg-if v1.0.5\n│   ├── cpufeatures v0.2.17\n│   └── digest v0.10.7 (*)\n└── windows-sys v0.61.2\n    └── windows-link v0.2.1\n"
+    "dependencyTree": "kelft-wasi v0.1.0 (D:\\a\\kelft\\kelft\\host\\driver)\n├── flate2 v1.1.5\n│   ├── crc32fast v1.5.2\n│   │   └── cfg-if v1.0.5\n│   └── miniz_oxide v0.8.9\n│       ├── adler2 v2.0.1\n│       └── simd-adler32 v0.3.10\n├── getrandom v0.3.4\n│   └── cfg-if v1.0.5\n├── hmac v0.12.1\n│   └── digest v0.10.7\n│       ├── block-buffer v0.10.4\n│       │   └── generic-array v0.14.7\n│       │       └── typenum v1.20.1\n│       │       [build-dependencies]\n│       │       └── version_check v0.9.5\n│       ├── crypto-common v0.1.7\n│       │   ├── generic-array v0.14.7 (*)\n│       │   └── typenum v1.20.1\n│       └── subtle v2.6.1\n├── serde v1.0.229\n│   ├── serde_core v1.0.229\n│   └── serde_derive v1.0.229 (proc-macro)\n│       ├── proc-macro2 v1.0.107\n│       │   └── unicode-ident v1.0.27\n│       ├── quote v1.0.47\n│       │   └── proc-macro2 v1.0.107 (*)\n│       └── syn v3.0.9\n│           ├── proc-macro2 v1.0.107 (*)\n│           ├── quote v1.0.47 (*)\n│           └── unicode-ident v1.0.27\n├── serde_json v1.0.154\n│   ├── itoa v1.0.18\n│   ├── memchr v2.8.3\n│   ├── serde_core v1.0.229\n│   └── zmij v1.0.23\n├── sha2 v0.10.9\n│   ├── cfg-if v1.0.5\n│   ├── cpufeatures v0.2.17\n│   └── digest v0.10.7 (*)\n└── windows-sys v0.61.2\n    └── windows-link v0.2.1\n"
   },
   "hostsRebuilt": true,
-  "policyRebuilt": true,
+  "policyRebuilt": false,
   "policy": {
     "first": {
       "bytes": 457216,
@@ -970,8 +971,8 @@
       "independentSourceCopy": true
     },
     "coordinator": {
-      "sha256": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
-      "sourceCommit": "93ddd919c9f98274f48cb2dca966b86f0ccab509"
+      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
+      "sourceCommit": "98ca3061f7f3c9aa1755b84f2357bb52d5dec28d"
     },
     "boundary": {
       "revision": "47847e6f1f21b0b5e515704ba3ed201315028bd0",
