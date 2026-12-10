@@ -4384,7 +4384,7 @@
     {
       "path": "seeds.json",
       "bytes": 3308,
-      "sha256": "sha256:aba36ce9241874dacb1f5158f49c92ac0a03422cb5478e23a17044e348ae4fa5",
+      "sha256": "sha256:8a2b6957a27b2efb0816c36b33d11a17264ef8341a0237c97d8a91e32883754e",
       "mode": 420
     },
     {
@@ -5397,8 +5397,8 @@
     },
     {
       "path": "sources/windows-arm64.tar.gz",
-      "bytes": 1582924,
-      "sha256": "sha256:95570171617ae6ce9eb286ccd484a3fead914b2777ccfd967d08a02715f2c075",
+      "bytes": 3736868,
+      "sha256": "sha256:a8db5f3590bbbce90161a10a9e4baedb377c61ded2b5eaa69c03d2069bc4a299",
       "mode": 420
     },
     {
@@ -5421,8 +5421,8 @@
     },
     {
       "path": "windows-arm64/bin/kelft.exe",
-      "bytes": 3686400,
-      "sha256": "sha256:b5987ff051fbf7fec26971d73dd57e87f3dc6f666d09db99dffe9ef2f7a42862",
+      "bytes": 3795968,
+      "sha256": "sha256:cf641b47455c5dd1c3b83db8249a602ecc6cc4289838d3f275ef9d1d59e68410",
       "mode": 493
     },
     {
@@ -5913,8 +5913,8 @@
     },
     {
       "path": "windows-arm64/provenance/refresh.json",
-      "bytes": 41219,
-      "sha256": "sha256:e4c0c4d62f259cbfe0343681f14463e4e0ff95eb20b8dc215392c628aaed1e3a",
+      "bytes": 41252,
+      "sha256": "sha256:694392e17580ef0d651011caecb688e20003835c558a0e90ed1ff993dbd14d2f",
       "mode": 420
     },
     {
@@ -5926,7 +5926,7 @@
     {
       "path": "windows-arm64/release.json",
       "bytes": 123,
-      "sha256": "sha256:2d404c9409d0215d6fd10d5800b5ed09b4fbb650f5b39cfb0996b97e3de52322",
+      "sha256": "sha256:c02c814b21f797a326071cdc1357b8454c9221e17f1fb90e35fa89f7b1e49da3",
       "mode": 420
     },
     {
@@ -6010,7 +6010,7 @@
     {
       "path": "windows-arm64/seed.json",
       "bytes": 22851,
-      "sha256": "sha256:0669a6777ae6598fb9b98e5da292aee1fdbb10ce13ce73597f17a236c68b52da",
+      "sha256": "sha256:663453aec664ed256ce799974e0980a3ee4811aa268a7ffe2853750f10b5eaa2",
       "mode": 420
     },
     {
